@@ -156,5 +156,11 @@
     "galerie_titel": "How the cake was made"
   },
   "foto_fertig": "fotos/fertig.jpg",
-  "fotos_schritte": []
+  "fotos_schritte": [
+    {
+      "datei": "fotos/schritt-1.jpg",
+      "de": "Der Teig in der Springform – bereit zum Backen",
+      "en": "The batter in the springform pan – ready for the oven"
+    }
+  ]
 }

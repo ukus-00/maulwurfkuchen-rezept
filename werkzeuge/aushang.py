@@ -31,7 +31,8 @@ c.drawCentredString(B / 2, H - 75 * mm, r["de"]["titel"])
 c.setFont("Helvetica-Oblique", 16)
 c.drawCentredString(B / 2, H - 83 * mm, r["en"]["titel"])
 c.setFont("Helvetica", 11)
-c.drawCentredString(B / 2, H - 91 * mm, "selbst gebacken – lasst es euch schmecken!  ·  homemade – enjoy!")
+c.setFont("Helvetica-Bold", 12)
+c.drawCentredString(B / 2, H - 91 * mm, "Gebacken von Nico  ·  Baked by Nico")
 
 # Aufforderung
 c.setFillColor(rot)

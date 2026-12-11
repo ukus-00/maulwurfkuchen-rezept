@@ -41,6 +41,7 @@ def block(sp):
   <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
 </header>
 <main>
+  <section class="baecker"><img src="nico.jpg" alt="{e(t["foto_alt"])}" width="96" height="96"><p>{e(t["gebacken_von"])} 👨‍🍳</p></section>
   <section class="eckdaten">{eck}</section>
   <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
   <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
@@ -105,7 +106,7 @@ for sp, (datei, _) in PDF.items():
     logo = Image(str(ORDNER / "kaos-logo.png"), width=28 * mm, height=28 * mm)
     logo.hAlign = "LEFT"
     inhalt = [logo, Paragraph(e(t["titel"]), st_titel), Spacer(1, 3 * mm),
-              Paragraph(e(t["untertitel"]), st_unter), Paragraph(e(t["anlass"]), st_unter)]
+              Paragraph(e(t["untertitel"]), st_unter), Paragraph(f'<b>{e(t["gebacken_von"])}</b>', st_unter), Paragraph(e(t["anlass"]), st_unter)]
     if t["eckdaten"]:
         inhalt += [Spacer(1, 3 * mm), Paragraph(" · ".join(f'<b>{e(x["name"])}:</b> {e(x["wert"])}' for x in t["eckdaten"]), st_text)]
     inhalt.append(Paragraph(e(t["zutaten_titel"]), st_h2))

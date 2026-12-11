@@ -26,3 +26,6 @@ footer a { color: var(--gruen); }
 .umschalter button { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: .9rem; padding: .45rem .8rem; border-radius: 999px; color: var(--gruen); cursor: pointer; }
 .umschalter button[aria-pressed="true"] { background: var(--gruen); color: #fff; }
 [hidden] { display: none !important; }
+.baecker { display: flex; align-items: center; gap: 1rem; background: #fff; border-radius: 16px; padding: .8rem 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.baecker img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--rot); flex-shrink: 0; }
+.baecker p { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gruen); }

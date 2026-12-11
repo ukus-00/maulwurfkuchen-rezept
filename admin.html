@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Maulwurfkuchen</title>
+<link rel="stylesheet" href="style.css">
+<script>
+try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; } catch (e) {}
+</script>
+<style>
+  .admin main { max-width: 900px; }
+  .admin header { padding: 1.6rem 1.25rem 1.4rem; }
+  .admin h1 { font-size: 1.8rem; }
+  .login { max-width: 420px; margin: 1.5rem auto; }
+  .login form, .zeile-form { display: grid; gap: .8rem; }
+  .login label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+  .login input { font: inherit; padding: .65rem .8rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--papier); color: var(--text); }
+  .login .knopf, .admin .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .knopf:disabled { opacity: .6; }
+  .fehler { color: var(--rot-text); font-weight: 600; margin: 0; }
+  .kopfzeile { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .kopfzeile p { margin: 0; color: var(--leise); font-size: .9rem; }
+  .leise-knopf { background: var(--karte); color: var(--text); border: 1px solid var(--rand); border-radius: 999px; padding: .5rem 1rem; font: inherit; cursor: pointer; }
+  .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+  .kachel { background: var(--karte); border-radius: 14px; padding: .9rem 1rem; text-align: center; box-shadow: 0 1px 4px var(--schatten); }
+  .kachel span { display: block; font-size: .8rem; color: var(--leise); }
+  .kachel strong { font-size: 1.6rem; }
+  .balken { display: grid; grid-template-columns: 3.2rem 1fr 2.5rem; align-items: center; gap: .6rem; margin: .35rem 0; font-size: .9rem; }
+  .balken div { height: .7rem; background: var(--rand); border-radius: 999px; overflow: hidden; }
+  .balken i { display: block; height: 100%; background: #f2b01e; border-radius: 999px; }
+  .eintrag { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; padding: .9rem 0; border-top: 1px solid var(--rand); }
+  .eintrag:first-child { border-top: 0; }
+  .eintrag .sterne-anzeige { color: #f2b01e; font-size: 1.2rem; letter-spacing: .05em; }
+  .eintrag .info { font-size: .8rem; color: var(--leise); }
+  .eintrag .kommentar { grid-column: 1 / -1; margin: 0; }
+  .eintrag .ohne { color: var(--leise); font-style: italic; }
+  .loeschen { background: none; border: 1px solid var(--rand); color: var(--rot-text); border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; align-self: start; }
+  .loeschen.sicher { background: var(--rot); color: #fff; border-color: var(--rot); }
+</style>
+</head>
+<body class="admin">
+<header>
+  <p class="anlass">Nur für Nico</p>
+  <h1>Admin-Bereich · Bewertungen</h1>
+</header>
+<main>
+  <!-- 1. Anmeldung -->
+  <section class="karte login" id="login">
+    <h2>Anmelden</h2>
+    <form id="login-form">
+      <label>E-Mail<input type="email" name="email" required autocomplete="username"></label>
+      <label>Passwort<input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit" class="knopf">Anmelden</button>
+      <p class="fehler" id="login-fehler" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- 2. Übersicht (erst nach der Anmeldung sichtbar) -->
+  <section id="bereich" hidden>
+    <div class="kopfzeile">
+      <p id="angemeldet"></p>
+      <div>
+        <button type="button" class="leise-knopf" id="neu-laden">Neu laden</button>
+        <button type="button" class="leise-knopf" id="abmelden">Abmelden</button>
+      </div>
+    </div>
+    <div class="kacheln">
+      <div class="kachel"><span>Bewertungen</span><strong id="k-anzahl">–</strong></div>
+      <div class="kachel"><span>Durchschnitt</span><strong id="k-schnitt">–</strong></div>
+      <div class="kachel"><span>Mit Kommentar</span><strong id="k-kommentare">–</strong></div>
+    </div>
+    <section class="karte">
+      <h2>Verteilung</h2>
+      <div id="verteilung"></div>
+    </section>
+    <section class="karte">
+      <h2>Alle Bewertungen</h2>
+      <p class="fehler" id="daten-fehler" role="alert"></p>
+      <div id="liste"></div>
+    </section>
+  </section>
+</main>
+
+<script src="supabase-einstellungen.js"></script>
+<script>
+// =====================================================================
+// Admin-Bereich: Anmeldung über Supabase Auth, danach Bewertungen
+// lesen und löschen. Was erlaubt ist, entscheidet NICHT diese Seite,
+// sondern die Regeln (Row Level Security) in der Datenbank.
+// =====================================================================
+(function () {
+  var URL_BASIS = (window.SUPABASE_URL || "").replace(/\/$/, "");
+  var KEY = window.SUPABASE_KEY;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- Sitzung (Anmeldung) im Browser merken, bis der Tab zu ist ----------
+  function sitzung() { try { return JSON.parse(sessionStorage.getItem("admin-sitzung")); } catch (e) { return null; } }
+  function speichere(s) { sessionStorage.setItem("admin-sitzung", JSON.stringify(s)); }
+  function vergiss() { sessionStorage.removeItem("admin-sitzung"); }
+
+  // ---------- Anfragen an Supabase ----------
+  function auth(pfad, daten) {
+    return fetch(URL_BASIS + "/auth/v1/" + pfad, {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(daten)
+    }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw j; return j; });
+    });
+  }
+  function anmelden(email, passwort) {
+    return auth("token?grant_type=password", { email: email, password: passwort }).then(function (j) {
+      speichere({ token: j.access_token, refresh: j.refresh_token, email: j.user && j.user.email });
+    });
+  }
+  function erneuern() {
+    var s = sitzung();
+    if (!s || !s.refresh) return Promise.reject(new Error("keine Sitzung"));
+    return auth("token?grant_type=refresh_token", { refresh_token: s.refresh }).then(function (j) {
+      speichere({ token: j.access_token, refresh: j.refresh_token, email: s.email });
+    });
+  }
+  // Datenbank-Anfrage mit Anmelde-Token. Ist das Token abgelaufen, einmal erneuern.
+  function db(methode, pfad, nochmal) {
+    var s = sitzung();
+    return fetch(URL_BASIS + "/rest/v1/" + pfad, {
+      method: methode,
+      headers: { apikey: KEY, Authorization: "Bearer " + (s && s.token), Prefer: "return=minimal" }
+    }).then(function (r) {
+      if (r.status === 401 && !nochmal) return erneuern().then(function () { return db(methode, pfad, true); });
+      if (!r.ok) throw new Error("Fehler " + r.status);
+      return r.status === 204 ? null : r.json();
+    });
+  }
+
+  // ---------- Anzeige ----------
+  function zeigeLogin(meldung) {
+    $("bereich").hidden = true; $("login").hidden = false;
+    $("login-fehler").textContent = meldung || "";
+  }
+  function zeigeBereich() {
+    $("login").hidden = true; $("bereich").hidden = false;
+    var s = sitzung();
+    $("angemeldet").textContent = "Angemeldet als " + (s && s.email ? s.email : "Admin");
+    laden();
+  }
+  function text(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function datum(iso) {
+    return new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Uhr";
+  }
+
+  function laden() {
+    $("daten-fehler").textContent = "";
+    db("GET", "bewertungen?select=*&order=erstellt_am.desc").then(function (rows) {
+      rows = rows || [];
+      var n = rows.length;
+      var summe = rows.reduce(function (a, r) { return a + r.sterne; }, 0);
+      $("k-anzahl").textContent = n;
+      $("k-schnitt").textContent = n ? (summe / n).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " ★" : "–";
+      $("k-kommentare").textContent = rows.filter(function (r) { return r.kommentar; }).length;
+
+      var html = "";
+      for (var s = 5; s >= 1; s--) {
+        var c = rows.filter(function (r) { return r.sterne === s; }).length;
+        html += '<div class="balken"><span>' + s + ' ★</span><div><i style="width:' + (n ? c / n * 100 : 0) + '%"></i></div><span>' + c + "</span></div>";
+      }
+      $("verteilung").innerHTML = html;
+
+      if (!n) {
+        $("liste").innerHTML = '<p class="ohne">Noch keine Bewertungen sichtbar. Falls es doch schon welche gibt: Ist dein Konto in der Tabelle "admins" eingetragen?</p>';
+        return;
+      }
+      $("liste").innerHTML = rows.map(function (r) {
+        return '<div class="eintrag">' +
+          '<div><span class="sterne-anzeige">' + "★".repeat(r.sterne) + "☆".repeat(5 - r.sterne) + "</span><br>" +
+          '<span class="info">' + datum(r.erstellt_am) + (r.sprache ? " · " + r.sprache.toUpperCase() : "") + "</span></div>" +
+          '<button type="button" class="loeschen" data-id="' + r.id + '">Löschen</button>' +
+          '<p class="kommentar' + (r.kommentar ? "" : " ohne") + '">' + (r.kommentar ? text(r.kommentar) : "Kein Kommentar") + "</p>" +
+          "</div>";
+      }).join("");
+    }).catch(function () {
+      $("daten-fehler").textContent = "Die Bewertungen konnten nicht geladen werden. Bitte melde dich neu an.";
+    });
+  }
+
+  // ---------- Löschen: erster Klick fragt nach, zweiter Klick löscht ----------
+  $("liste").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".loeschen");
+    if (!b) return;
+    if (!b.classList.contains("sicher")) {
+      b.classList.add("sicher"); b.textContent = "Wirklich löschen?";
+      setTimeout(function () { b.classList.remove("sicher"); b.textContent = "Löschen"; }, 4000);
+      return;
+    }
+    b.disabled = true;
+    db("DELETE", "bewertungen?id=eq." + encodeURIComponent(b.dataset.id)).then(laden).catch(function () {
+      $("daten-fehler").textContent = "Löschen hat nicht geklappt."; b.disabled = false;
+    });
+  });
+
+  // ---------- Knöpfe ----------
+  $("login-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = ev.target, knopf = f.querySelector("button");
+    knopf.disabled = true; $("login-fehler").textContent = "";
+    anmelden(f.email.value.trim(), f.password.value).then(function () {
+      f.password.value = ""; zeigeBereich();
+    }).catch(function () {
+      $("login-fehler").textContent = "Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen.";
+    }).then(function () { knopf.disabled = false; });
+  });
+  $("neu-laden").addEventListener("click", laden);
+  $("abmelden").addEventListener("click", function () {
+    var s = sitzung();
+    if (s) fetch(URL_BASIS + "/auth/v1/logout", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.token } }).catch(function () {});
+    vergiss(); zeigeLogin("Du bist abgemeldet.");
+  });
+
+  // ---------- Start ----------
+  if (!URL_BASIS || URL_BASIS.indexOf("HIER") !== -1) {
+    zeigeLogin("Supabase ist noch nicht eingerichtet (supabase-einstellungen.js).");
+  } else if (sitzung()) {
+    zeigeBereich();
+  } else {
+    zeigeLogin();
+  }
+})();
+</script>
+</body>
+</html>

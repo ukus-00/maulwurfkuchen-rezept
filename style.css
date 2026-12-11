@@ -35,3 +35,16 @@ footer a { color: var(--gruen); }
 .galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; }
 .galerie figure { margin: 0; background: var(--papier); border-radius: 12px; overflow: hidden; }
 .galerie img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ---------- Laptop / PC ---------- */
+@media (min-width: 900px) {
+  header { padding: 2rem 1.5rem 1.8rem; }
+  main { max-width: 1120px; padding: 1.5rem 2rem; }
+  .oben { display: grid; grid-template-columns: 5fr 6fr; gap: 1.25rem; align-items: start; }
+  .links { position: sticky; top: 1rem; }
+  .eckdaten .eck { flex: 1 1 30%; }
+  .karte { padding: 1.4rem 1.8rem; }
+  .schritte { columns: 2; column-gap: 2.5rem; }
+  .schritte li { break-inside: avoid; }
+  .galerie { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+}

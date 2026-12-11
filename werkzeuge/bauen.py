@@ -48,10 +48,16 @@ def block(sp):
   <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
 </header>
 <main>
-  {held}
-  <section class="baecker"><img src="nico.jpg" alt="{e(t["foto_alt"])}" width="96" height="96"><p>{e(t["gebacken_von"])} 👨‍🍳</p></section>
-  <section class="eckdaten">{eck}</section>
-  <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
+  <div class="oben">
+    <div class="links">
+      {held}
+      <section class="baecker"><img src="nico.jpg" alt="{e(t["foto_alt"])}" width="96" height="96"><p>{e(t["gebacken_von"])} 👨‍🍳</p></section>
+    </div>
+    <div class="rechts">
+      <section class="eckdaten">{eck}</section>
+      <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
+    </div>
+  </div>
   <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
   {galerie}
 </main>

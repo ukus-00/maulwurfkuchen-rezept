@@ -89,7 +89,14 @@
     "gb_senden": "Nachricht senden",
     "gb_sendet": "Wird gesendet …",
     "gb_danke": "Danke! Deine Nachricht ist bei Nico angekommen. 💌",
-    "gb_fehler": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal."
+    "gb_fehler": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.",
+    "kommentar_label": "Möchtest du noch etwas dazu sagen? (optional)",
+    "bewertung_senden": "Bewertung abschicken",
+    "bewertung_fehler": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.",
+    "schnitt": "Ø {d} von 5 Sternen · {n} Bewertungen",
+    "schnitt_eins": "Ø {d} von 5 Sternen · 1 Bewertung",
+    "schnitt_leer": "Noch keine Bewertungen – mach den Anfang!",
+    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt."
   },
   "en": {
     "titel": "Mole Cake with Banana",
@@ -177,7 +184,14 @@
     "gb_senden": "Send message",
     "gb_sendet": "Sending …",
     "gb_danke": "Thanks! Your message has reached Nico. 💌",
-    "gb_fehler": "Sorry, that didn't work. Please try again in a moment."
+    "gb_fehler": "Sorry, that didn't work. Please try again in a moment.",
+    "kommentar_label": "Anything you'd like to add? (optional)",
+    "bewertung_senden": "Send rating",
+    "bewertung_fehler": "Sorry, that didn't work. Please try again in a moment.",
+    "schnitt": "Ø {d} out of 5 stars · {n} ratings",
+    "schnitt_eins": "Ø {d} out of 5 stars · 1 rating",
+    "schnitt_leer": "No ratings yet – be the first!",
+    "datenschutz_db": "Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly."
   },
   "foto_fertig": "fotos/fertig.jpg",
   "fotos_schritte": [

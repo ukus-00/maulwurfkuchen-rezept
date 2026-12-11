@@ -32,7 +32,8 @@ def block(sp):
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
     teile = t["datenschutz"].replace(" Messages to Nico", "|Messages to Nico").replace(" Nachrichten an Nico", "|Nachrichten an Nico").split("|")
-    ds = f'<p class="klein">{e(teile[0])} <span class="nur-mit-formular" hidden>{e(teile[1])}</span></p>' if gc else ""
+    ds = (f'<p class="klein">{e(teile[0])} <span class="nur-mit-db" hidden>{e(t["datenschutz_db"])}</span> '
+          f'<span class="nur-mit-formular" hidden>{e(teile[1])}</span></p>') if gc else ""
     held = (f'<figure class="held"><img src="{r["foto_fertig"]}" alt="{e(t["foto_fertig_alt"])}" loading="lazy">'
             f'<figcaption>{e(t["foto_fertig_text"])}</figcaption></figure>') if r.get("foto_fertig") else ""
     bilder = "".join(
@@ -80,7 +81,13 @@ def block(sp):
   <section class="karte bewertung">
     <h2>{e(t["bewertung_titel"])}</h2>
     <p>{e(t["bewertung_text"])}</p>
+    <p class="schnitt nur-mit-db" hidden data-text="{e(t["schnitt"])}" data-eins="{e(t["schnitt_eins"])}" data-leer="{e(t["schnitt_leer"])}" data-lang="{sp}"></p>
     <div class="sterne" role="group" aria-label="{e(t["bewertung_titel"])}">{sterne}</div>
+    <form class="bew-form" hidden data-fehler="{e(t["bewertung_fehler"])}">
+      <label>{e(t["kommentar_label"])}<textarea name="kommentar" maxlength="300" rows="3"></textarea></label>
+      <button type="submit" class="knopf">{e(t["bewertung_senden"])}</button>
+      <p class="gb-status" role="status"></p>
+    </form>
     <p class="danke" hidden>{e(t["bewertung_danke"])}</p>
   </section>
   {gaestebuch}
@@ -94,7 +101,7 @@ def block(sp):
 
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
-gb_element = '<script src="nachrichten-schluessel.js"></script>'
+gb_element = '<script src="nachrichten-schluessel.js"></script>\n<script src="supabase-einstellungen.js"></script>'
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -142,15 +149,44 @@ seite = f"""<!DOCTYPE html>
       }}).catch(function () {{ status.textContent = f.dataset.fehler; knopf.disabled = false; }});
     }});
   }});
-  // Sterne-Bewertung: anonym an GoatCounter senden, nur einmal pro Gerät.
+  // ---------- Sterne-Bewertung ----------
+  // Ohne Datenbank: Klick zählt sofort anonym bei GoatCounter.
+  // Mit Supabase (supabase-einstellungen.js ausgefüllt): Stern wählen, optional Kommentar, abschicken.
+  var DB = window.SUPABASE_URL && window.SUPABASE_KEY && window.SUPABASE_URL.indexOf("HIER") === -1 && window.SUPABASE_KEY.indexOf("HIER") === -1;
+  var gewaehlt = 0;
+  function db(pfad, daten, prefer) {{
+    var kopf = {{ apikey: window.SUPABASE_KEY, "Content-Type": "application/json" }};
+    if (prefer) kopf.Prefer = prefer;
+    return fetch(window.SUPABASE_URL.replace(/\\/$/, "") + "/rest/v1/" + pfad, {{ method: "POST", headers: kopf, body: JSON.stringify(daten || {{}}) }})
+      .then(function (r) {{ if (!r.ok) throw new Error(r.status); return r.status === 201 || r.status === 204 ? null : r.json(); }});
+  }}
+  function zeigeSterne(n, fest) {{
+    document.querySelectorAll(".sterne button").forEach(function (s) {{
+      s.classList.toggle("an", Number(s.dataset.n) <= n);
+      if (fest) s.disabled = true;
+    }});
+  }}
   function bewertet(n) {{
+    zeigeSterne(n, true);
     document.querySelectorAll(".bewertung").forEach(function (b) {{
-      b.querySelectorAll(".sterne button").forEach(function (s) {{
-        s.classList.toggle("an", Number(s.dataset.n) <= n);
-        s.disabled = true;
-      }});
+      b.querySelector(".bew-form").hidden = true;
       b.querySelector(".danke").hidden = false;
     }});
+  }}
+  function ladeSchnitt() {{
+    if (!DB) return;
+    db("rpc/bewertung_statistik").then(function (rows) {{
+      var x = rows && rows[0] ? rows[0] : {{ anzahl: 0, durchschnitt: null }};
+      var anzahl = Number(x.anzahl) || 0;
+      document.querySelectorAll(".schnitt").forEach(function (el) {{
+        var d = Number(x.durchschnitt || 0).toLocaleString(el.dataset.lang === "de" ? "de-DE" : "en-GB", {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }});
+        el.textContent = anzahl === 0 ? el.dataset.leer : (anzahl === 1 ? el.dataset.eins : el.dataset.text).replace("{{d}}", d).replace("{{n}}", anzahl);
+      }});
+    }}).catch(function () {{}});
+  }}
+  if (DB) {{
+    document.querySelectorAll(".nur-mit-db").forEach(function (el) {{ el.hidden = false; }});
+    ladeSchnitt();
   }}
   var alt = null;
   try {{ alt = Number(localStorage.getItem("bewertung")) || null; }} catch (e) {{}}
@@ -158,11 +194,36 @@ seite = f"""<!DOCTYPE html>
   document.querySelectorAll(".sterne button").forEach(function (s) {{
     s.addEventListener("click", function () {{
       var n = Number(s.dataset.n);
-      if (window.goatcounter && window.goatcounter.count) {{
-        window.goatcounter.count({{ path: "bewertung-" + n + "-sterne", title: n + " Sterne", event: true, no_session: true }});
+      if (!DB) {{
+        if (window.goatcounter && window.goatcounter.count) {{
+          window.goatcounter.count({{ path: "bewertung-" + n + "-sterne", title: n + " Sterne", event: true, no_session: true }});
+        }}
+        try {{ localStorage.setItem("bewertung", n); }} catch (e) {{}}
+        bewertet(n);
+        return;
       }}
-      try {{ localStorage.setItem("bewertung", n); }} catch (e) {{}}
-      bewertet(n);
+      gewaehlt = n;
+      zeigeSterne(n, false);
+      document.querySelectorAll(".bew-form").forEach(function (f) {{ f.hidden = false; }});
+    }});
+  }});
+  document.querySelectorAll(".bew-form").forEach(function (f) {{
+    f.addEventListener("submit", function (ev) {{
+      ev.preventDefault();
+      if (!gewaehlt) return;
+      var knopf = f.querySelector("button"), status = f.querySelector(".gb-status");
+      var kommentar = f.querySelector("textarea").value.trim();
+      knopf.disabled = true; status.textContent = "";
+      db("bewertungen", {{ sterne: gewaehlt, kommentar: kommentar || null, sprache: document.documentElement.lang }}, "return=minimal")
+        .then(function () {{
+          if (window.goatcounter && window.goatcounter.count) {{
+            window.goatcounter.count({{ path: "bewertung-" + gewaehlt + "-sterne", title: gewaehlt + " Sterne", event: true, no_session: true }});
+          }}
+          try {{ localStorage.setItem("bewertung", gewaehlt); }} catch (e) {{}}
+          bewertet(gewaehlt);
+          ladeSchnitt();
+        }})
+        .catch(function () {{ status.textContent = f.dataset.fehler; knopf.disabled = false; }});
     }});
   }});
   document.querySelectorAll(".umschalter button").forEach(function (b) {{

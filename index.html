@@ -35,7 +35,13 @@
   <section class="karte bewertung">
     <h2>Wie hat dir der Kuchen geschmeckt?</h2>
     <p>Tippe auf die Sterne. Die Bewertung ist anonym.</p>
+    <p class="schnitt nur-mit-db" hidden data-text="Ø {d} von 5 Sternen · {n} Bewertungen" data-eins="Ø {d} von 5 Sternen · 1 Bewertung" data-leer="Noch keine Bewertungen – mach den Anfang!" data-lang="de"></p>
     <div class="sterne" role="group" aria-label="Wie hat dir der Kuchen geschmeckt?"><button type="button" data-n="1" aria-label="1 von 5 Sternen">★</button><button type="button" data-n="2" aria-label="2 von 5 Sternen">★</button><button type="button" data-n="3" aria-label="3 von 5 Sternen">★</button><button type="button" data-n="4" aria-label="4 von 5 Sternen">★</button><button type="button" data-n="5" aria-label="5 von 5 Sternen">★</button></div>
+    <form class="bew-form" hidden data-fehler="Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.">
+      <label>Möchtest du noch etwas dazu sagen? (optional)<textarea name="kommentar" maxlength="300" rows="3"></textarea></label>
+      <button type="submit" class="knopf">Bewertung abschicken</button>
+      <p class="gb-status" role="status"></p>
+    </form>
     <p class="danke" hidden>Danke für deine Bewertung! 🎉</p>
   </section>
   <section class="karte nachricht nur-mit-formular" hidden>
@@ -54,7 +60,7 @@
 </main>
 <footer>
   <p>Rezept nach <a href="https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane">einfachbacken.de</a>. Frohe Weihnachten!</p>
-  <p class="klein">Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. <span class="nur-mit-formular" hidden>Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.</span></p>
+  <p class="klein">Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. <span class="nur-mit-db" hidden>Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt.</span> <span class="nur-mit-formular" hidden>Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.</span></p>
 </footer>
 </div>
 <div class="sprache" lang="en" data-sprache="en">
@@ -81,7 +87,13 @@
   <section class="karte bewertung">
     <h2>How did you like the cake?</h2>
     <p>Tap the stars. Your rating is anonymous.</p>
+    <p class="schnitt nur-mit-db" hidden data-text="Ø {d} out of 5 stars · {n} ratings" data-eins="Ø {d} out of 5 stars · 1 rating" data-leer="No ratings yet – be the first!" data-lang="en"></p>
     <div class="sterne" role="group" aria-label="How did you like the cake?"><button type="button" data-n="1" aria-label="1 out of 5 stars">★</button><button type="button" data-n="2" aria-label="2 out of 5 stars">★</button><button type="button" data-n="3" aria-label="3 out of 5 stars">★</button><button type="button" data-n="4" aria-label="4 out of 5 stars">★</button><button type="button" data-n="5" aria-label="5 out of 5 stars">★</button></div>
+    <form class="bew-form" hidden data-fehler="Sorry, that didn&#x27;t work. Please try again in a moment.">
+      <label>Anything you&#x27;d like to add? (optional)<textarea name="kommentar" maxlength="300" rows="3"></textarea></label>
+      <button type="submit" class="knopf">Send rating</button>
+      <p class="gb-status" role="status"></p>
+    </form>
     <p class="danke" hidden>Thanks for your rating! 🎉</p>
   </section>
   <section class="karte nachricht nur-mit-formular" hidden>
@@ -100,10 +112,11 @@
 </main>
 <footer>
   <p>Recipe based on <a href="https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane">einfachbacken.de</a>. Merry Christmas!</p>
-  <p class="klein">Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. <span class="nur-mit-formular" hidden>Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.</span></p>
+  <p class="klein">Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. <span class="nur-mit-db" hidden>Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly.</span> <span class="nur-mit-formular" hidden>Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.</span></p>
 </footer>
 </div>
 <script src="nachrichten-schluessel.js"></script>
+<script src="supabase-einstellungen.js"></script>
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
 (function () {
@@ -134,15 +147,44 @@
       }).catch(function () { status.textContent = f.dataset.fehler; knopf.disabled = false; });
     });
   });
-  // Sterne-Bewertung: anonym an GoatCounter senden, nur einmal pro Gerät.
+  // ---------- Sterne-Bewertung ----------
+  // Ohne Datenbank: Klick zählt sofort anonym bei GoatCounter.
+  // Mit Supabase (supabase-einstellungen.js ausgefüllt): Stern wählen, optional Kommentar, abschicken.
+  var DB = window.SUPABASE_URL && window.SUPABASE_KEY && window.SUPABASE_URL.indexOf("HIER") === -1 && window.SUPABASE_KEY.indexOf("HIER") === -1;
+  var gewaehlt = 0;
+  function db(pfad, daten, prefer) {
+    var kopf = { apikey: window.SUPABASE_KEY, "Content-Type": "application/json" };
+    if (prefer) kopf.Prefer = prefer;
+    return fetch(window.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + pfad, { method: "POST", headers: kopf, body: JSON.stringify(daten || {}) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.status === 201 || r.status === 204 ? null : r.json(); });
+  }
+  function zeigeSterne(n, fest) {
+    document.querySelectorAll(".sterne button").forEach(function (s) {
+      s.classList.toggle("an", Number(s.dataset.n) <= n);
+      if (fest) s.disabled = true;
+    });
+  }
   function bewertet(n) {
+    zeigeSterne(n, true);
     document.querySelectorAll(".bewertung").forEach(function (b) {
-      b.querySelectorAll(".sterne button").forEach(function (s) {
-        s.classList.toggle("an", Number(s.dataset.n) <= n);
-        s.disabled = true;
-      });
+      b.querySelector(".bew-form").hidden = true;
       b.querySelector(".danke").hidden = false;
     });
+  }
+  function ladeSchnitt() {
+    if (!DB) return;
+    db("rpc/bewertung_statistik").then(function (rows) {
+      var x = rows && rows[0] ? rows[0] : { anzahl: 0, durchschnitt: null };
+      var anzahl = Number(x.anzahl) || 0;
+      document.querySelectorAll(".schnitt").forEach(function (el) {
+        var d = Number(x.durchschnitt || 0).toLocaleString(el.dataset.lang === "de" ? "de-DE" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        el.textContent = anzahl === 0 ? el.dataset.leer : (anzahl === 1 ? el.dataset.eins : el.dataset.text).replace("{d}", d).replace("{n}", anzahl);
+      });
+    }).catch(function () {});
+  }
+  if (DB) {
+    document.querySelectorAll(".nur-mit-db").forEach(function (el) { el.hidden = false; });
+    ladeSchnitt();
   }
   var alt = null;
   try { alt = Number(localStorage.getItem("bewertung")) || null; } catch (e) {}
@@ -150,11 +192,36 @@
   document.querySelectorAll(".sterne button").forEach(function (s) {
     s.addEventListener("click", function () {
       var n = Number(s.dataset.n);
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: "bewertung-" + n + "-sterne", title: n + " Sterne", event: true, no_session: true });
+      if (!DB) {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: "bewertung-" + n + "-sterne", title: n + " Sterne", event: true, no_session: true });
+        }
+        try { localStorage.setItem("bewertung", n); } catch (e) {}
+        bewertet(n);
+        return;
       }
-      try { localStorage.setItem("bewertung", n); } catch (e) {}
-      bewertet(n);
+      gewaehlt = n;
+      zeigeSterne(n, false);
+      document.querySelectorAll(".bew-form").forEach(function (f) { f.hidden = false; });
+    });
+  });
+  document.querySelectorAll(".bew-form").forEach(function (f) {
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!gewaehlt) return;
+      var knopf = f.querySelector("button"), status = f.querySelector(".gb-status");
+      var kommentar = f.querySelector("textarea").value.trim();
+      knopf.disabled = true; status.textContent = "";
+      db("bewertungen", { sterne: gewaehlt, kommentar: kommentar || null, sprache: document.documentElement.lang }, "return=minimal")
+        .then(function () {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: "bewertung-" + gewaehlt + "-sterne", title: gewaehlt + " Sterne", event: true, no_session: true });
+          }
+          try { localStorage.setItem("bewertung", gewaehlt); } catch (e) {}
+          bewertet(gewaehlt);
+          ladeSchnitt();
+        })
+        .catch(function () { status.textContent = f.dataset.fehler; knopf.disabled = false; });
     });
   });
   document.querySelectorAll(".umschalter button").forEach(function (b) {

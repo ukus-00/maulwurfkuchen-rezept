@@ -12,7 +12,7 @@
     "schritte_titel": "Zubereitung",
     "quelle_text": "Rezept nach",
     "gruss": "Frohe Weihnachten!",
-    "datenschutz": "Datenschutz: Diese Seite zählt Besuche und PDF-Downloads anonym mit GoatCounter. Es werden keine Cookies gesetzt und keine persönlichen Daten gespeichert.",
+    "datenschutz": "Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. Das Gästebuch läuft über Cusdis: Dort werden dein Name (frei wählbar), deine Nachricht und, falls angegeben, deine E-Mail gespeichert. Nachrichten werden erst nach Freigabe angezeigt.",
     "eckdaten": [
       {
         "name": "Gesamtzeit",
@@ -77,7 +77,13 @@
     "foto_alt": "Nico, der Bäcker dieses Kuchens",
     "foto_fertig_alt": "Der fertige Maulwurfkuchen in der Springform",
     "foto_fertig_text": "So sieht er aus – der fertige Maulwurfkuchen",
-    "galerie_titel": "So ist der Kuchen entstanden"
+    "galerie_titel": "So ist der Kuchen entstanden",
+    "bewertung_titel": "Wie hat dir der Kuchen geschmeckt?",
+    "bewertung_text": "Tippe auf die Sterne. Die Bewertung ist anonym.",
+    "bewertung_danke": "Danke für deine Bewertung! 🎉",
+    "sterne_label": "{n} von 5 Sternen",
+    "gaestebuch_titel": "Gästebuch",
+    "gaestebuch_text": "Hinterlass Nico eine kurze Nachricht. Sie erscheint hier, sobald Nico sie freigegeben hat."
   },
   "en": {
     "titel": "Mole Cake with Banana",
@@ -88,7 +94,7 @@
     "schritte_titel": "Instructions",
     "quelle_text": "Recipe based on",
     "gruss": "Merry Christmas!",
-    "datenschutz": "Privacy: this page counts visits and PDF downloads anonymously with GoatCounter. No cookies are set and no personal data is stored.",
+    "datenschutz": "Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. The guestbook runs on Cusdis: it stores your name (any nickname), your message and, if you enter it, your email. Messages are only shown after approval.",
     "eckdaten": [
       {
         "name": "Total time",
@@ -153,7 +159,13 @@
     "foto_alt": "Nico, the baker of this cake",
     "foto_fertig_alt": "The finished mole cake in the springform pan",
     "foto_fertig_text": "Here it is – the finished mole cake",
-    "galerie_titel": "How the cake was made"
+    "galerie_titel": "How the cake was made",
+    "bewertung_titel": "How did you like the cake?",
+    "bewertung_text": "Tap the stars. Your rating is anonymous.",
+    "bewertung_danke": "Thanks for your rating! 🎉",
+    "sterne_label": "{n} out of 5 stars",
+    "gaestebuch_titel": "Guestbook",
+    "gaestebuch_text": "Leave Nico a short message. It will show up here once Nico has approved it."
   },
   "foto_fertig": "fotos/fertig.jpg",
   "fotos_schritte": [
@@ -187,5 +199,6 @@
       "de": "Mit den Kuchenbröseln bestreut – fertig für den Kühlschrank",
       "en": "Sprinkled with the cake crumbs – ready for the fridge"
     }
-  ]
+  ],
+  "cusdis_app_id": ""
 }

@@ -19,6 +19,19 @@ r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
 e = html.escape
 PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
 gc = r.get("goatcounter_code", "").strip()
+cusdis = r.get("cusdis_app_id", "").strip()
+CUSDIS_LOCALE = {
+    "de": {"powered_by": "Gästebuch mit Cusdis", "post_comment": "Nachricht senden", "loading": "Lädt …",
+           "email": "E-Mail (optional, wird nicht angezeigt)", "nickname": "Dein Name", "reply_placeholder": "Deine Nachricht …",
+           "reply_btn": "Antworten", "sending": "Wird gesendet …", "mod_badge": "Nico",
+           "content_is_required": "Bitte schreib eine Nachricht", "nickname_is_required": "Bitte gib einen Namen an",
+           "comment_has_been_sent": "Danke! Deine Nachricht erscheint, sobald Nico sie freigegeben hat."},
+    "en": {"powered_by": "Guestbook by Cusdis", "post_comment": "Send message", "loading": "Loading …",
+           "email": "Email (optional, not shown)", "nickname": "Your name", "reply_placeholder": "Your message …",
+           "reply_btn": "Reply", "sending": "Sending …", "mod_badge": "Nico",
+           "content_is_required": "Please write a message", "nickname_is_required": "Please enter a name",
+           "comment_has_been_sent": "Thanks! Your message will appear once Nico has approved it."},
+}
 
 
 # ---------- Website ----------
@@ -31,13 +44,19 @@ def block(sp):
     )
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
-    ds = f'<p class="klein">{e(t["datenschutz"])}</p>' if gc else ""
+    ds_text = t["datenschutz"] if cusdis else t["datenschutz"].split(" Das Gästebuch")[0].split(" The guestbook")[0]
+    ds = f'<p class="klein">{e(ds_text)}</p>' if gc else ""
     held = (f'<figure class="held"><img src="{r["foto_fertig"]}" alt="{e(t["foto_fertig_alt"])}" loading="lazy">'
             f'<figcaption>{e(t["foto_fertig_text"])}</figcaption></figure>') if r.get("foto_fertig") else ""
     bilder = "".join(
         f'<figure><img src="{f["datei"]}" alt="{e(f[sp])}" loading="lazy"><figcaption>{e(f[sp])}</figcaption></figure>'
         for f in r.get("fotos_schritte", [])
     )
+    sterne = "".join(
+        f'<button type="button" data-n="{n}" aria-label="{e(t["sterne_label"].format(n=n))}">★</button>' for n in range(1, 6)
+    )
+    gaestebuch = (f'<section class="karte"><h2>{e(t["gaestebuch_titel"])}</h2><p>{e(t["gaestebuch_text"])}</p>'
+                  f'<div class="gb-platz"></div></section>') if cusdis else ""
     galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
@@ -60,6 +79,13 @@ def block(sp):
   </div>
   <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
   {galerie}
+  <section class="karte bewertung">
+    <h2>{e(t["bewertung_titel"])}</h2>
+    <p>{e(t["bewertung_text"])}</p>
+    <div class="sterne" role="group" aria-label="{e(t["bewertung_titel"])}">{sterne}</div>
+    <p class="danke" hidden>{e(t["bewertung_danke"])}</p>
+  </section>
+  {gaestebuch}
 </main>
 <footer>
   <p>{e(t["quelle_text"])} <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. {e(t["gruss"])}</p>
@@ -69,6 +95,13 @@ def block(sp):
 
 
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
+
+gb_element = (
+    f'<div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="{e(cusdis)}" data-page-id="maulwurfkuchen" '
+    f'data-page-url="{e(r["website_url"])}" data-page-title="{e(r["de"]["titel"])}" data-theme="light"></div>\n'
+    f'<script>window.CUSDIS_PREVENT_INITIAL_RENDER = true; window.GB_SPRACHEN = {json.dumps(CUSDIS_LOCALE, ensure_ascii=False)};</script>\n'
+    f'<script async src="https://cusdis.com/js/cusdis.es.js"></script>'
+) if cusdis else ""
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -85,6 +118,7 @@ seite = f"""<!DOCTYPE html>
 </nav>
 {block("de")}
 {block("en")}
+{gb_element}
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
 (function () {{
@@ -93,7 +127,46 @@ seite = f"""<!DOCTYPE html>
     document.querySelectorAll(".umschalter button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
     document.documentElement.lang = sp;
     try {{ localStorage.setItem("sprache", sp); }} catch (e) {{}}
+    aktuell = sp;
+    gaestebuch();
   }}
+  var aktuell = "de";
+  // Gästebuch: das eine Cusdis-Feld in die sichtbare Sprache verschieben und in dieser Sprache anzeigen.
+  function gaestebuch() {{
+    var gb = document.getElementById("cusdis_thread");
+    var platz = document.querySelector('.sprache[data-sprache="' + aktuell + '"] .gb-platz');
+    if (!gb || !platz) return;
+    platz.appendChild(gb);
+    if (window.CUSDIS && window.CUSDIS.renderTo) {{
+      window.CUSDIS_LOCALE = window.GB_SPRACHEN[aktuell];
+      window.CUSDIS.renderTo(gb);
+    }}
+  }}
+  var cs = document.querySelector('script[src*="cusdis.es.js"]');
+  if (cs) cs.addEventListener("load", gaestebuch);
+  // Sterne-Bewertung: anonym an GoatCounter senden, nur einmal pro Gerät.
+  function bewertet(n) {{
+    document.querySelectorAll(".bewertung").forEach(function (b) {{
+      b.querySelectorAll(".sterne button").forEach(function (s) {{
+        s.classList.toggle("an", Number(s.dataset.n) <= n);
+        s.disabled = true;
+      }});
+      b.querySelector(".danke").hidden = false;
+    }});
+  }}
+  var alt = null;
+  try {{ alt = Number(localStorage.getItem("bewertung")) || null; }} catch (e) {{}}
+  if (alt) bewertet(alt);
+  document.querySelectorAll(".sterne button").forEach(function (s) {{
+    s.addEventListener("click", function () {{
+      var n = Number(s.dataset.n);
+      if (window.goatcounter && window.goatcounter.count) {{
+        window.goatcounter.count({{ path: "bewertung-" + n + "-sterne", title: n + " Sterne", event: true, no_session: true }});
+      }}
+      try {{ localStorage.setItem("bewertung", n); }} catch (e) {{}}
+      bewertet(n);
+    }});
+  }});
   document.querySelectorAll(".umschalter button").forEach(function (b) {{
     b.addEventListener("click", function () {{ zeige(b.dataset.wahl); }});
   }});

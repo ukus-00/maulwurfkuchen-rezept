@@ -19,19 +19,7 @@ r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
 e = html.escape
 PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
 gc = r.get("goatcounter_code", "").strip()
-cusdis = r.get("cusdis_app_id", "").strip()
-CUSDIS_LOCALE = {
-    "de": {"powered_by": "Gästebuch mit Cusdis", "post_comment": "Nachricht senden", "loading": "Lädt …",
-           "email": "E-Mail (optional, wird nicht angezeigt)", "nickname": "Dein Name", "reply_placeholder": "Deine Nachricht …",
-           "reply_btn": "Antworten", "sending": "Wird gesendet …", "mod_badge": "Nico",
-           "content_is_required": "Bitte schreib eine Nachricht", "nickname_is_required": "Bitte gib einen Namen an",
-           "comment_has_been_sent": "Danke! Deine Nachricht erscheint, sobald Nico sie freigegeben hat."},
-    "en": {"powered_by": "Guestbook by Cusdis", "post_comment": "Send message", "loading": "Loading …",
-           "email": "Email (optional, not shown)", "nickname": "Your name", "reply_placeholder": "Your message …",
-           "reply_btn": "Reply", "sending": "Sending …", "mod_badge": "Nico",
-           "content_is_required": "Please write a message", "nickname_is_required": "Please enter a name",
-           "comment_has_been_sent": "Thanks! Your message will appear once Nico has approved it."},
-}
+formkey = r.get("web3forms_key", "").strip()
 
 
 # ---------- Website ----------
@@ -44,7 +32,7 @@ def block(sp):
     )
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
-    ds_text = t["datenschutz"] if cusdis else t["datenschutz"].split(" Das Gästebuch")[0].split(" The guestbook")[0]
+    ds_text = t["datenschutz"] if formkey else t["datenschutz"].split(" Nachrichten an Nico")[0].split(" Messages to Nico")[0]
     ds = f'<p class="klein">{e(ds_text)}</p>' if gc else ""
     held = (f'<figure class="held"><img src="{r["foto_fertig"]}" alt="{e(t["foto_fertig_alt"])}" loading="lazy">'
             f'<figcaption>{e(t["foto_fertig_text"])}</figcaption></figure>') if r.get("foto_fertig") else ""
@@ -55,8 +43,19 @@ def block(sp):
     sterne = "".join(
         f'<button type="button" data-n="{n}" aria-label="{e(t["sterne_label"].format(n=n))}">★</button>' for n in range(1, 6)
     )
-    gaestebuch = (f'<section class="karte"><h2>{e(t["gaestebuch_titel"])}</h2><p>{e(t["gaestebuch_text"])}</p>'
-                  f'<div class="gb-platz"></div></section>') if cusdis else ""
+    gaestebuch = f"""<section class="karte nachricht">
+    <h2>{e(t["gaestebuch_titel"])}</h2>
+    <p>{e(t["gaestebuch_text"])}</p>
+    <form class="gb-form" data-sendet="{e(t["gb_sendet"])}" data-fehler="{e(t["gb_fehler"])}">
+      <input type="hidden" name="subject" value="Neue Nachricht zum Maulwurfkuchen ({sp.upper()})">
+      <input type="checkbox" name="botcheck" class="honig" tabindex="-1" autocomplete="off">
+      <label>{e(t["gb_name"])}<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>{e(t["gb_nachricht"])}<textarea name="message" required maxlength="1000" rows="4"></textarea></label>
+      <button type="submit" class="knopf">{e(t["gb_senden"])}</button>
+      <p class="gb-status" role="status"></p>
+    </form>
+    <p class="danke gb-danke" hidden>{e(t["gb_danke"])}</p>
+  </section>""" if formkey else ""
     galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
@@ -96,12 +95,7 @@ def block(sp):
 
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
-gb_element = (
-    f'<div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="{e(cusdis)}" data-page-id="maulwurfkuchen" '
-    f'data-page-url="{e(r["website_url"])}" data-page-title="{e(r["de"]["titel"])}" data-theme="light"></div>\n'
-    f'<script>window.CUSDIS_PREVENT_INITIAL_RENDER = true; window.GB_SPRACHEN = {json.dumps(CUSDIS_LOCALE, ensure_ascii=False)};</script>\n'
-    f'<script async src="https://cusdis.com/js/cusdis.es.js"></script>'
-) if cusdis else ""
+gb_element = f'<script>window.FORM_KEY = {json.dumps(formkey)};</script>' if formkey else ""
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -127,23 +121,24 @@ seite = f"""<!DOCTYPE html>
     document.querySelectorAll(".umschalter button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
     document.documentElement.lang = sp;
     try {{ localStorage.setItem("sprache", sp); }} catch (e) {{}}
-    aktuell = sp;
-    gaestebuch();
   }}
-  var aktuell = "de";
-  // Gästebuch: das eine Cusdis-Feld in die sichtbare Sprache verschieben und in dieser Sprache anzeigen.
-  function gaestebuch() {{
-    var gb = document.getElementById("cusdis_thread");
-    var platz = document.querySelector('.sprache[data-sprache="' + aktuell + '"] .gb-platz');
-    if (!gb || !platz) return;
-    platz.appendChild(gb);
-    if (window.CUSDIS && window.CUSDIS.renderTo) {{
-      window.CUSDIS_LOCALE = window.GB_SPRACHEN[aktuell];
-      window.CUSDIS.renderTo(gb);
-    }}
-  }}
-  var cs = document.querySelector('script[src*="cusdis.es.js"]');
-  if (cs) cs.addEventListener("load", gaestebuch);
+  // Nachricht an Nico: per Web3Forms als E-Mail verschicken.
+  document.querySelectorAll(".gb-form").forEach(function (f) {{
+    f.addEventListener("submit", function (ev) {{
+      ev.preventDefault();
+      var status = f.querySelector(".gb-status"), knopf = f.querySelector("button");
+      var daten = Object.fromEntries(new FormData(f));
+      daten.access_key = window.FORM_KEY;
+      daten.botcheck = f.querySelector(".honig").checked;
+      knopf.disabled = true; status.textContent = f.dataset.sendet;
+      fetch("https://api.web3forms.com/submit", {{
+        method: "POST", headers: {{ "Content-Type": "application/json", Accept: "application/json" }}, body: JSON.stringify(daten)
+      }}).then(function (r) {{ return r.json(); }}).then(function (j) {{
+        if (!j.success) throw new Error(j.message);
+        f.hidden = true; f.nextElementSibling.hidden = false;
+      }}).catch(function () {{ status.textContent = f.dataset.fehler; knopf.disabled = false; }});
+    }});
+  }});
   // Sterne-Bewertung: anonym an GoatCounter senden, nur einmal pro Gerät.
   function bewertet(n) {{
     document.querySelectorAll(".bewertung").forEach(function (b) {{

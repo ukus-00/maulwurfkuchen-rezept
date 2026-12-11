@@ -56,4 +56,12 @@ footer a { color: var(--gruen); }
 .sterne button.an { color: #f2b01e; }
 .sterne button:disabled { cursor: default; }
 .danke { font-weight: 700; color: var(--gruen); }
-.gb-platz { margin-top: .5rem; }
+
+.gb-form { display: grid; gap: .8rem; max-width: 560px; }
+.gb-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.gb-form input, .gb-form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid #d9d2c5; border-radius: 10px; background: var(--papier); }
+.gb-form input:focus, .gb-form textarea:focus { outline: 2px solid var(--gruen); border-color: transparent; }
+.gb-form .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
+.gb-form .knopf:disabled { opacity: .6; }
+.gb-status { margin: 0; font-size: .9rem; color: #777; }
+.honig { position: absolute; left: -9999px; }

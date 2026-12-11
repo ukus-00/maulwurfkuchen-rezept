@@ -12,7 +12,7 @@
     "schritte_titel": "Zubereitung",
     "quelle_text": "Rezept nach",
     "gruss": "Frohe Weihnachten!",
-    "datenschutz": "Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. Das Gästebuch läuft über Cusdis: Dort werden dein Name (frei wählbar), deine Nachricht und, falls angegeben, deine E-Mail gespeichert. Nachrichten werden erst nach Freigabe angezeigt.",
+    "datenschutz": "Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.",
     "eckdaten": [
       {
         "name": "Gesamtzeit",
@@ -82,8 +82,14 @@
     "bewertung_text": "Tippe auf die Sterne. Die Bewertung ist anonym.",
     "bewertung_danke": "Danke für deine Bewertung! 🎉",
     "sterne_label": "{n} von 5 Sternen",
-    "gaestebuch_titel": "Gästebuch",
-    "gaestebuch_text": "Hinterlass Nico eine kurze Nachricht. Sie erscheint hier, sobald Nico sie freigegeben hat."
+    "gaestebuch_titel": "Nachricht an Nico",
+    "gaestebuch_text": "Hat's geschmeckt? Schreib Nico eine kurze Nachricht. Sie geht direkt an ihn und wird nicht öffentlich angezeigt.",
+    "gb_name": "Dein Name",
+    "gb_nachricht": "Deine Nachricht",
+    "gb_senden": "Nachricht senden",
+    "gb_sendet": "Wird gesendet …",
+    "gb_danke": "Danke! Deine Nachricht ist bei Nico angekommen. 💌",
+    "gb_fehler": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal."
   },
   "en": {
     "titel": "Mole Cake with Banana",
@@ -94,7 +100,7 @@
     "schritte_titel": "Instructions",
     "quelle_text": "Recipe based on",
     "gruss": "Merry Christmas!",
-    "datenschutz": "Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. The guestbook runs on Cusdis: it stores your name (any nickname), your message and, if you enter it, your email. Messages are only shown after approval.",
+    "datenschutz": "Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.",
     "eckdaten": [
       {
         "name": "Total time",
@@ -164,8 +170,14 @@
     "bewertung_text": "Tap the stars. Your rating is anonymous.",
     "bewertung_danke": "Thanks for your rating! 🎉",
     "sterne_label": "{n} out of 5 stars",
-    "gaestebuch_titel": "Guestbook",
-    "gaestebuch_text": "Leave Nico a short message. It will show up here once Nico has approved it."
+    "gaestebuch_titel": "Message to Nico",
+    "gaestebuch_text": "Did you enjoy it? Send Nico a short message. It goes straight to him and is not shown publicly.",
+    "gb_name": "Your name",
+    "gb_nachricht": "Your message",
+    "gb_senden": "Send message",
+    "gb_sendet": "Sending …",
+    "gb_danke": "Thanks! Your message has reached Nico. 💌",
+    "gb_fehler": "Sorry, that didn't work. Please try again in a moment."
   },
   "foto_fertig": "fotos/fertig.jpg",
   "fotos_schritte": [
@@ -200,5 +212,5 @@
       "en": "Sprinkled with the cake crumbs – ready for the fridge"
     }
   ],
-  "cusdis_app_id": ""
+  "web3forms_key": ""
 }

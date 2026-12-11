@@ -88,23 +88,24 @@
     document.querySelectorAll(".umschalter button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.wahl === sp); });
     document.documentElement.lang = sp;
     try { localStorage.setItem("sprache", sp); } catch (e) {}
-    aktuell = sp;
-    gaestebuch();
   }
-  var aktuell = "de";
-  // Gästebuch: das eine Cusdis-Feld in die sichtbare Sprache verschieben und in dieser Sprache anzeigen.
-  function gaestebuch() {
-    var gb = document.getElementById("cusdis_thread");
-    var platz = document.querySelector('.sprache[data-sprache="' + aktuell + '"] .gb-platz');
-    if (!gb || !platz) return;
-    platz.appendChild(gb);
-    if (window.CUSDIS && window.CUSDIS.renderTo) {
-      window.CUSDIS_LOCALE = window.GB_SPRACHEN[aktuell];
-      window.CUSDIS.renderTo(gb);
-    }
-  }
-  var cs = document.querySelector('script[src*="cusdis.es.js"]');
-  if (cs) cs.addEventListener("load", gaestebuch);
+  // Nachricht an Nico: per Web3Forms als E-Mail verschicken.
+  document.querySelectorAll(".gb-form").forEach(function (f) {
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var status = f.querySelector(".gb-status"), knopf = f.querySelector("button");
+      var daten = Object.fromEntries(new FormData(f));
+      daten.access_key = window.FORM_KEY;
+      daten.botcheck = f.querySelector(".honig").checked;
+      knopf.disabled = true; status.textContent = f.dataset.sendet;
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(daten)
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.success) throw new Error(j.message);
+        f.hidden = true; f.nextElementSibling.hidden = false;
+      }).catch(function () { status.textContent = f.dataset.fehler; knopf.disabled = false; });
+    });
+  });
   // Sterne-Bewertung: anonym an GoatCounter senden, nur einmal pro Gerät.
   function bewertet(n) {
     document.querySelectorAll(".bewertung").forEach(function (b) {

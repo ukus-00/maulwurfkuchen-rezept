@@ -38,11 +38,23 @@
     <div class="sterne" role="group" aria-label="Wie hat dir der Kuchen geschmeckt?"><button type="button" data-n="1" aria-label="1 von 5 Sternen">★</button><button type="button" data-n="2" aria-label="2 von 5 Sternen">★</button><button type="button" data-n="3" aria-label="3 von 5 Sternen">★</button><button type="button" data-n="4" aria-label="4 von 5 Sternen">★</button><button type="button" data-n="5" aria-label="5 von 5 Sternen">★</button></div>
     <p class="danke" hidden>Danke für deine Bewertung! 🎉</p>
   </section>
-  
+  <section class="karte nachricht nur-mit-formular" hidden>
+    <h2>Nachricht an Nico</h2>
+    <p>Hat&#x27;s geschmeckt? Schreib Nico eine kurze Nachricht. Sie geht direkt an ihn und wird nicht öffentlich angezeigt.</p>
+    <form class="gb-form" data-sendet="Wird gesendet …" data-fehler="Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.">
+      <input type="hidden" name="subject" value="Neue Nachricht zum Maulwurfkuchen (DE)">
+      <input type="checkbox" name="botcheck" class="honig" tabindex="-1" autocomplete="off">
+      <label>Dein Name<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Deine Nachricht<textarea name="message" required maxlength="1000" rows="4"></textarea></label>
+      <button type="submit" class="knopf">Nachricht senden</button>
+      <p class="gb-status" role="status"></p>
+    </form>
+    <p class="danke gb-danke" hidden>Danke! Deine Nachricht ist bei Nico angekommen. 💌</p>
+  </section>
 </main>
 <footer>
   <p>Rezept nach <a href="https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane">einfachbacken.de</a>. Frohe Weihnachten!</p>
-  <p class="klein">Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten.</p>
+  <p class="klein">Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. <span class="nur-mit-formular" hidden>Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.</span></p>
 </footer>
 </div>
 <div class="sprache" lang="en" data-sprache="en">
@@ -72,14 +84,26 @@
     <div class="sterne" role="group" aria-label="How did you like the cake?"><button type="button" data-n="1" aria-label="1 out of 5 stars">★</button><button type="button" data-n="2" aria-label="2 out of 5 stars">★</button><button type="button" data-n="3" aria-label="3 out of 5 stars">★</button><button type="button" data-n="4" aria-label="4 out of 5 stars">★</button><button type="button" data-n="5" aria-label="5 out of 5 stars">★</button></div>
     <p class="danke" hidden>Thanks for your rating! 🎉</p>
   </section>
-  
+  <section class="karte nachricht nur-mit-formular" hidden>
+    <h2>Message to Nico</h2>
+    <p>Did you enjoy it? Send Nico a short message. It goes straight to him and is not shown publicly.</p>
+    <form class="gb-form" data-sendet="Sending …" data-fehler="Sorry, that didn&#x27;t work. Please try again in a moment.">
+      <input type="hidden" name="subject" value="Neue Nachricht zum Maulwurfkuchen (EN)">
+      <input type="checkbox" name="botcheck" class="honig" tabindex="-1" autocomplete="off">
+      <label>Your name<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Your message<textarea name="message" required maxlength="1000" rows="4"></textarea></label>
+      <button type="submit" class="knopf">Send message</button>
+      <p class="gb-status" role="status"></p>
+    </form>
+    <p class="danke gb-danke" hidden>Thanks! Your message has reached Nico. 💌</p>
+  </section>
 </main>
 <footer>
   <p>Recipe based on <a href="https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane">einfachbacken.de</a>. Merry Christmas!</p>
-  <p class="klein">Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data.</p>
+  <p class="klein">Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. <span class="nur-mit-formular" hidden>Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.</span></p>
 </footer>
 </div>
-
+<script src="nachrichten-schluessel.js"></script>
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
 (function () {
@@ -88,6 +112,10 @@
     document.querySelectorAll(".umschalter button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.wahl === sp); });
     document.documentElement.lang = sp;
     try { localStorage.setItem("sprache", sp); } catch (e) {}
+  }
+  // Nachricht an Nico: nur anzeigen, wenn in nachrichten-schluessel.js ein Schlüssel steht.
+  if (window.FORM_KEY && window.FORM_KEY.indexOf("HIER") === -1) {
+    document.querySelectorAll(".nur-mit-formular").forEach(function (el) { el.hidden = false; });
   }
   // Nachricht an Nico: per Web3Forms als E-Mail verschicken.
   document.querySelectorAll(".gb-form").forEach(function (f) {

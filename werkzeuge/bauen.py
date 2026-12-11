@@ -19,7 +19,6 @@ r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
 e = html.escape
 PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
 gc = r.get("goatcounter_code", "").strip()
-formkey = r.get("web3forms_key", "").strip()
 
 
 # ---------- Website ----------
@@ -32,8 +31,8 @@ def block(sp):
     )
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
-    ds_text = t["datenschutz"] if formkey else t["datenschutz"].split(" Nachrichten an Nico")[0].split(" Messages to Nico")[0]
-    ds = f'<p class="klein">{e(ds_text)}</p>' if gc else ""
+    teile = t["datenschutz"].replace(" Messages to Nico", "|Messages to Nico").replace(" Nachrichten an Nico", "|Nachrichten an Nico").split("|")
+    ds = f'<p class="klein">{e(teile[0])} <span class="nur-mit-formular" hidden>{e(teile[1])}</span></p>' if gc else ""
     held = (f'<figure class="held"><img src="{r["foto_fertig"]}" alt="{e(t["foto_fertig_alt"])}" loading="lazy">'
             f'<figcaption>{e(t["foto_fertig_text"])}</figcaption></figure>') if r.get("foto_fertig") else ""
     bilder = "".join(
@@ -43,7 +42,7 @@ def block(sp):
     sterne = "".join(
         f'<button type="button" data-n="{n}" aria-label="{e(t["sterne_label"].format(n=n))}">★</button>' for n in range(1, 6)
     )
-    gaestebuch = f"""<section class="karte nachricht">
+    gaestebuch = f"""<section class="karte nachricht nur-mit-formular" hidden>
     <h2>{e(t["gaestebuch_titel"])}</h2>
     <p>{e(t["gaestebuch_text"])}</p>
     <form class="gb-form" data-sendet="{e(t["gb_sendet"])}" data-fehler="{e(t["gb_fehler"])}">
@@ -55,7 +54,7 @@ def block(sp):
       <p class="gb-status" role="status"></p>
     </form>
     <p class="danke gb-danke" hidden>{e(t["gb_danke"])}</p>
-  </section>""" if formkey else ""
+  </section>"""
     galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
@@ -95,7 +94,7 @@ def block(sp):
 
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
-gb_element = f'<script>window.FORM_KEY = {json.dumps(formkey)};</script>' if formkey else ""
+gb_element = '<script src="nachrichten-schluessel.js"></script>'
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -121,6 +120,10 @@ seite = f"""<!DOCTYPE html>
     document.querySelectorAll(".umschalter button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
     document.documentElement.lang = sp;
     try {{ localStorage.setItem("sprache", sp); }} catch (e) {{}}
+  }}
+  // Nachricht an Nico: nur anzeigen, wenn in nachrichten-schluessel.js ein Schlüssel steht.
+  if (window.FORM_KEY && window.FORM_KEY.indexOf("HIER") === -1) {{
+    document.querySelectorAll(".nur-mit-formular").forEach(function (el) {{ el.hidden = false; }});
   }}
   // Nachricht an Nico: per Web3Forms als E-Mail verschicken.
   document.querySelectorAll(".gb-form").forEach(function (f) {{

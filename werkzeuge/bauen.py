@@ -38,7 +38,7 @@ def block(sp):
   <p class="anlass">{e(t["anlass"])}</p>
   <h1>{e(t["titel"])}</h1>
   <p class="unter">{e(t["untertitel"])} 🎄</p>
-  <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})">{e(t["knopf_pdf"])}</a>
+  <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
 </header>
 <main>
   <section class="eckdaten">{eck}</section>

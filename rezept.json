@@ -2,11 +2,66 @@
   "titel": "Maulwurfkuchen mit Banane",
   "untertitel": "Gebacken für die Weihnachtsfeier im KAOS Berlin",
   "anlass": "KAOS – Kreative Arbeitsgemeinschaft Oberschöneweide · Weihnachtsfeier 12.12.2026",
-  "eckdaten": [],
-  "zutaten": [
-    {"gruppe": "Zutaten", "liste": ["Die Zutatenliste wird gerade eingetragen."]}
+  "eckdaten": [
+    {
+      "name": "Gesamtzeit",
+      "wert": "1 Std. 35 Min."
+    },
+    {
+      "name": "Zubereitung",
+      "wert": "35 Min."
+    },
+    {
+      "name": "Backen",
+      "wert": "30 Min."
+    },
+    {
+      "name": "Kühlen",
+      "wert": "30 Min."
+    },
+    {
+      "name": "Backform",
+      "wert": "Springform Ø 26 cm"
+    },
+    {
+      "name": "Niveau",
+      "wert": "Einfach"
+    }
   ],
-  "schritte": ["Die Zubereitungsschritte werden gerade eingetragen."],
+  "zutaten": [
+    {
+      "gruppe": "Für den Teig",
+      "liste": [
+        "125 g weiche Butter",
+        "120 g Zucker",
+        "3 Eier",
+        "150 g Mehl",
+        "2–3 EL Kakaopulver",
+        "3 TL Backpulver",
+        "50 g Zartbitter-Schokoraspel",
+        "1 Prise Salz",
+        "5 EL Milch",
+        "etwas Butter für die Form"
+      ]
+    },
+    {
+      "gruppe": "Für die Füllung",
+      "liste": [
+        "4 Bananen (ca. 450 g)",
+        "600 g Schlagsahne",
+        "3 Packungen Sahnesteif",
+        "1 Packung Vanillezucker",
+        "50 g Zartbitter-Schokoraspel"
+      ]
+    }
+  ],
+  "schritte": [
+    "Ofen auf 180 Grad (Umluft 160 Grad) vorheizen. Springform (Ø 26 cm) gut einfetten.",
+    "Für den Teig Butter und Zucker verrühren, nach und nach die Eier sowie die Milch zugeben und alles cremig rühren. Mehl, Kakaopulver, Backpulver und Salz vermischen und zur Buttermasse geben. Alles gut durchrühren. Raspelschokolade unterheben. Den Teig in die Springform geben und im vorgeheizten Ofen ca. 25–30 Minuten backen. Vollständig auskühlen lassen.",
+    "Ist der Kuchen ausgekühlt, ihn mit einem Löffel etwa 1 cm tief aushöhlen. Dabei nach außen hin einen Rand von etwa 2 cm lassen. Die Teigstücke in einer Schüssel sammeln und zerkrümeln.",
+    "Bananen der Länge nach halbieren und den Boden damit belegen. Für die Füllung Schlagsahne kurz aufschlagen, Vanillezucker hinzugeben, dann Sahnesteif dazugeben und komplett steif schlagen. Raspelschokolade unterheben. Den belegten Kuchen mit der Sahne bestreichen, sodass in der Mitte ein kleiner Hügel aus Sahne entsteht.",
+    "Mit den Händen vorsichtig die Kuchenbrösel auf dem Kuchen verteilen und leicht andrücken. Den Kuchen bis zum Servieren kalt stellen."
+  ],
   "quelle_name": "einfachbacken.de",
   "quelle_url": "https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane",
   "website_url": "https://ukus-00.github.io/maulwurfkuchen-rezept/"

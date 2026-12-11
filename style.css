@@ -1,7 +1,25 @@
-:root { --rot: #b3261e; --gruen: #1f5c3a; --papier: #fbf7f0; --text: #2b2420; }
+:root {
+  color-scheme: light;
+  --rot: #b3261e; --gruen: #1f5c3a; --papier: #fbf7f0; --text: #2b2420;
+  --karte: #fff; --leise: #777; --leise2: #555; --rand: #d9d2c5;
+  --rot-text: #b3261e; --gruen-text: #1f5c3a; --kopf: #1f5c3a; --schatten: var(--schatten);
+}
+/* Dunkles Design: Farben für "Dunkel" (und für "System", wenn das Gerät dunkel eingestellt ist) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #14110f; --text: #eee6dc; --karte: #1f1b18; --leise: #a99f94; --leise2: #c2b8ad; --rand: #3a332d;
+  --rot-text: #ff8a7a; --gruen-text: #8fd4a8; --kopf: #17402a; --schatten: rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #14110f; --text: #eee6dc; --karte: #1f1b18; --leise: #a99f94; --leise2: #c2b8ad; --rand: #3a332d;
+    --rot-text: #ff8a7a; --gruen-text: #8fd4a8; --kopf: #17402a; --schatten: rgba(0,0,0,.5);
+  }
+}
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--papier); color: var(--text); line-height: 1.55; }
-header { background: var(--gruen); color: #fff; text-align: center; padding: 2.5rem 1.25rem 2rem; }
+header { background: var(--kopf); color: #fff; text-align: center; padding: 2.5rem 1.25rem 2rem; }
 .anlass { margin: 0; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
 h1 { margin: .4rem 0 .2rem; font-size: clamp(1.8rem, 7vw, 2.8rem); line-height: 1.15; }
 .unter { margin: 0 0 1.4rem; opacity: .9; }
@@ -9,29 +27,29 @@ h1 { margin: .4rem 0 .2rem; font-size: clamp(1.8rem, 7vw, 2.8rem); line-height: 
 .knopf:active { transform: translateY(1px); }
 main { max-width: 720px; margin: 0 auto; padding: 1.25rem; }
 .eckdaten { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
-.eck { flex: 1 1 120px; background: #fff; border-radius: 12px; padding: .6rem .8rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-.eck span { display: block; font-size: .75rem; color: #777; }
-.karte { background: #fff; border-radius: 16px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-h2 { color: var(--rot); margin: .2rem 0 .6rem; }
+.eck { flex: 1 1 120px; background: var(--karte); border-radius: 12px; padding: .6rem .8rem; text-align: center; box-shadow: 0 1px 3px var(--schatten); }
+.eck span { display: block; font-size: .75rem; color: var(--leise); }
+.karte { background: var(--karte); border-radius: 16px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 1px 4px var(--schatten); }
+h2 { color: var(--rot-text); margin: .2rem 0 .6rem; }
 h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
 ul { padding-left: 1.2rem; margin: .2rem 0; }
 li { margin: .25rem 0; }
 .schritte { padding-left: 1.4rem; }
 .schritte li { margin: .7rem 0; }
-footer { text-align: center; font-size: .85rem; color: #777; padding: 1rem 1rem 2.5rem; }
-footer a { color: var(--gruen); }
+footer { text-align: center; font-size: .85rem; color: var(--leise); padding: 1rem 1rem 2.5rem; }
+footer a { color: var(--gruen-text); }
 .logo { display: block; margin: 0 auto 1rem; width: 110px; height: 110px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .klein { font-size: .75rem; max-width: 520px; margin: .6rem auto 0; }
-.umschalter { position: fixed; top: .75rem; right: .75rem; z-index: 10; display: flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-.umschalter button { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: .9rem; padding: .45rem .8rem; border-radius: 999px; color: var(--gruen); cursor: pointer; }
+.umschalter { position: fixed; top: .75rem; right: .75rem; z-index: 10; display: flex; gap: 2px; background: var(--karte); border-radius: 999px; padding: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.umschalter button { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: .9rem; padding: .45rem .8rem; border-radius: 999px; color: var(--gruen-text); cursor: pointer; }
 .umschalter button[aria-pressed="true"] { background: var(--gruen); color: #fff; }
 [hidden] { display: none !important; }
-.baecker { display: flex; align-items: center; gap: 1rem; background: #fff; border-radius: 16px; padding: .8rem 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.baecker { display: flex; align-items: center; gap: 1rem; background: var(--karte); border-radius: 16px; padding: .8rem 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px var(--schatten); }
 .baecker img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--rot); flex-shrink: 0; }
-.baecker p { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gruen); }
-.held { margin: 0 0 1rem; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.baecker p { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gruen-text); }
+.held { margin: 0 0 1rem; background: var(--karte); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 4px var(--schatten); }
 .held img { display: block; width: 100%; height: auto; }
-.held figcaption, .galerie figcaption { padding: .6rem .9rem; font-size: .9rem; color: #555; text-align: center; }
+.held figcaption, .galerie figcaption { padding: .6rem .9rem; font-size: .9rem; color: var(--leise2); text-align: center; }
 .galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; }
 .galerie figure { margin: 0; background: var(--papier); border-radius: 12px; overflow: hidden; }
 .galerie img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -50,24 +68,33 @@ footer a { color: var(--gruen); }
 }
 .bewertung { text-align: center; }
 .sterne { display: flex; justify-content: center; gap: .35rem; margin: .4rem 0; }
-.sterne button { border: 0; background: none; font-size: 2.4rem; line-height: 1; color: #d9d2c5; cursor: pointer; padding: .1rem; transition: transform .1s, color .1s; }
+.sterne button { border: 0; background: none; font-size: 2.4rem; line-height: 1; color: var(--rand); cursor: pointer; padding: .1rem; transition: transform .1s, color .1s; }
 .sterne:not(:has(button:disabled)):hover button { color: #f2b01e; }
-.sterne:not(:has(button:disabled)) button:hover ~ button { color: #d9d2c5; }
+.sterne:not(:has(button:disabled)) button:hover ~ button { color: var(--rand); }
 .sterne button.an { color: #f2b01e; }
 .sterne button:disabled { cursor: default; }
-.danke { font-weight: 700; color: var(--gruen); }
+.danke { font-weight: 700; color: var(--gruen-text); }
 
 .gb-form { display: grid; gap: .8rem; max-width: 560px; }
 .gb-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
-.gb-form input, .gb-form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid #d9d2c5; border-radius: 10px; background: var(--papier); }
+.gb-form input, .gb-form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--papier); color: var(--text); }
 .gb-form input:focus, .gb-form textarea:focus { outline: 2px solid var(--gruen); border-color: transparent; }
 .gb-form .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
 .gb-form .knopf:disabled { opacity: .6; }
-.gb-status { margin: 0; font-size: .9rem; color: #777; }
+.gb-status { margin: 0; font-size: .9rem; color: var(--leise); }
 .honig { position: absolute; left: -9999px; }
-.schnitt { font-size: 1.05rem; font-weight: 700; color: var(--rot); margin: .2rem 0 .4rem; }
+.schnitt { font-size: 1.05rem; font-weight: 700; color: var(--rot-text); margin: .2rem 0 .4rem; }
 .bew-form { display: grid; gap: .7rem; max-width: 460px; margin: .6rem auto 0; text-align: left; }
 .bew-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
-.bew-form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid #d9d2c5; border-radius: 10px; background: var(--papier); }
+.bew-form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--papier); color: var(--text); }
 .bew-form .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: center; }
 .bew-form .knopf:disabled { opacity: .6; }
+
+/* ---------- Design-Umschalter (System / Hell / Dunkel) ---------- */
+.leiste { position: fixed; top: .75rem; right: .75rem; z-index: 10; display: flex; gap: .5rem; }
+.leiste .umschalter { position: static; }
+.design button { font-size: 1rem; padding: .4rem .6rem; line-height: 1; }
+@media (max-width: 899px) {
+  .leiste { position: absolute; }
+  header { padding-top: 4.2rem; }
+}

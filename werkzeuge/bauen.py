@@ -110,12 +110,21 @@ seite = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(r["de"]["titel"])} · {e(r["en"]["titel"])}</title>
 <link rel="stylesheet" href="style.css">
+<script>
+// Design (System / Hell / Dunkel) sofort setzen, damit die Seite nicht kurz hell aufblitzt.
+try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; }} catch (e) {{}}
+</script>
 {zaehler}
 </head>
 <body>
-<nav class="umschalter" aria-label="Sprache / Language">
-  <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
-</nav>
+<div class="leiste">
+  <nav class="umschalter design" aria-label="Design / Theme">
+    <button type="button" data-design="system" title="System" aria-label="Design: System">🖥️</button><button type="button" data-design="light" title="Hell / Light" aria-label="Design: Hell / Light">☀️</button><button type="button" data-design="dark" title="Dunkel / Dark" aria-label="Design: Dunkel / Dark">🌙</button>
+  </nav>
+  <nav class="umschalter" aria-label="Sprache / Language">
+    <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
+  </nav>
+</div>
 {block("de")}
 {block("en")}
 {gb_element}
@@ -124,7 +133,7 @@ seite = f"""<!DOCTYPE html>
 (function () {{
   function zeige(sp) {{
     document.querySelectorAll(".sprache").forEach(function (el) {{ el.hidden = el.dataset.sprache !== sp; }});
-    document.querySelectorAll(".umschalter button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
+    document.querySelectorAll("[data-wahl]").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
     document.documentElement.lang = sp;
     try {{ localStorage.setItem("sprache", sp); }} catch (e) {{}}
   }}
@@ -226,9 +235,22 @@ seite = f"""<!DOCTYPE html>
         .catch(function () {{ status.textContent = f.dataset.fehler; knopf.disabled = false; }});
     }});
   }});
-  document.querySelectorAll(".umschalter button").forEach(function (b) {{
+  document.querySelectorAll("[data-wahl]").forEach(function (b) {{
     b.addEventListener("click", function () {{ zeige(b.dataset.wahl); }});
   }});
+  // ---------- Design-Umschalter ----------
+  function design(d) {{
+    if (d === "light" || d === "dark") document.documentElement.dataset.theme = d;
+    else delete document.documentElement.dataset.theme;
+    document.querySelectorAll("[data-design]").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.design === d); }});
+    try {{ localStorage.setItem("design", d); }} catch (e) {{}}
+  }}
+  document.querySelectorAll("[data-design]").forEach(function (b) {{
+    b.addEventListener("click", function () {{ design(b.dataset.design); }});
+  }});
+  var gemerktesDesign = "system";
+  try {{ gemerktesDesign = localStorage.getItem("design") || "system"; }} catch (e) {{}}
+  design(gemerktesDesign);
   var gemerkt = null;
   try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
   var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";

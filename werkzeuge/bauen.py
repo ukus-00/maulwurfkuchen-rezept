@@ -11,7 +11,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
 
 ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
@@ -38,6 +38,7 @@ seite = f"""<!DOCTYPE html>
 </head>
 <body>
 <header>
+  <img class="logo" src="kaos-logo.png" alt="KAOS Berlin Logo" width="110" height="110">
   <p class="anlass">{e(r["anlass"])}</p>
   <h1>{e(r["titel"])}</h1>
   <p class="unter">{e(r["untertitel"])} 🎄</p>
@@ -70,7 +71,10 @@ st_h2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=15, leading=19,
 st_h3 = ParagraphStyle("h3", fontName="Helvetica-Bold", fontSize=11.5, leading=15, spaceBefore=6, spaceAfter=2)
 st_text = ParagraphStyle("p", fontName="Helvetica", fontSize=10.5, leading=14.5)
 
+logo = Image(str(ORDNER / "kaos-logo.png"), width=28 * mm, height=28 * mm)
+logo.hAlign = "LEFT"
 inhalt = [
+    logo,
     Paragraph(e(r["titel"]), st_titel),
     Spacer(1, 3 * mm),
     Paragraph(e(r["untertitel"]), st_unter),

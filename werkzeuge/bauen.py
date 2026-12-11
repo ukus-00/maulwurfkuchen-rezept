@@ -1,4 +1,5 @@
-"""Baut aus rezept.json die Website (index.html), das PDF (rezept.pdf) und den QR-Code.
+"""Baut aus rezept.json die zweisprachige Website (index.html), die PDFs
+(rezept.pdf auf Deutsch, recipe-en.pdf auf Englisch) und den QR-Code.
 
 Aufruf im Hauptordner:  python3 werkzeuge/bauen.py
 """
@@ -16,66 +17,82 @@ from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleD
 ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
 e = html.escape
+PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
+gc = r.get("goatcounter_code", "").strip()
+
 
 # ---------- Website ----------
-eckdaten = "".join(
-    f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>'
-    for x in r["eckdaten"]
-)
-zutaten = "".join(
-    f'<h3>{e(g["gruppe"])}</h3><ul>' + "".join(f"<li>{e(z)}</li>" for z in g["liste"]) + "</ul>"
-    for g in r["zutaten"]
-)
-schritte = "".join(f"<li>{e(s)}</li>" for s in r["schritte"])
-gc = r.get("goatcounter_code", "").strip()
-zaehler = (
-    f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
-    if gc else ""
-)
-datenschutz = (
-    "<p class=\"klein\">Datenschutz: Diese Seite zählt Besuche und PDF-Downloads anonym mit GoatCounter. "
-    "Es werden keine Cookies gesetzt und keine persönlichen Daten gespeichert.</p>"
-    if gc else ""
-)
+def block(sp):
+    t = r[sp]
+    eck = "".join(f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>' for x in t["eckdaten"])
+    zut = "".join(
+        f'<h3>{e(g["gruppe"])}</h3><ul>' + "".join(f"<li>{e(z)}</li>" for z in g["liste"]) + "</ul>"
+        for g in t["zutaten"]
+    )
+    sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
+    datei, name = PDF[sp]
+    ds = f'<p class="klein">{e(t["datenschutz"])}</p>' if gc else ""
+    return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
+<header>
+  <img class="logo" src="kaos-logo.png" alt="KAOS Berlin Logo" width="110" height="110">
+  <p class="anlass">{e(t["anlass"])}</p>
+  <h1>{e(t["titel"])}</h1>
+  <p class="unter">{e(t["untertitel"])} 🎄</p>
+  <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})">{e(t["knopf_pdf"])}</a>
+</header>
+<main>
+  <section class="eckdaten">{eck}</section>
+  <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
+  <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
+</main>
+<footer>
+  <p>{e(t["quelle_text"])} <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. {e(t["gruss"])}</p>
+  {ds}
+</footer>
+</div>"""
+
+
+zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(r["titel"])} · KAOS Weihnachtsfeier</title>
+<title>{e(r["de"]["titel"])} · {e(r["en"]["titel"])}</title>
 <link rel="stylesheet" href="style.css">
 {zaehler}
 </head>
 <body>
-<header>
-  <img class="logo" src="kaos-logo.png" alt="KAOS Berlin Logo" width="110" height="110">
-  <p class="anlass">{e(r["anlass"])}</p>
-  <h1>{e(r["titel"])}</h1>
-  <p class="unter">{e(r["untertitel"])} 🎄</p>
-  <a class="knopf" href="rezept.pdf" download="Maulwurfkuchen-Rezept.pdf" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF heruntergeladen">Rezept als PDF herunterladen</a>
-</header>
-<main>
-  {f'<section class="eckdaten">{eckdaten}</section>' if eckdaten else ''}
-  <section class="karte">
-    <h2>Zutaten</h2>
-    {zutaten}
-  </section>
-  <section class="karte">
-    <h2>Zubereitung</h2>
-    <ol class="schritte">{schritte}</ol>
-  </section>
-</main>
-<footer>
-  <p>Rezept nach <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. Frohe Weihnachten!</p>
-  {datenschutz}
-</footer>
+<nav class="umschalter" aria-label="Sprache / Language">
+  <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
+</nav>
+{block("de")}
+{block("en")}
+<script>
+// Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
+(function () {{
+  function zeige(sp) {{
+    document.querySelectorAll(".sprache").forEach(function (el) {{ el.hidden = el.dataset.sprache !== sp; }});
+    document.querySelectorAll(".umschalter button").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
+    document.documentElement.lang = sp;
+    try {{ localStorage.setItem("sprache", sp); }} catch (e) {{}}
+  }}
+  document.querySelectorAll(".umschalter button").forEach(function (b) {{
+    b.addEventListener("click", function () {{ zeige(b.dataset.wahl); }});
+  }});
+  var gemerkt = null;
+  try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
+  var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  zeige(gemerkt || browser);
+}})();
+</script>
 </body>
 </html>
 """
 (ORDNER / "index.html").write_text(seite, encoding="utf-8")
 
-# ---------- PDF ----------
+# ---------- PDFs ----------
 rot = colors.HexColor("#b3261e")
 st_titel = ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=rot)
 st_unter = ParagraphStyle("u", fontName="Helvetica", fontSize=11, leading=15, textColor=colors.HexColor("#555555"))
@@ -83,33 +100,27 @@ st_h2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=15, leading=19,
 st_h3 = ParagraphStyle("h3", fontName="Helvetica-Bold", fontSize=11.5, leading=15, spaceBefore=6, spaceAfter=2)
 st_text = ParagraphStyle("p", fontName="Helvetica", fontSize=10.5, leading=14.5)
 
-logo = Image(str(ORDNER / "kaos-logo.png"), width=28 * mm, height=28 * mm)
-logo.hAlign = "LEFT"
-inhalt = [
-    logo,
-    Paragraph(e(r["titel"]), st_titel),
-    Spacer(1, 3 * mm),
-    Paragraph(e(r["untertitel"]), st_unter),
-    Paragraph(e(r["anlass"]), st_unter),
-]
-if r["eckdaten"]:
-    inhalt += [Spacer(1, 3 * mm), Paragraph(" · ".join(f'<b>{e(x["name"])}:</b> {e(x["wert"])}' for x in r["eckdaten"]), st_text)]
-inhalt.append(Paragraph("Zutaten", st_h2))
-for g in r["zutaten"]:
-    inhalt.append(Paragraph(e(g["gruppe"]), st_h3))
-    inhalt.append(ListFlowable([ListItem(Paragraph(e(z), st_text), leftIndent=12) for z in g["liste"]], bulletType="bullet", start="•", leftIndent=12))
-inhalt.append(Paragraph("Zubereitung", st_h2))
-inhalt.append(ListFlowable([ListItem(Paragraph(e(s), st_text), leftIndent=16) for s in r["schritte"]], bulletType="1", leftIndent=16, spaceBefore=2))
-inhalt += [Spacer(1, 8 * mm), Paragraph(f'Rezept nach {e(r["quelle_name"])}: {e(r["quelle_url"])}', st_unter)]
-
-SimpleDocTemplate(
-    str(ORDNER / "rezept.pdf"), pagesize=A4, title=r["titel"],
-    leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm,
-).build(inhalt)
+for sp, (datei, _) in PDF.items():
+    t = r[sp]
+    logo = Image(str(ORDNER / "kaos-logo.png"), width=28 * mm, height=28 * mm)
+    logo.hAlign = "LEFT"
+    inhalt = [logo, Paragraph(e(t["titel"]), st_titel), Spacer(1, 3 * mm),
+              Paragraph(e(t["untertitel"]), st_unter), Paragraph(e(t["anlass"]), st_unter)]
+    if t["eckdaten"]:
+        inhalt += [Spacer(1, 3 * mm), Paragraph(" · ".join(f'<b>{e(x["name"])}:</b> {e(x["wert"])}' for x in t["eckdaten"]), st_text)]
+    inhalt.append(Paragraph(e(t["zutaten_titel"]), st_h2))
+    for g in t["zutaten"]:
+        inhalt.append(Paragraph(e(g["gruppe"]), st_h3))
+        inhalt.append(ListFlowable([ListItem(Paragraph(e(z), st_text), leftIndent=12) for z in g["liste"]], bulletType="bullet", start="•", leftIndent=12))
+    inhalt.append(Paragraph(e(t["schritte_titel"]), st_h2))
+    inhalt.append(ListFlowable([ListItem(Paragraph(e(s), st_text), leftIndent=16) for s in t["schritte"]], bulletType="1", leftIndent=16, spaceBefore=2))
+    inhalt += [Spacer(1, 8 * mm), Paragraph(f'{e(t["quelle_text"])} {e(r["quelle_name"])}: {e(r["quelle_url"])}', st_unter)]
+    SimpleDocTemplate(str(ORDNER / datei), pagesize=A4, title=t["titel"],
+                      leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm).build(inhalt)
 
 # ---------- QR-Code ----------
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=4)
 qr.add_data(r["website_url"])
 qr.make(fit=True)
 qr.make_image(fill_color="black", back_color="white").save(ORDNER / "qr-code.png")
-print("Fertig: index.html, rezept.pdf, qr-code.png")
+print("Fertig: index.html, rezept.pdf, recipe-en.pdf, qr-code.png")

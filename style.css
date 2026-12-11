@@ -22,3 +22,7 @@ footer { text-align: center; font-size: .85rem; color: #777; padding: 1rem 1rem 
 footer a { color: var(--gruen); }
 .logo { display: block; margin: 0 auto 1rem; width: 110px; height: 110px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .klein { font-size: .75rem; max-width: 520px; margin: .6rem auto 0; }
+.umschalter { position: fixed; top: .75rem; right: .75rem; z-index: 10; display: flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.umschalter button { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: .9rem; padding: .45rem .8rem; border-radius: 999px; color: var(--gruen); cursor: pointer; }
+.umschalter button[aria-pressed="true"] { background: var(--gruen); color: #fff; }
+[hidden] { display: none !important; }

@@ -1,69 +1,148 @@
 {
-  "titel": "Maulwurfkuchen mit Banane",
-  "untertitel": "Gebacken für die Weihnachtsfeier im KAOS Berlin",
-  "anlass": "KAOS – Kreative Arbeitsgemeinschaft Oberschöneweide · Weihnachtsfeier 12.12.2026",
-  "eckdaten": [
-    {
-      "name": "Gesamtzeit",
-      "wert": "1 Std. 35 Min."
-    },
-    {
-      "name": "Zubereitung",
-      "wert": "35 Min."
-    },
-    {
-      "name": "Backen",
-      "wert": "30 Min."
-    },
-    {
-      "name": "Kühlen",
-      "wert": "30 Min."
-    },
-    {
-      "name": "Backform",
-      "wert": "Springform Ø 26 cm"
-    },
-    {
-      "name": "Niveau",
-      "wert": "Einfach"
-    }
-  ],
-  "zutaten": [
-    {
-      "gruppe": "Für den Teig",
-      "liste": [
-        "125 g weiche Butter",
-        "120 g Zucker",
-        "3 Eier",
-        "150 g Mehl",
-        "2–3 EL Kakaopulver",
-        "3 TL Backpulver",
-        "50 g Zartbitter-Schokoraspel",
-        "1 Prise Salz",
-        "5 EL Milch",
-        "etwas Butter für die Form"
-      ]
-    },
-    {
-      "gruppe": "Für die Füllung",
-      "liste": [
-        "4 Bananen (ca. 450 g)",
-        "600 g Schlagsahne",
-        "3 Packungen Sahnesteif",
-        "1 Packung Vanillezucker",
-        "50 g Zartbitter-Schokoraspel"
-      ]
-    }
-  ],
-  "schritte": [
-    "Ofen auf 180 Grad (Umluft 160 Grad) vorheizen. Springform (Ø 26 cm) gut einfetten.",
-    "Für den Teig Butter und Zucker verrühren, nach und nach die Eier sowie die Milch zugeben und alles cremig rühren. Mehl, Kakaopulver, Backpulver und Salz vermischen und zur Buttermasse geben. Alles gut durchrühren. Raspelschokolade unterheben. Den Teig in die Springform geben und im vorgeheizten Ofen ca. 25–30 Minuten backen. Vollständig auskühlen lassen.",
-    "Ist der Kuchen ausgekühlt, ihn mit einem Löffel etwa 1 cm tief aushöhlen. Dabei nach außen hin einen Rand von etwa 2 cm lassen. Die Teigstücke in einer Schüssel sammeln und zerkrümeln.",
-    "Bananen der Länge nach halbieren und den Boden damit belegen. Für die Füllung Schlagsahne kurz aufschlagen, Vanillezucker hinzugeben, dann Sahnesteif dazugeben und komplett steif schlagen. Raspelschokolade unterheben. Den belegten Kuchen mit der Sahne bestreichen, sodass in der Mitte ein kleiner Hügel aus Sahne entsteht.",
-    "Mit den Händen vorsichtig die Kuchenbrösel auf dem Kuchen verteilen und leicht andrücken. Den Kuchen bis zum Servieren kalt stellen."
-  ],
-  "quelle_name": "einfachbacken.de",
-  "quelle_url": "https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane",
   "website_url": "https://ukus-00.github.io/maulwurfkuchen-rezept/",
-  "goatcounter_code": ""
+  "quelle_url": "https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane",
+  "quelle_name": "einfachbacken.de",
+  "goatcounter_code": "",
+  "de": {
+    "titel": "Maulwurfkuchen mit Banane",
+    "untertitel": "Gebacken für die Weihnachtsfeier im KAOS Berlin",
+    "anlass": "KAOS – Kreative Arbeitsgemeinschaft Oberschöneweide · Weihnachtsfeier 12.12.2026",
+    "knopf_pdf": "Rezept als PDF herunterladen",
+    "zutaten_titel": "Zutaten",
+    "schritte_titel": "Zubereitung",
+    "quelle_text": "Rezept nach",
+    "gruss": "Frohe Weihnachten!",
+    "datenschutz": "Datenschutz: Diese Seite zählt Besuche und PDF-Downloads anonym mit GoatCounter. Es werden keine Cookies gesetzt und keine persönlichen Daten gespeichert.",
+    "eckdaten": [
+      {
+        "name": "Gesamtzeit",
+        "wert": "1 Std. 35 Min."
+      },
+      {
+        "name": "Zubereitung",
+        "wert": "35 Min."
+      },
+      {
+        "name": "Backen",
+        "wert": "30 Min."
+      },
+      {
+        "name": "Kühlen",
+        "wert": "30 Min."
+      },
+      {
+        "name": "Backform",
+        "wert": "Springform Ø 26 cm"
+      },
+      {
+        "name": "Niveau",
+        "wert": "Einfach"
+      }
+    ],
+    "zutaten": [
+      {
+        "gruppe": "Für den Teig",
+        "liste": [
+          "125 g weiche Butter",
+          "120 g Zucker",
+          "3 Eier",
+          "150 g Mehl",
+          "2–3 EL Kakaopulver",
+          "3 TL Backpulver",
+          "50 g Zartbitter-Schokoraspel",
+          "1 Prise Salz",
+          "5 EL Milch",
+          "etwas Butter für die Form"
+        ]
+      },
+      {
+        "gruppe": "Für die Füllung",
+        "liste": [
+          "4 Bananen (ca. 450 g)",
+          "600 g Schlagsahne",
+          "3 Packungen Sahnesteif",
+          "1 Packung Vanillezucker",
+          "50 g Zartbitter-Schokoraspel"
+        ]
+      }
+    ],
+    "schritte": [
+      "Ofen auf 180 Grad (Umluft 160 Grad) vorheizen. Springform (Ø 26 cm) gut einfetten.",
+      "Für den Teig Butter und Zucker verrühren, nach und nach die Eier sowie die Milch zugeben und alles cremig rühren. Mehl, Kakaopulver, Backpulver und Salz vermischen und zur Buttermasse geben. Alles gut durchrühren. Raspelschokolade unterheben. Den Teig in die Springform geben und im vorgeheizten Ofen ca. 25–30 Minuten backen. Vollständig auskühlen lassen.",
+      "Ist der Kuchen ausgekühlt, ihn mit einem Löffel etwa 1 cm tief aushöhlen. Dabei nach außen hin einen Rand von etwa 2 cm lassen. Die Teigstücke in einer Schüssel sammeln und zerkrümeln.",
+      "Bananen der Länge nach halbieren und den Boden damit belegen. Für die Füllung Schlagsahne kurz aufschlagen, Vanillezucker hinzugeben, dann Sahnesteif dazugeben und komplett steif schlagen. Raspelschokolade unterheben. Den belegten Kuchen mit der Sahne bestreichen, sodass in der Mitte ein kleiner Hügel aus Sahne entsteht.",
+      "Mit den Händen vorsichtig die Kuchenbrösel auf dem Kuchen verteilen und leicht andrücken. Den Kuchen bis zum Servieren kalt stellen."
+    ]
+  },
+  "en": {
+    "titel": "Mole Cake with Banana",
+    "untertitel": "Baked for the KAOS Berlin Christmas party",
+    "anlass": "KAOS – Kreative Arbeitsgemeinschaft Oberschöneweide · Christmas party 12 Dec 2026",
+    "knopf_pdf": "Download recipe as PDF",
+    "zutaten_titel": "Ingredients",
+    "schritte_titel": "Instructions",
+    "quelle_text": "Recipe based on",
+    "gruss": "Merry Christmas!",
+    "datenschutz": "Privacy: this page counts visits and PDF downloads anonymously with GoatCounter. No cookies are set and no personal data is stored.",
+    "eckdaten": [
+      {
+        "name": "Total time",
+        "wert": "1 h 35 min"
+      },
+      {
+        "name": "Prep",
+        "wert": "35 min"
+      },
+      {
+        "name": "Baking",
+        "wert": "30 min"
+      },
+      {
+        "name": "Cooling",
+        "wert": "30 min"
+      },
+      {
+        "name": "Pan",
+        "wert": "Springform Ø 26 cm"
+      },
+      {
+        "name": "Difficulty",
+        "wert": "Easy"
+      }
+    ],
+    "zutaten": [
+      {
+        "gruppe": "For the batter",
+        "liste": [
+          "125 g soft butter",
+          "120 g sugar",
+          "3 eggs",
+          "150 g flour",
+          "2–3 tbsp cocoa powder",
+          "3 tsp baking powder",
+          "50 g dark chocolate shavings",
+          "1 pinch of salt",
+          "5 tbsp milk",
+          "a little butter for the pan"
+        ]
+      },
+      {
+        "gruppe": "For the filling",
+        "liste": [
+          "4 bananas (approx. 450 g)",
+          "600 g whipping cream",
+          "3 packets cream stabiliser (Sahnesteif)",
+          "1 packet vanilla sugar",
+          "50 g dark chocolate shavings"
+        ]
+      }
+    ],
+    "schritte": [
+      "Preheat the oven to 180 °C (160 °C fan). Grease a springform pan (Ø 26 cm) well.",
+      "For the batter, beat the butter and sugar together, gradually add the eggs and the milk and beat until creamy. Mix the flour, cocoa powder, baking powder and salt and add to the butter mixture. Stir everything well. Fold in the chocolate shavings. Pour the batter into the springform pan and bake in the preheated oven for about 25–30 minutes. Let it cool completely.",
+      "Once the cake has cooled, hollow it out with a spoon to a depth of about 1 cm, leaving a rim of about 2 cm around the edge. Collect the removed pieces of cake in a bowl and crumble them.",
+      "Halve the bananas lengthwise and lay them on the base. For the filling, briefly whip the cream, add the vanilla sugar, then add the cream stabiliser and whip until completely stiff. Fold in the chocolate shavings. Spread the cream over the banana layer so that a small mound of cream forms in the middle.",
+      "Carefully scatter the cake crumbs over the cake with your hands and press them down lightly. Keep the cake chilled until serving."
+    ]
+  }
 }

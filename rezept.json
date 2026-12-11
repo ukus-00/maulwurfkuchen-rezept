@@ -74,7 +74,10 @@
       "Mit den Händen vorsichtig die Kuchenbrösel auf dem Kuchen verteilen und leicht andrücken. Den Kuchen bis zum Servieren kalt stellen."
     ],
     "gebacken_von": "Gebacken von Nico",
-    "foto_alt": "Nico, der Bäcker dieses Kuchens"
+    "foto_alt": "Nico, der Bäcker dieses Kuchens",
+    "foto_fertig_alt": "Der fertige Maulwurfkuchen in der Springform",
+    "foto_fertig_text": "So sieht er aus – der fertige Maulwurfkuchen",
+    "galerie_titel": "So ist der Kuchen entstanden"
   },
   "en": {
     "titel": "Mole Cake with Banana",
@@ -147,6 +150,11 @@
       "Carefully scatter the cake crumbs over the cake with your hands and press them down lightly. Keep the cake chilled until serving."
     ],
     "gebacken_von": "Baked by Nico",
-    "foto_alt": "Nico, the baker of this cake"
-  }
+    "foto_alt": "Nico, the baker of this cake",
+    "foto_fertig_alt": "The finished mole cake in the springform pan",
+    "foto_fertig_text": "Here it is – the finished mole cake",
+    "galerie_titel": "How the cake was made"
+  },
+  "foto_fertig": "fotos/fertig.jpg",
+  "fotos_schritte": []
 }

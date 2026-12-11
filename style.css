@@ -29,3 +29,9 @@ footer a { color: var(--gruen); }
 .baecker { display: flex; align-items: center; gap: 1rem; background: #fff; border-radius: 16px; padding: .8rem 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 .baecker img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--rot); flex-shrink: 0; }
 .baecker p { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gruen); }
+.held { margin: 0 0 1rem; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.held img { display: block; width: 100%; height: auto; }
+.held figcaption, .galerie figcaption { padding: .6rem .9rem; font-size: .9rem; color: #555; text-align: center; }
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; }
+.galerie figure { margin: 0; background: var(--papier); border-radius: 12px; overflow: hidden; }
+.galerie img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }

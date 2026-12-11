@@ -32,6 +32,13 @@ def block(sp):
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
     ds = f'<p class="klein">{e(t["datenschutz"])}</p>' if gc else ""
+    held = (f'<figure class="held"><img src="{r["foto_fertig"]}" alt="{e(t["foto_fertig_alt"])}" loading="lazy">'
+            f'<figcaption>{e(t["foto_fertig_text"])}</figcaption></figure>') if r.get("foto_fertig") else ""
+    bilder = "".join(
+        f'<figure><img src="{f["datei"]}" alt="{e(f[sp])}" loading="lazy"><figcaption>{e(f[sp])}</figcaption></figure>'
+        for f in r.get("fotos_schritte", [])
+    )
+    galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
   <img class="logo" src="kaos-logo.png" alt="KAOS Berlin Logo" width="110" height="110">
@@ -41,10 +48,12 @@ def block(sp):
   <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
 </header>
 <main>
+  {held}
   <section class="baecker"><img src="nico.jpg" alt="{e(t["foto_alt"])}" width="96" height="96"><p>{e(t["gebacken_von"])} 👨‍🍳</p></section>
   <section class="eckdaten">{eck}</section>
   <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
   <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
+  {galerie}
 </main>
 <footer>
   <p>{e(t["quelle_text"])} <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. {e(t["gruss"])}</p>

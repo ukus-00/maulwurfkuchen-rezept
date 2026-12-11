@@ -21,3 +21,4 @@ li { margin: .25rem 0; }
 footer { text-align: center; font-size: .85rem; color: #777; padding: 1rem 1rem 2.5rem; }
 footer a { color: var(--gruen); }
 .logo { display: block; margin: 0 auto 1rem; width: 110px; height: 110px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.klein { font-size: .75rem; max-width: 520px; margin: .6rem auto 0; }

@@ -27,6 +27,16 @@ zutaten = "".join(
     for g in r["zutaten"]
 )
 schritte = "".join(f"<li>{e(s)}</li>" for s in r["schritte"])
+gc = r.get("goatcounter_code", "").strip()
+zaehler = (
+    f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+    if gc else ""
+)
+datenschutz = (
+    "<p class=\"klein\">Datenschutz: Diese Seite zählt Besuche und PDF-Downloads anonym mit GoatCounter. "
+    "Es werden keine Cookies gesetzt und keine persönlichen Daten gespeichert.</p>"
+    if gc else ""
+)
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -35,6 +45,7 @@ seite = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(r["titel"])} · KAOS Weihnachtsfeier</title>
 <link rel="stylesheet" href="style.css">
+{zaehler}
 </head>
 <body>
 <header>
@@ -42,7 +53,7 @@ seite = f"""<!DOCTYPE html>
   <p class="anlass">{e(r["anlass"])}</p>
   <h1>{e(r["titel"])}</h1>
   <p class="unter">{e(r["untertitel"])} 🎄</p>
-  <a class="knopf" href="rezept.pdf" download="Maulwurfkuchen-Rezept.pdf">Rezept als PDF herunterladen</a>
+  <a class="knopf" href="rezept.pdf" download="Maulwurfkuchen-Rezept.pdf" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF heruntergeladen">Rezept als PDF herunterladen</a>
 </header>
 <main>
   {f'<section class="eckdaten">{eckdaten}</section>' if eckdaten else ''}
@@ -57,6 +68,7 @@ seite = f"""<!DOCTYPE html>
 </main>
 <footer>
   <p>Rezept nach <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. Frohe Weihnachten!</p>
+  {datenschutz}
 </footer>
 </body>
 </html>

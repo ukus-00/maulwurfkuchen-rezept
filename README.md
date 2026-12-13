@@ -7,3 +7,4 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 - Website: https://ukus-00.github.io/maulwurfkuchen-rezept/
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
+- Statistik im Admin-Bereich: Sterne kommen aus Supabase, Besuche aus den öffentlichen GoatCounter-Zählern. Dafür in GoatCounter unter Settings „Allow adding visitor counts on your website“ einschalten. Kein GoatCounter-API-Token in die Seite schreiben!

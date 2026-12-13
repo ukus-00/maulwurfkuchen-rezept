@@ -38,12 +38,25 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   .eintrag .ohne { color: var(--leise); font-style: italic; }
   .loeschen { background: none; border: 1px solid var(--rand); color: var(--rot-text); border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; align-self: start; }
   .loeschen.sicher { background: var(--rot); color: #fff; border-color: var(--rot); }
+  .abschnitt { margin: 1.4rem 0 .6rem; font-size: 1.1rem; color: var(--leise2); }
+  .kachel small { display: block; font-size: .75rem; color: var(--leise); }
+  .hinweis { font-size: .85rem; color: var(--leise); margin: .2rem 0 1rem; }
+  .hinweis a { color: var(--gruen-text); }
+  .verlauf { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; align-items: end; height: 140px; border-bottom: 1px solid var(--rand); }
+  .verlauf .tag { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; cursor: default; }
+  .verlauf .tag i { display: block; width: 70%; max-width: 28px; background: #f2b01e; border-radius: 4px 4px 0 0; }
+  .verlauf .tag b { font-size: .75rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .verlauf .tag:hover i, .verlauf .tag:focus i { background: #d99a0b; }
+  .verlauf .tag:hover::after, .verlauf .tag:focus::after { content: attr(data-tipp); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--text); color: var(--papier); font-size: .75rem; padding: .3rem .55rem; border-radius: 6px; z-index: 2; }
+  .verlauf .tag:nth-child(-n+3)::after { left: 0; transform: none; }
+  .verlauf .tag:nth-last-child(-n+3)::after { left: auto; right: 0; transform: none; }
+  .achse { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; font-size: .7rem; color: var(--leise); text-align: center; margin-top: .3rem; }
 </style>
 </head>
 <body class="admin">
 <header>
   <p class="anlass">Nur für Nico</p>
-  <h1>Admin-Bereich · Bewertungen</h1>
+  <h1>Admin-Bereich · Statistik</h1>
 </header>
 <main>
   <!-- 1. Anmeldung -->
@@ -66,11 +79,27 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
         <button type="button" class="leise-knopf" id="abmelden">Abmelden</button>
       </div>
     </div>
+    <h2 class="abschnitt">Besuche (GoatCounter)</h2>
+    <div class="kacheln">
+      <div class="kachel"><span>Besuche gesamt</span><strong id="b-gesamt">–</strong></div>
+      <div class="kachel"><span>Letzte 7 Tage</span><strong id="b-woche">–</strong></div>
+      <div class="kachel"><span>PDF-Downloads</span><strong id="b-pdf">–</strong><small id="b-pdf-teile"></small></div>
+      <div class="kachel"><span>Sterne-Klicks</span><strong id="b-sterne">–</strong><small>als Ereignis gezählt</small></div>
+    </div>
+    <p class="hinweis" id="besuche-hinweis"></p>
+
+    <h2 class="abschnitt">Sterne (Supabase)</h2>
     <div class="kacheln">
       <div class="kachel"><span>Bewertungen</span><strong id="k-anzahl">–</strong></div>
       <div class="kachel"><span>Durchschnitt</span><strong id="k-schnitt">–</strong></div>
       <div class="kachel"><span>Mit Kommentar</span><strong id="k-kommentare">–</strong></div>
     </div>
+    <section class="karte">
+      <h2>Bewertungen der letzten 14 Tage</h2>
+      <div class="verlauf" id="verlauf" role="img" aria-label="Bewertungen pro Tag"></div>
+      <div class="achse" id="achse" aria-hidden="true"></div>
+      <p class="hinweis" id="verlauf-text"></p>
+    </section>
     <section class="karte">
       <h2>Verteilung</h2>
       <div id="verteilung"></div>
@@ -151,7 +180,88 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     return new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Uhr";
   }
 
+  // ---------- Bewertungen pro Tag (letzte 14 Tage) ----------
+  function tagSchluessel(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function zeigeVerlauf(rows) {
+    var tage = [], heute = new Date();
+    for (var i = 13; i >= 0; i--) {
+      var d = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate() - i);
+      tage.push({ datum: d, key: tagSchluessel(d), n: 0, summe: 0 });
+    }
+    var nachKey = {};
+    tage.forEach(function (t) { nachKey[t.key] = t; });
+    rows.forEach(function (r) {
+      var t = nachKey[tagSchluessel(new Date(r.erstellt_am))];
+      if (t) { t.n++; t.summe += r.sterne; }
+    });
+    var max = Math.max.apply(null, tage.map(function (t) { return t.n; })) || 1;
+    var gesamt = 0;
+    $("verlauf").innerHTML = tage.map(function (t) {
+      gesamt += t.n;
+      var tag = t.datum.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+      var tipp = tag + ": " + t.n + (t.n === 1 ? " Bewertung" : " Bewertungen") +
+        (t.n ? ", Ø " + (t.summe / t.n).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " ★" : "");
+      var hoehe = t.n ? Math.max(t.n / max * 85, 3) : 0;
+      return '<div class="tag" tabindex="0" data-tipp="' + text(tipp) + '" aria-label="' + text(tipp) + '">' +
+        (t.n ? "<b>" + t.n + "</b>" : "") + '<i style="height:' + hoehe + '%"></i></div>';
+    }).join("");
+    $("achse").innerHTML = tage.map(function (t, i) {
+      return "<span>" + (i % 2 === 1 || i === 13 ? t.datum.getDate() + "." : "") + "</span>";
+    }).join("");
+    $("verlauf-text").textContent = gesamt + (gesamt === 1 ? " Bewertung" : " Bewertungen") + " in den letzten 14 Tagen. Fahre über einen Balken für Details.";
+  }
+
+  // ---------- Besuche von GoatCounter ----------
+  // Ohne geheimen Schlüssel: Wir lesen nur die öffentlichen Zähler
+  // (https://CODE.goatcounter.com/counter/PFAD.json). Dafür muss in GoatCounter
+  // unter Settings die Option "Allow adding visitor counts on your website" an sein.
+  // Den API-Schlüssel (Token) NIEMALS in diese Seite schreiben!
+  var GC_CODE = null;
+  function gcCode() {
+    if (GC_CODE) return Promise.resolve(GC_CODE);
+    return fetch("rezept.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      GC_CODE = (j.goatcounter_code || "").trim();
+      if (!GC_CODE) throw new Error("kein GoatCounter-Code");
+      return GC_CODE;
+    });
+  }
+  function zaehler(code, pfad, start) {
+    var url = "https://" + code + ".goatcounter.com/counter/" + encodeURIComponent(pfad) + ".json" + (start ? "?start=" + start : "");
+    return fetch(url).then(function (r) {
+      if (r.status === 404) return 0; // Pfad noch nie gezählt
+      if (!r.ok) throw new Error("GoatCounter " + r.status);
+      return r.json().then(function (j) { return parseInt(String(j.count).replace(/\D/g, ""), 10) || 0; });
+    });
+  }
+  function zahl(n) { return n.toLocaleString("de-DE"); }
+  function ladeBesuche() {
+    $("besuche-hinweis").textContent = "";
+    var vor7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+    gcCode().then(function (code) {
+      var sterne = [1, 2, 3, 4, 5].map(function (n) { return zaehler(code, "bewertung-" + n + "-sterne"); });
+      return Promise.all([
+        zaehler(code, "TOTAL"),
+        zaehler(code, "TOTAL", vor7),
+        zaehler(code, "pdf-download-de"),
+        zaehler(code, "pdf-download-en"),
+        Promise.all(sterne)
+      ]).then(function (w) {
+        $("b-gesamt").textContent = zahl(w[0]);
+        $("b-woche").textContent = zahl(w[1]);
+        $("b-pdf").textContent = zahl(w[2] + w[3]);
+        $("b-pdf-teile").textContent = "DE " + zahl(w[2]) + " · EN " + zahl(w[3]);
+        $("b-sterne").textContent = zahl(w[4].reduce(function (a, b) { return a + b; }, 0));
+        $("besuche-hinweis").innerHTML = 'GoatCounter aktualisiert diese Zahlen nur alle paar Stunden. Alle Details: <a href="https://' +
+          text(code) + '.goatcounter.com" target="_blank" rel="noopener">' + text(code) + ".goatcounter.com</a>";
+      });
+    }).catch(function () {
+      ["b-gesamt", "b-woche", "b-pdf", "b-sterne"].forEach(function (id) { $(id).textContent = "–"; });
+      $("besuche-hinweis").textContent = 'Besuche konnten nicht geladen werden. Ist in GoatCounter unter Settings die Option "Allow adding visitor counts on your website" eingeschaltet?';
+    });
+  }
+
   function laden() {
+    ladeBesuche();
     $("daten-fehler").textContent = "";
     db("GET", "bewertungen?select=*&order=erstellt_am.desc").then(function (rows) {
       rows = rows || [];
@@ -167,6 +277,7 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
         html += '<div class="balken"><span>' + s + ' ★</span><div><i style="width:' + (n ? c / n * 100 : 0) + '%"></i></div><span>' + c + "</span></div>";
       }
       $("verteilung").innerHTML = html;
+      zeigeVerlauf(rows);
 
       if (!n) {
         $("liste").innerHTML = '<p class="ohne">Noch keine Bewertungen sichtbar. Falls es doch schon welche gibt: Ist dein Konto in der Tabelle "admins" eingetragen?</p>';

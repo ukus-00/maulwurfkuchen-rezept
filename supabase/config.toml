@@ -1,0 +1,5 @@
+# Nur relevant, falls du die Supabase-CLI benutzt.
+# Die Funktion prüft selbst ein Geheimnis (Header x-webhook-geheimnis),
+# daher braucht sie keinen Supabase-Login-Token.
+[functions.neue-bewertung]
+verify_jwt = false

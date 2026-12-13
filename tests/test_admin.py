@@ -1,0 +1,102 @@
+"""Browser-Tests für den Admin-Bereich (admin.html), mit abgefangenem Supabase."""
+import json
+
+import pytest
+from playwright.sync_api import expect
+
+AUTH = "supabase.co/auth/v1/token"
+REST = "supabase.co/rest/v1/bewertungen"
+
+ZEILEN = [
+    {"id": 2, "erstellt_am": "2026-12-12T19:30:00Z", "sterne": 5, "kommentar": "<b>Top</b>", "sprache": "de"},
+    {"id": 1, "erstellt_am": "2026-12-12T18:00:00Z", "sterne": 2, "kommentar": None, "sprache": "en"},
+]
+
+
+@pytest.fixture
+def anmelden(page, server, netz):
+    def los(zeilen=ZEILEN):
+        netz.antwort(AUTH, body={"access_token": "t1", "refresh_token": "r1", "user": {"email": "nico@example.org"}})
+        netz.antwort(REST, body=zeilen)
+        page.goto(server + "/admin.html")
+        page.fill('input[name="email"]', "nico@example.org")
+        page.fill('input[name="password"]', "geheim")
+        page.click("#login-form button")
+        expect(page.locator("#bereich")).to_be_visible()
+    return los
+
+
+def test_falsches_passwort(page, server, netz):
+    netz.antwort(AUTH, status=400, body={"error": "invalid_grant"})
+    page.goto(server + "/admin.html")
+    expect(page.locator("#bereich")).to_be_hidden()
+    page.fill('input[name="email"]', "nico@example.org")
+    page.fill('input[name="password"]', "falsch")
+    page.click("#login-form button")
+    expect(page.locator("#login-fehler")).to_contain_text("Anmeldung fehlgeschlagen")
+    expect(page.locator("#bereich")).to_be_hidden()
+
+
+def test_uebersicht_nach_anmeldung(page, anmelden, netz):
+    anmelden()
+    expect(page.locator("#angemeldet")).to_have_text("Angemeldet als nico@example.org")
+    expect(page.locator("#k-anzahl")).to_have_text("2")
+    expect(page.locator("#k-schnitt")).to_have_text("3,5 ★")
+    expect(page.locator("#k-kommentare")).to_have_text("1")
+    expect(page.locator(".eintrag")).to_have_count(2)
+    expect(page.locator("#verteilung .balken")).to_have_count(5)
+    get = netz.an(REST)[0]
+    assert get["methode"] == "GET"
+    assert json.loads(page.evaluate("sessionStorage.getItem('admin-sitzung')"))["token"] == "t1"
+
+
+def test_kommentar_wird_nicht_als_html_ausgefuehrt(page, anmelden):
+    anmelden()
+    expect(page.locator(".eintrag .kommentar").first).to_have_text("<b>Top</b>")
+    expect(page.locator(".eintrag .kommentar b")).to_have_count(0)
+
+
+def test_keine_bewertungen(page, anmelden):
+    anmelden([])
+    expect(page.locator("#k-anzahl")).to_have_text("0")
+    expect(page.locator("#k-schnitt")).to_have_text("–")
+    expect(page.locator("#liste")).to_contain_text("Noch keine Bewertungen")
+
+
+def test_loeschen_braucht_zwei_klicks(page, anmelden, netz):
+    anmelden()
+    netz.antwort(REST + "?id=eq.2", status=204)
+    knopf = page.locator('.loeschen[data-id="2"]')
+    knopf.click()
+    expect(knopf).to_have_text("Wirklich löschen?")
+    assert [a for a in netz.anfragen if a["methode"] == "DELETE"] == []
+    knopf.click()
+    page.wait_for_timeout(300)
+    loesch = [a for a in netz.anfragen if a["methode"] == "DELETE"]
+    assert len(loesch) == 1 and loesch[0]["url"].endswith("bewertungen?id=eq.2")
+
+
+def test_abgelaufenes_token_wird_erneuert(page, anmelden, netz):
+    anmelden()
+    netz.antwort(REST, status=401, body={})
+    zaehler = {"n": 0}
+
+    def neu(route):
+        zaehler["n"] += 1
+        if zaehler["n"] == 1:
+            return route.fulfill(status=401, body="{}")
+        return route.fulfill(status=200, content_type="application/json", body=json.dumps(ZEILEN[:1]))
+    page.route("**/rest/v1/bewertungen?select=*", neu)
+    page.click("#neu-laden")
+    expect(page.locator("#k-anzahl")).to_have_text("1")
+    refresh = [a for a in netz.an(AUTH) if "refresh_token" in a["url"]]
+    assert len(refresh) == 1
+
+
+def test_abmelden(page, anmelden, netz):
+    anmelden()
+    page.click("#abmelden")
+    expect(page.locator("#login-fehler")).to_have_text("Du bist abgemeldet.")
+    assert page.evaluate("sessionStorage.getItem('admin-sitzung')") is None
+    page.reload()
+    expect(page.locator("#login")).to_be_visible()

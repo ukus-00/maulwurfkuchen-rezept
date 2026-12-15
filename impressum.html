@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum · Legal notice (Impressum)</title>
+<link rel="stylesheet" href="style.css">
+<script>
+try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="leiste">
+  <nav class="umschalter" aria-label="Sprache / Language">
+    <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
+  </nav>
+</div>
+<div class="sprache" lang="de" data-sprache="de">
+<header class="schmal">
+  <p class="anlass"><a href="./">← Zurück zum Rezept</a></p>
+  <h1>Impressum</h1>
+</header>
+<main class="text">
+  <section class="karte"><h2>Angaben gemäß § 5 DDG</h2><p class="anschrift"><mark>[bitte eintragen]</mark><br><mark>[bitte eintragen]</mark></p></section><section class="karte"><h2>Kontakt</h2><p>E-Mail: <mark>[bitte eintragen]</mark></p></section><section class="karte"><h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p><mark>[bitte eintragen]</mark>, Anschrift wie oben.</p></section><section class="karte"><h2>Hinweis</h2><p>Dies ist eine private, nicht kommerzielle Website mit einem Kuchenrezept für die Weihnachtsfeier im KAOS Berlin. Das Rezept ist nachgebacken nach einer Vorlage von einfachbacken.de.</p><p>Für die Inhalte verlinkter fremder Websites sind ausschließlich deren Betreiber verantwortlich.</p></section>
+  <p class="klein">Stand: Dezember 2026</p>
+</main>
+<footer>
+  <p class="rechtliches"><a href="./">Maulwurfkuchen mit Banane</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+</div>
+<div class="sprache" lang="en" data-sprache="en">
+<header class="schmal">
+  <p class="anlass"><a href="./">← Back to the recipe</a></p>
+  <h1>Legal notice (Impressum)</h1>
+</header>
+<main class="text">
+  <section class="karte"><h2>Information pursuant to § 5 DDG (German Digital Services Act)</h2><p class="anschrift"><mark>[please fill in]</mark><br><mark>[please fill in]</mark></p></section><section class="karte"><h2>Contact</h2><p>Email: <mark>[please fill in]</mark></p></section><section class="karte"><h2>Responsible for the content pursuant to § 18 (2) MStV</h2><p><mark>[please fill in]</mark>, address as above.</p></section><section class="karte"><h2>Note</h2><p>This is a private, non-commercial website with a cake recipe for the KAOS Berlin Christmas party. The recipe is based on one from einfachbacken.de.</p><p>The operators of linked external websites are solely responsible for their content.</p></section>
+  <p class="klein">Last updated: December 2026. This is a translation for convenience; the German version is the binding one.</p>
+</main>
+<footer>
+  <p class="rechtliches"><a href="./">Mole Cake with Banana</a> · <a href="impressum.html">Legal notice</a> · <a href="datenschutz.html">Privacy policy</a></p>
+</footer>
+</div>
+<script>
+// Sprachumschalter wie auf der Rezeptseite, mit derselben gemerkten Wahl.
+(function () {
+  function zeige(sp) {
+    document.querySelectorAll(".sprache").forEach(function (el) { el.hidden = el.dataset.sprache !== sp; });
+    document.querySelectorAll("[data-wahl]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.wahl === sp); });
+    document.documentElement.lang = sp;
+    try { localStorage.setItem("sprache", sp); } catch (e) {}
+  }
+  document.querySelectorAll("[data-wahl]").forEach(function (b) {
+    b.addEventListener("click", function () { zeige(b.dataset.wahl); });
+  });
+  var gemerkt = null;
+  try { gemerkt = localStorage.getItem("sprache"); } catch (e) {}
+  var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  zeige(gemerkt || browser);
+})();
+</script>
+</body>
+</html>

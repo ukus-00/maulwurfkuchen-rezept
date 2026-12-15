@@ -3,7 +3,8 @@
 Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Code neben dem Kuchen und sehen Zutaten und Zubereitung, inklusive PDF-Download.
 
 - Inhalt ändern: `rezept.json` bearbeiten
-- Neu bauen: `python3 werkzeuge/bauen.py` (erzeugt `index.html`, `rezept.pdf`, `recipe-en.pdf`, `qr-code.png`), danach `python3 werkzeuge/aushang.py` (A4-Aushang)
+- Impressum und Datenschutz: Texte und eigene Angaben (Name, Anschrift, E-Mail) in `rechtliches.json`, daraus entstehen `impressum.html` und `datenschutz.html`. Wer einen neuen Dienst einbaut, ergänzt ihn dort.
+- Neu bauen: `python3 werkzeuge/bauen.py` (erzeugt `index.html`, `impressum.html`, `datenschutz.html`, `rezept.pdf`, `recipe-en.pdf`, `qr-code.png`), danach `python3 werkzeuge/aushang.py` (A4-Aushang)
 - Website: https://maulwurfcake.de/
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`

@@ -22,11 +22,12 @@ def neu_gebaut(tmp_path_factory):
     return kopie
 
 
-def test_index_html_ist_aktuell(neu_gebaut):
-    """Wer rezept.json ändert, muss bauen.py laufen lassen. Sonst schlägt dieser Test fehl."""
-    neu = (neu_gebaut / "index.html").read_text(encoding="utf-8")
-    alt = (ORDNER / "index.html").read_text(encoding="utf-8")
-    assert neu == alt, "index.html ist nicht aktuell: bitte python3 werkzeuge/bauen.py ausführen"
+@pytest.mark.parametrize("seite", ["index.html", "impressum.html", "datenschutz.html"])
+def test_index_html_ist_aktuell(neu_gebaut, seite):
+    """Wer rezept.json oder rechtliches.json ändert, muss bauen.py laufen lassen. Sonst schlägt dieser Test fehl."""
+    neu = (neu_gebaut / seite).read_text(encoding="utf-8")
+    alt = (ORDNER / seite).read_text(encoding="utf-8")
+    assert neu == alt, f"{seite} ist nicht aktuell: bitte python3 werkzeuge/bauen.py ausführen"
 
 
 def pdf_text(pfad):
@@ -82,10 +83,10 @@ class Verweise(HTMLParser):
         for feld in ("src", "href"):
             wert = a.get(feld)
             if wert and not wert.startswith(("http://", "https://", "#", "mailto:")):
-                self.pfade.append(wert)
+                self.pfade.append("index.html" if wert == "./" else wert)
 
 
-@pytest.mark.parametrize("seite", ["index.html", "admin.html"])
+@pytest.mark.parametrize("seite", ["index.html", "admin.html", "impressum.html", "datenschutz.html"])
 def test_alle_lokalen_dateien_existieren(seite):
     p = Verweise()
     p.feed((ORDNER / seite).read_text(encoding="utf-8"))
@@ -121,3 +122,28 @@ def test_html_wird_escaped(tmp_path):
     html = (kopie / "index.html").read_text(encoding="utf-8")
     assert "<script>alert(1)</script>" not in html
     assert "&lt;script&gt;alert(1)&lt;/script&gt; &amp; mehr" in html
+
+
+def test_impressum_ist_ausgefuellt():
+    """Name, Anschrift und E-Mail in rechtliches.json eintragen, sonst ist das Impressum unvollständig."""
+    import json
+    a = json.loads((ORDNER / "rechtliches.json").read_text(encoding="utf-8"))["angaben"]
+    assert a["name"].strip(), "Name fehlt in rechtliches.json"
+    assert [z for z in a["anschrift"] if z.strip()], "Anschrift fehlt in rechtliches.json"
+    assert "@" in a["email"], "E-Mail fehlt in rechtliches.json"
+    for seite in ("impressum.html", "datenschutz.html"):
+        assert "<mark>" not in (ORDNER / seite).read_text(encoding="utf-8"), f"Platzhalter in {seite}"
+
+
+def test_rechtsangaben_werden_escaped(tmp_path):
+    import json
+    kopie = tmp_path / "projekt"
+    shutil.copytree(ORDNER, kopie, ignore=shutil.ignore_patterns(".git", "tests", "__pycache__", ".pytest_cache", "fotos", "*.pdf"))
+    rl = json.loads((kopie / "rechtliches.json").read_text(encoding="utf-8"))
+    rl["angaben"] = {"name": "Nico <b>", "anschrift": ["Straße 1 & 2"], "email": "a@b.de"}
+    (kopie / "rechtliches.json").write_text(json.dumps(rl, ensure_ascii=False), encoding="utf-8")
+    erg = subprocess.run([sys.executable, str(kopie / "werkzeuge" / "bauen.py")], capture_output=True, text=True, cwd=kopie)
+    assert erg.returncode == 0, erg.stderr
+    html = (kopie / "impressum.html").read_text(encoding="utf-8")
+    assert "Nico &lt;b&gt;" in html and "Straße 1 &amp; 2" in html and 'href="mailto:a@b.de"' in html
+    assert "<mark>" not in html

@@ -32,8 +32,8 @@ Das Zufallswort brauchst du in Schritt 4 noch einmal.
 1. **Edge Functions** → **Deploy a new function** → **Via Editor**.
 2. Name: `neue-bewertung` (genau so).
 3. Den Inhalt von `supabase/functions/neue-bewertung/index.ts` komplett einfügen → **Deploy**.
-4. In der Funktion unter **Details/Settings** den Schalter **„Enforce JWT verification“ ausschalten**
-   und speichern. Grund: Der Webhook meldet sich mit dem Zufallswort an, nicht mit einem Login.
+4. In der Funktion auf den Reiter **Settings** wechseln, den Schalter **„Verify JWT with legacy secret“**
+   (früher „Enforce JWT verification“) ausschalten und **Save changes** klicken. Grund: Der Webhook meldet sich mit dem Zufallswort an, nicht mit einem Login.
 
 ## 4. Database Webhook anlegen
 

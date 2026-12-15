@@ -7,4 +7,15 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 - Website: https://ukus-00.github.io/maulwurfkuchen-rezept/
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
-- Statistik im Admin-Bereich: Sterne kommen aus Supabase, Besuche aus den öffentlichen GoatCounter-Zählern. Dafür in GoatCounter unter Settings „Allow adding visitor counts on your website“ einschalten. Kein GoatCounter-API-Token in die Seite schreiben!
+- Mail an Nico bei neuer Bewertung: Edge Function in `supabase/functions/neue-bewertung/`, Einrichtung in `werkzeuge/mail-bei-bewertung.md`
+
+## Tests
+
+Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico) und den Admin-Bereich. Supabase, GoatCounter und Web3Forms werden dabei nur simuliert, echte Daten bleiben unberührt.
+
+```
+pip install -r tests/requirements.txt
+python3 -m pytest tests
+```
+
+Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Actions“). Schlägt `test_index_html_ist_aktuell` fehl, wurde `rezept.json` geändert, ohne `python3 werkzeuge/bauen.py` laufen zu lassen.

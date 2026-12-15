@@ -1,0 +1,55 @@
+"""Prüft, dass rezept.json vollständig ist und alle Dateien existieren."""
+from conftest import ORDNER
+
+SPRACHEN = ("de", "en")
+
+
+def test_beide_sprachen_haben_dieselben_felder(rezept):
+    assert set(rezept["de"]) == set(rezept["en"])
+
+
+def test_pflichtfelder_sind_gefuellt(rezept):
+    for feld in ("website_url", "quelle_url", "quelle_name"):
+        assert rezept[feld].strip(), feld
+    for sp in SPRACHEN:
+        t = rezept[sp]
+        for feld in ("titel", "untertitel", "knopf_pdf", "zutaten_titel", "schritte_titel"):
+            assert t[feld].strip(), f"{sp}.{feld}"
+        assert t["schritte"], f"{sp}: keine Zubereitungsschritte"
+        assert t["zutaten"], f"{sp}: keine Zutaten"
+        for gruppe in t["zutaten"]:
+            assert gruppe["gruppe"].strip() and gruppe["liste"], f"{sp}: leere Zutatengruppe"
+
+
+def test_deutsch_und_englisch_passen_zusammen(rezept):
+    de, en = rezept["de"], rezept["en"]
+    assert len(de["schritte"]) == len(en["schritte"])
+    assert len(de["eckdaten"]) == len(en["eckdaten"])
+    assert [len(g["liste"]) for g in de["zutaten"]] == [len(g["liste"]) for g in en["zutaten"]]
+
+
+def test_platzhalter_fuer_sterne_texte(rezept):
+    for sp in SPRACHEN:
+        t = rezept[sp]
+        assert "{n}" in t["sterne_label"]
+        assert "{d}" in t["schnitt"] and "{n}" in t["schnitt"]
+
+
+def test_datenschutz_text_laesst_sich_aufteilen(rezept):
+    """bauen.py teilt den Datenschutztext vor 'Nachrichten an Nico' / 'Messages to Nico'."""
+    assert " Nachrichten an Nico" in rezept["de"]["datenschutz"]
+    assert " Messages to Nico" in rezept["en"]["datenschutz"]
+
+
+def test_website_adresse_ist_https(rezept):
+    assert rezept["website_url"].startswith("https://")
+    assert rezept["quelle_url"].startswith("https://")
+
+
+def test_alle_fotos_existieren(rezept):
+    dateien = [rezept["foto_fertig"]] + [f["datei"] for f in rezept.get("fotos_schritte", [])]
+    for datei in dateien:
+        assert (ORDNER / datei).is_file(), datei
+    for f in rezept.get("fotos_schritte", []):
+        for sp in SPRACHEN:
+            assert f[sp].strip(), f"Bildtext fehlt: {f['datei']} ({sp})"

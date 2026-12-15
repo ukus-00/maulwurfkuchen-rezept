@@ -1,0 +1,7 @@
+pytest
+pytest-playwright
+playwright
+pypdf
+qrcode[pil]
+reportlab
+opencv-python-headless

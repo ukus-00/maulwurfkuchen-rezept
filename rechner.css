@@ -1,0 +1,25 @@
+/* ---------- Portionsrechner und Einkaufsliste ---------- */
+.rechner { background: var(--papier); border-radius: 12px; padding: .7rem .9rem; margin: .2rem 0 .6rem; }
+.rechner label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-weight: 600; font-size: .9rem; }
+.form-wahl { flex: 1 1 200px; font: inherit; font-weight: 400; padding: .5rem .7rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--karte); color: var(--text); }
+.form-wahl:focus { outline: 2px solid var(--gruen); border-color: transparent; }
+.mal-wahl { display: flex; align-items: center; gap: .35rem; margin-top: .55rem; font-weight: 600; font-size: .9rem; }
+.mal-wahl span { margin-right: .3rem; }
+.mal-wahl button { font: inherit; font-weight: 700; min-width: 3rem; padding: .4rem .7rem; border: 1px solid var(--rand); border-radius: 999px; background: var(--karte); color: var(--gruen-text); cursor: pointer; }
+.mal-wahl button[aria-pressed="true"] { background: var(--gruen); border-color: var(--gruen); color: #fff; }
+.stuecke { margin: .45rem 0 0; font-size: .85rem; color: var(--leise2); }
+.rechner-hinweis { margin: .35rem 0 0; font-size: .8rem; color: var(--rot-text); }
+.menge { font-weight: 700; }
+
+ul.einkauf { list-style: none; padding-left: 0; }
+.einkauf li { margin: .1rem 0; }
+.einkauf label { display: flex; align-items: flex-start; gap: .6rem; padding: .3rem .2rem; border-radius: 8px; cursor: pointer; }
+.einkauf label:hover { background: var(--papier); }
+.einkauf input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin: .15rem 0 0; accent-color: var(--gruen); cursor: pointer; }
+.einkauf li.erledigt span { text-decoration: line-through; color: var(--leise); }
+.einkauf li.erledigt .menge { font-weight: 400; }
+
+.einkauf-tipp { margin: .8rem 0 .5rem; font-size: .8rem; color: var(--leise); }
+.einkauf-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.einkauf-knoepfe .whatsapp { background: #1f7a44; font-size: .9rem; padding: .65rem 1.1rem; }
+.haken-weg { border: 0; background: none; font: inherit; font-size: .85rem; color: var(--gruen-text); text-decoration: underline; cursor: pointer; padding: .3rem; }

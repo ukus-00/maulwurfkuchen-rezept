@@ -13,12 +13,116 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
+import math
+import re
 
 ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
 e = html.escape
 PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
 gc = r.get("goatcounter_code", "").strip()
+
+
+# ---------- Portionsrechner und Einkaufsliste ----------
+RECHNER = r["rechner"]
+
+
+def flaeche(f):
+    return math.pi * (f["durchmesser"] / 2) ** 2 if "durchmesser" in f else f["breite"] * f["laenge"]
+
+
+def form_name(f, sp):
+    t = RECHNER[sp]
+    if "durchmesser" in f:
+        return t["springform"].format(d=f["durchmesser"])
+    return t["blech" if f["id"] == "blech" else "eckig"].format(b=f["breite"], l=f["laenge"])
+
+
+GRUND = flaeche(next(f for f in RECHNER["formen"] if f["id"] == RECHNER["standard"]))
+MENGE = re.compile(r"(\d+(?:[.,]\d+)?)(?:–(\d+(?:[.,]\d+)?))?( +)([^\s()]+)?")
+
+
+def mengen_html(text, sp):
+    """Markiert Mengen in einer Zutat, damit der Portionsrechner sie umrechnen kann.
+    Der sichtbare Text bleibt genau gleich."""
+    woerter = {w: (eins, mehr, schritt) for eins, mehr, schritt in RECHNER[sp]["woerter"] for w in (eins, mehr)}
+    teile, pos = [], 0
+    for m in MENGE.finditer(text):
+        von, bis, luecke, wort = m.groups()
+        wort = wort or ""
+        if wort in ("g", "ml"):
+            art = "g"
+        elif wort in woerter:
+            art = str(woerter[wort][2])
+        else:
+            art = "0.5"
+        zahl = lambda x: x.replace(",", ".")
+        menge = f'<span class="menge" data-von="{zahl(von)}"' + (f' data-bis="{zahl(bis)}"' if bis else "") + f' data-art="{art}">{e(m.group(0)[:m.start(3) - m.start()])}</span>'
+        if wort in woerter:
+            eins, mehr, _ = woerter[wort]
+            wort_html = f'<span class="wort" data-eins="{e(eins)}" data-mehr="{e(mehr)}">{e(wort)}</span>'
+        else:
+            wort_html = e(wort)
+        teile += [e(text[pos:m.start()]), menge, luecke, wort_html]
+        pos = m.end()
+    return "".join(teile) + e(text[pos:])
+
+
+def rechner_html(sp):
+    t = RECHNER[sp]
+    optionen = "".join(
+        f'<option value="{f["id"]}" data-faktor="{flaeche(f) / GRUND:.4f}"{" selected" if f["id"] == RECHNER["standard"] else ""}>'
+        f'{e(form_name(f, sp))}{" " + e(t["original"]) if f["id"] == RECHNER["standard"] else ""}</option>'
+        for f in RECHNER["formen"]
+    )
+    mal = "".join(f'<button type="button" data-mal="{m}" aria-pressed="{"true" if m == 1 else "false"}">{m}×</button>' for m in RECHNER["mal"])
+    return (f'<div class="rechner"><label>{e(t["form_label"])} <select class="form-wahl">{optionen}</select></label>'
+            f'<div class="mal-wahl" role="group" aria-label="{e(t["mal_label"])}"><span>{e(t["mal_label"])}</span>{mal}</div>'
+            f'<p class="stuecke" data-text="{e(t["stuecke"])}" data-basis="{RECHNER["stuecke"]}">{e(t["stuecke"].format(n=RECHNER["stuecke"]))}</p>'
+            f'<p class="rechner-hinweis" hidden>{e(t["hinweis"])}</p></div>')
+
+
+def einkauf_knoepfe(sp):
+    t = RECHNER[sp]
+    link = r["website_url"] + ("" if sp == "de" else "en.html")
+    return (f'<p class="einkauf-tipp">{e(t["abhaken"])}</p>'
+            f'<div class="einkauf-knoepfe"><a class="knopf whatsapp" href="https://wa.me/" target="_blank" rel="noopener" '
+            f'data-titel="{e(t["liste_titel"].replace("{titel}", r[sp]["titel"]))}" data-rezept="{e(t["liste_rezept"])}" data-link="{e(link)}" '
+            f'data-goatcounter-click="einkaufsliste-whatsapp-{sp}" data-goatcounter-title="Einkaufsliste WhatsApp ({sp.upper()})" data-goatcounter-no-session="1">{e(t["whatsapp"])}</a>'
+            f'<button type="button" class="haken-weg">{e(t["zuruecksetzen"])}</button></div>')
+
+
+# ---------- Vorschau beim Teilen (Open Graph / Twitter) ----------
+def teilen_meta(sp):
+    t, url = r["teilen"], r["website_url"]
+    seite_url = url + ("" if sp == "de" else "en.html")
+    titel, text, bild, alt = r[sp]["titel"], t[sp]["beschreibung"], url + t["bild_" + sp], t[sp]["bild_alt"]
+    andere = {"de": "en_GB", "en": "de_DE"}[sp]
+    zeilen = [
+        f'<meta name="description" content="{e(text)}">',
+        f'<link rel="canonical" href="{seite_url}">',
+        f'<link rel="alternate" hreflang="de" href="{url}">',
+        f'<link rel="alternate" hreflang="en" href="{url}en.html">',
+        f'<link rel="alternate" hreflang="x-default" href="{url}">',
+        '<meta property="og:type" content="article">',
+        f'<meta property="og:site_name" content="{e(url.split("//")[1].strip("/"))}">',
+        f'<meta property="og:title" content="{e(titel)}">',
+        f'<meta property="og:description" content="{e(text)}">',
+        f'<meta property="og:url" content="{seite_url}">',
+        f'<meta property="og:locale" content="{"de_DE" if sp == "de" else "en_GB"}">',
+        f'<meta property="og:locale:alternate" content="{andere}">',
+        f'<meta property="og:image" content="{bild}">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(titel)}">',
+        f'<meta name="twitter:description" content="{e(text)}">',
+        f'<meta name="twitter:image" content="{bild}">',
+        f'<meta name="twitter:image:alt" content="{e(alt)}">',
+    ]
+    return "\n".join(zeilen)
 
 
 # ---------- Website ----------
@@ -34,10 +138,12 @@ MAULWURF = ('<svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true">'
 def block(sp):
     t = r[sp]
     eck = "".join(f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>' for x in t["eckdaten"])
-    zut = "".join(
-        f'<h3>{e(g["gruppe"])}</h3><ul>' + "".join(f"<li>{e(z)}</li>" for z in g["liste"]) + "</ul>"
-        for g in t["zutaten"]
-    )
+    zut = rechner_html(sp) + "".join(
+        f'<h3>{e(g["gruppe"])}</h3><ul class="einkauf">'
+        + "".join(f'<li><label><input type="checkbox" data-id="{gi}-{zi}"><span>{mengen_html(z, sp)}</span></label></li>'
+                  for zi, z in enumerate(g["liste"])) + "</ul>"
+        for gi, g in enumerate(t["zutaten"])
+    ) + einkauf_knoepfe(sp)
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
     teile = t["datenschutz"].replace(" Messages to Nico", "|Messages to Nico").replace(" Nachrichten an Nico", "|Nachrichten an Nico").split("|")
@@ -142,7 +248,9 @@ seite = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(r["de"]["titel"])} · {e(r["en"]["titel"])}</title>
+{teilen_meta("de")}
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rechner.css">
 <script>
 // Design (System / Hell / Dunkel) sofort setzen, damit die Seite nicht kurz hell aufblitzt.
 try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; }} catch (e) {{}}
@@ -161,6 +269,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 {block("de")}
 {block("en")}
 {gb_element}
+<script src="rechner.js"></script>
 {chat_element}
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
@@ -288,7 +397,8 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   var gemerkt = null;
   try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
   var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
-  zeige(gemerkt || browser);
+  // en.html startet immer auf Englisch (für geteilte englische Links).
+  zeige(document.documentElement.dataset.start || gemerkt || browser);
 }})();
 </script>
 </body>
@@ -321,6 +431,11 @@ for sp, (datei, _) in PDF.items():
     inhalt += [Spacer(1, 8 * mm), Paragraph(f'{e(t["quelle_text"])} {e(r["quelle_name"])}: {e(r["quelle_url"])}', st_unter)]
     SimpleDocTemplate(str(ORDNER / datei), pagesize=A4, title=t["titel"],
                       leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm).build(inhalt)
+
+# ---------- Englische Seite (en.html) ----------
+# Gleicher Inhalt wie index.html, aber mit englischer Vorschau beim Teilen und Start auf Englisch.
+en_seite = seite.replace('<html lang="de">', '<html lang="en" data-start="en">', 1).replace(teilen_meta("de"), teilen_meta("en"), 1)
+(ORDNER / "en.html").write_text(en_seite, encoding="utf-8")
 
 # ---------- QR-Code ----------
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=4)

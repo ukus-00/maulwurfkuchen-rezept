@@ -19,3 +19,9 @@ python3 -m pytest tests
 ```
 
 Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Actions“). Schlägt `test_index_html_ist_aktuell` fehl, wurde `rezept.json` geändert, ohne `python3 werkzeuge/bauen.py` laufen zu lassen.
+
+## Portionsrechner, Einkaufsliste und Vorschau beim Teilen
+
+- Backformen, Texte und Einzahl/Mehrzahl (z. B. „Ei“/„Eier“) stehen in `rezept.json` unter `rechner`, die Logik in `rechner.js`, das Aussehen in `rechner.css`.
+- `bauen.py` erzeugt neben `index.html` auch `en.html`: gleiche Seite, startet auf Englisch und hat eine englische Vorschau beim Teilen. Englische Links also als https://maulwurfcake.de/en.html teilen.
+- Texte der Vorschau stehen in `rezept.json` unter `teilen`. Die Vorschaubilder (`fotos/teilen-de.jpg`, `fotos/teilen-en.jpg`) neu erzeugen mit `python3 werkzeuge/teilen_bilder.py`.

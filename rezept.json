@@ -3,6 +3,130 @@
   "quelle_url": "https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane",
   "quelle_name": "einfachbacken.de",
   "goatcounter_code": "ukus-cake",
+  "teilen": {
+    "bild_de": "fotos/teilen-de.jpg",
+    "bild_en": "fotos/teilen-en.jpg",
+    "de": {
+      "beschreibung": "Schoko-Boden, Bananen und ganz viel Sahne: das Rezept für Nicos Maulwurfkuchen von der KAOS-Weihnachtsfeier, mit Portionsrechner und Einkaufsliste.",
+      "bild_alt": "Der fertige Maulwurfkuchen mit Schokobröseln"
+    },
+    "en": {
+      "beschreibung": "Chocolate base, bananas and lots of cream: the recipe for Nico's mole cake from the KAOS Christmas party, with a serving calculator and shopping list.",
+      "bild_alt": "The finished mole cake topped with chocolate crumbs"
+    }
+  },
+  "rechner": {
+    "standard": "s26",
+    "stuecke": 12,
+    "formen": [
+      {
+        "id": "s18",
+        "durchmesser": 18
+      },
+      {
+        "id": "s20",
+        "durchmesser": 20
+      },
+      {
+        "id": "s22",
+        "durchmesser": 22
+      },
+      {
+        "id": "s24",
+        "durchmesser": 24
+      },
+      {
+        "id": "s26",
+        "durchmesser": 26
+      },
+      {
+        "id": "s28",
+        "durchmesser": 28
+      },
+      {
+        "id": "e20x30",
+        "breite": 20,
+        "laenge": 30
+      },
+      {
+        "id": "blech",
+        "breite": 30,
+        "laenge": 40
+      }
+    ],
+    "de": {
+      "springform": "Springform Ø {d} cm",
+      "eckig": "Eckige Form {b} × {l} cm",
+      "blech": "Backblech {b} × {l} cm",
+      "original": "(Original)",
+      "form_label": "Backform",
+      "stuecke": "reicht für ca. {n} Stücke",
+      "hinweis": "Mengen sind umgerechnet. Die Backzeit kann abweichen: am besten mit einem Holzstäbchen prüfen, ob der Teig durch ist.",
+      "abhaken": "Tipp: Hake ab, was du schon zu Hause hast. Geteilt wird nur, was noch fehlt.",
+      "whatsapp": "Einkaufsliste per WhatsApp teilen",
+      "zuruecksetzen": "Haken entfernen",
+      "liste_titel": "🛒 Einkaufsliste: {titel} ({form})",
+      "liste_rezept": "Rezept:",
+      "woerter": [
+        [
+          "Ei",
+          "Eier",
+          1
+        ],
+        [
+          "Banane",
+          "Bananen",
+          1
+        ],
+        [
+          "Packung",
+          "Packungen",
+          0.5
+        ],
+        [
+          "Prise",
+          "Prisen",
+          1
+        ]
+      ]
+    },
+    "en": {
+      "springform": "Springform Ø {d} cm",
+      "eckig": "Rectangular pan {b} × {l} cm",
+      "blech": "Baking tray {b} × {l} cm",
+      "original": "(original)",
+      "form_label": "Baking pan",
+      "stuecke": "makes about {n} slices",
+      "hinweis": "Amounts have been converted. The baking time may differ: check with a wooden skewer whether the cake is done.",
+      "abhaken": "Tip: tick off what you already have at home. Only what's missing gets shared.",
+      "whatsapp": "Share shopping list on WhatsApp",
+      "zuruecksetzen": "Clear ticks",
+      "liste_titel": "🛒 Shopping list: {titel} ({form})",
+      "liste_rezept": "Recipe:",
+      "woerter": [
+        [
+          "egg",
+          "eggs",
+          1
+        ],
+        [
+          "banana",
+          "bananas",
+          1
+        ],
+        [
+          "packet",
+          "packets",
+          0.5
+        ],
+        [
+          "pinch",
+          "pinches",
+          1
+        ]
+      ]
+    }
+  },
   "de": {
     "titel": "Maulwurfkuchen mit Banane",
     "untertitel": "Gebacken für die Weihnachtsfeier im KAOS Berlin",

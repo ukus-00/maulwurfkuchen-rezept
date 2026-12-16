@@ -275,7 +275,9 @@
     "karte": {
       "titel": "Nachbacker-Karte",
       "text": "Du hast den Maulwurfkuchen nachgebacken? Trag deine Stadt ein, dann erscheint sie als Punkt auf der Karte. So sehen alle, wo überall schon Maulwurfkuchen gebacken wurde.",
-      "karte_alt": "Karte von Deutschland, Österreich und der Schweiz. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde.",
+      "karte_alt_dach": "Karte von Deutschland, Österreich und der Schweiz. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde.",
+      "karte_alt_iberien": "Karte von Spanien und Portugal. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde.",
+      "karte_titel_iberien": "Spanien und Portugal",
       "label": "Wo hast du gebacken?",
       "platzhalter": "Stadt, z. B. Berlin",
       "eintragen": "Ich hab nachgebacken!",
@@ -435,7 +437,9 @@
     "karte": {
       "titel": "Bake-along map",
       "text": "Did you bake the mole cake yourself? Add your city and it shows up as a dot on the map. That way everyone can see where mole cake has already been baked.",
-      "karte_alt": "Map of Germany, Austria and Switzerland. Dots show where the mole cake has been baked.",
+      "karte_alt_dach": "Map of Germany, Austria and Switzerland. Dots show where the mole cake has been baked.",
+      "karte_alt_iberien": "Map of Spain and Portugal. Dots show where the mole cake has been baked.",
+      "karte_titel_iberien": "Spain and Portugal",
       "label": "Where did you bake it?",
       "platzhalter": "City, e.g. Berlin",
       "eintragen": "I baked it!",

@@ -48,7 +48,8 @@ def test_karte_zeigt_bekannte_orte(page, server, netz):
     expect(k.locator(".nachbacker-top li")).to_have_count(3)
     expect(k.locator(".nachbacker-top li").first).to_contain_text("Berlin")
     expect(k.locator(".nachbacker-weitere")).to_contain_text("London (GB) (2×)")
-    assert k.locator("img.landkarte, .landkarte img").get_attribute("src") == "karte-dach.svg"
+    assert k.locator('.landkarte[data-karte="dach"] img').get_attribute("src") == "karte-dach.svg"
+    expect(k.locator('.landkarte[data-karte="iberien"]')).to_be_hidden()  # dort hat noch niemand gebacken
     assert "onerror" not in k.inner_html()
     assert fehler == []
 
@@ -59,7 +60,7 @@ def test_punkt_liegt_an_der_richtigen_stelle(page, server, netz):
     expect(punkte).to_have_count(2)
     berlin = de(page).locator('.punkt[title^="Berlin"]').bounding_box()
     muenchen = de(page).locator('.punkt[title^="München"]').bounding_box()
-    karte = de(page).locator(".landkarte img").bounding_box()
+    karte = de(page).locator('.landkarte[data-karte="dach"] img').bounding_box()
     # Berlin liegt nordöstlich von München, beide innerhalb der Karte
     assert berlin["y"] < muenchen["y"] and berlin["x"] > muenchen["x"]
     for p in (berlin, muenchen):
@@ -67,6 +68,35 @@ def test_punkt_liegt_an_der_richtigen_stelle(page, server, netz):
         assert karte["y"] < p["y"] < karte["y"] + karte["height"]
     # Wo öfter gebacken wurde, ist der Punkt größer
     assert berlin["width"] > muenchen["width"]
+
+
+def test_spanien_bekommt_eigene_karte(page, server, netz):
+    oeffnen(page, server, netz, eintraege=EINTRAEGE + [{"stadt": "Madrid (ES)", "anzahl": 1}, {"stadt": "Lisbon (PT)", "anzahl": 2}])
+    k = de(page)
+    spanien = k.locator('.landkarte[data-karte="iberien"]')
+    expect(spanien).to_be_visible()
+    expect(spanien.locator("figcaption")).to_have_text("Spanien und Portugal")
+    expect(spanien.locator(".punkt")).to_have_count(2)
+    expect(k.locator('.landkarte[data-karte="dach"] .punkt')).to_have_count(2)
+    expect(k.locator(".nachbacker-weitere")).not_to_contain_text("Madrid")
+    # Lissabon liegt westlich von Madrid, beide auf der Spanien-Karte
+    madrid = spanien.locator('.punkt[title^="Madrid"]').bounding_box()
+    lissabon = spanien.locator('.punkt[title^="Lisbon"]').bounding_box()
+    bild = spanien.locator("img").bounding_box()
+    assert lissabon["x"] < madrid["x"]
+    for p in (madrid, lissabon):
+        assert bild["x"] < p["x"] < bild["x"] + bild["width"] and bild["y"] < p["y"] < bild["y"] + bild["height"]
+
+
+def test_spanischen_ort_eintragen(page, server, netz):
+    oeffnen(page, server, netz)
+    expect(de(page).locator(".punkt")).to_have_count(2)
+    netz.antwort(SUPA + "rpc/nachbacker_karte", body=EINTRAEGE + [{"stadt": "Valencia (ES)", "anzahl": 1}])
+    de(page).locator("input[name=stadt]").fill("valencia")
+    de(page).locator(".nachbacker-form button").click()
+    gesendet = [a for a in netz.an(SUPA + "nachbacker") if a["methode"] == "POST" and "rpc/" not in a["url"]]
+    expect(de(page).locator('.landkarte[data-karte="iberien"] .punkt.ich')).to_have_count(1)
+    assert json.loads(gesendet[0]["daten"]) == {"stadt": "Valencia (ES)", "sprache": "de"}
 
 
 def test_leere_karte(page, server, netz, rezept):
@@ -159,22 +189,29 @@ def test_handy_karte_passt_auf_den_bildschirm(page, server, netz):
     page.set_viewport_size({"width": 320, "height": 640})
     oeffnen(page, server, netz)
     expect(de(page).locator(".punkt")).to_have_count(2)
-    assert de(page).locator(".landkarte").bounding_box()["width"] <= 320
+    assert de(page).locator(".landkarte").first.bounding_box()["width"] <= 320
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
 
 
 def test_ortsliste_und_karte_passen_zusammen():
     """Alle Orte liegen innerhalb der Karte, Namen sind eindeutig, große Städte sind dabei."""
     s = json.loads((ORDNER / "staedte.json").read_text(encoding="utf-8"))
-    namen = [o[0] for o in s["karte"]]
-    assert len(namen) == len(set(namen)) > 2000
-    assert all(0 <= o[1] <= 100 and 0 <= o[2] <= 100 for o in s["karte"])
+    dach = [o[0] for o in s["karten"]["dach"]]
+    iberien = [o[0] for o in s["karten"]["iberien"]]
+    namen = dach + iberien
+    assert len(namen) == len(set(namen)) and len(dach) > 2000 and len(iberien) > 1000
+    assert all(0 <= o[1] <= 100 and 0 <= o[2] <= 100 for k in s["karten"].values() for o in k)
     for stadt in ("Berlin", "Hamburg", "München", "Köln", "Wien", "Zürich", "Genf", "Frankfurt (Oder)"):
-        assert stadt in namen, stadt
-    assert "London (GB)" in s["welt"] and not set(s["welt"]) & set(namen)
+        assert stadt in dach, stadt
+    # Spanien und Portugal heißen wie früher in der Weltliste, damit alte Einträge auf die neue Karte rutschen
+    for stadt in ("Madrid (ES)", "Barcelona (ES)", "Málaga (ES)", "Lisbon (PT)", "Porto (PT)"):
+        assert stadt in iberien, stadt
+    assert "London (GB)" in s["welt"] and "Santa Cruz de Tenerife (ES)" in s["welt"]
+    assert not set(s["welt"]) & set(namen)
     assert all(ziel in namen for ziel in s["andere"].values())
-    svg = (ORDNER / "karte-dach.svg").read_text(encoding="utf-8")
-    assert "http" not in svg.replace('xmlns="http://www.w3.org/2000/svg"', ""), "Karte darf nichts von außen nachladen"
+    for datei in ("karte-dach.svg", "karte-iberien.svg"):
+        svg = (ORDNER / datei).read_text(encoding="utf-8")
+        assert "http" not in svg.replace('xmlns="http://www.w3.org/2000/svg"', ""), f"{datei} darf nichts von außen nachladen"
 
 
 def test_datenschutz_erwaehnt_karte():

@@ -1,6 +1,7 @@
 """Baut die Grundlagen für die Nachbacker-Karte:
 
-- karte-dach.svg   Umriss von Deutschland, Österreich und der Schweiz (mit Nachbarländern blass)
+- karte-dach.svg     Umriss von Deutschland, Österreich und der Schweiz (mit Nachbarländern blass)
+- karte-iberien.svg  Umriss von Spanien und Portugal
 - staedte.json     Orte, die man eintragen kann, mit ihrer Position auf der Karte
 
 Die Karte ist eine schlichte, selbst gehostete Grafik. Es gibt keinen Kartendienst
@@ -22,17 +23,30 @@ from collections import defaultdict
 from pathlib import Path
 
 ORDNER = Path(__file__).resolve().parent.parent
-
-# Ausschnitt der Karte (Längen- und Breitengrade)
-WEST, OST, SUED, NORD = 5.3, 17.7, 45.5, 55.3
 BREITE = 1000
-KOS = math.cos(math.radians((SUED + NORD) / 2))
-MASS = BREITE / ((OST - WEST) * KOS)
-HOEHE = round((NORD - SUED) * MASS)
+MIN_EINWOHNER = 5000         # auf den Karten: kleinere Orte lieber die nächste Stadt wählen
+MIN_EINWOHNER_WELT = 500000  # außerhalb der Karten: große Städte und alle Hauptstädte
 
-DACH = {"276": "DE", "040": "AT", "756": "CH", "438": "LI"}
-MIN_EINWOHNER_DACH = 5000   # kleinere Orte: lieber die nächste Stadt wählen
-MIN_EINWOHNER_WELT = 500000  # außerhalb von D-A-CH: große Städte und alle Hauptstädte
+
+class Region:
+    """Ein Kartenausschnitt: Grenzen (Längen-/Breitengrade), hervorgehobene Länder (ISO-Nummern bei Natural Earth)."""
+
+    def __init__(self, name, west, ost, sued, nord, laender):
+        self.name, self.west, self.ost, self.sued, self.nord, self.laender = name, west, ost, sued, nord, laender
+        self.kos = math.cos(math.radians((sued + nord) / 2))
+        self.mass = BREITE / ((ost - west) * self.kos)
+        self.hoehe = round((nord - sued) * self.mass)
+
+    def punkt(self, lon, lat):
+        return (lon - self.west) * self.kos * self.mass, (self.nord - lat) * self.mass
+
+
+# Deutschland, Österreich, Schweiz (und Liechtenstein): Orte heißen einfach "Berlin".
+DACH = Region("dach", 5.3, 17.7, 45.5, 55.3, {"276": "DE", "040": "AT", "756": "CH", "438": "LI"})
+# Spanien, Portugal, Andorra (ohne Kanaren): Orte heißen "Madrid (ES)", wie in der Weltliste,
+# damit frühere Einträge aus der Weltliste jetzt auf dieser Karte erscheinen.
+IBERIEN = Region("iberien", -9.9, 4.6, 35.8, 44.0, {"724": "ES", "620": "PT", "020": "AD"})
+REGIONEN = [DACH, IBERIEN]
 
 BUNDESLAND = {
     "DE": {"01": "Baden-Württemberg", "02": "Bayern", "03": "Bremen", "04": "Hamburg", "05": "Hessen",
@@ -49,11 +63,8 @@ DEUTSCH = {"Munich": "München", "Vienna": "Wien", "Genève": "Genf", "Cologne":
 # Andere Schreibweisen, die beim Eintippen auch gefunden werden sollen (Englisch, Französisch …)
 ANDERE = {"München": ["Munich"], "Wien": ["Vienna"], "Köln": ["Cologne"], "Nürnberg": ["Nuremberg"],
           "Genf": ["Geneva", "Genève"], "Luzern": ["Lucerne"], "Hannover": ["Hanover"], "Braunschweig": ["Brunswick"],
-          "Biel": ["Bienne"], "Neuenburg": ["Neuchâtel"]}
-
-
-def punkt(lon, lat):
-    return (lon - WEST) * KOS * MASS, (NORD - lat) * MASS
+          "Biel": ["Bienne"], "Neuenburg": ["Neuchâtel"],
+          "Lisbon (PT)": ["Lissabon", "Lisboa"], "Sevilla (ES)": ["Seville"], "Zaragoza (ES)": ["Saragossa"]}
 
 
 # ---------- Ländergrenzen aus TopoJSON ----------
@@ -79,9 +90,9 @@ def ring(idx, alle):
     return pkte
 
 
-def zuschneiden(pkte, rand=20):
+def zuschneiden(pkte, region, rand=20):
     """Sutherland-Hodgman: schneidet einen Ring auf den Kartenausschnitt (plus Rand) zu."""
-    grenzen = [(0, -rand, 1), (0, BREITE + rand, -1), (1, -rand, 1), (1, HOEHE + rand, -1)]
+    grenzen = [(0, -rand, 1), (0, BREITE + rand, -1), (1, -rand, 1), (1, region.hoehe + rand, -1)]
     for achse, wert, richtung in grenzen:
         if not pkte:
             break
@@ -104,10 +115,10 @@ def schnitt(a, b, achse, wert):
     return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
 
 
-def pfad(ringe):
+def pfad(ringe, region):
     teile = []
     for r in ringe:
-        p = zuschneiden([punkt(*q) for q in r])
+        p = zuschneiden([region.punkt(*q) for q in r], region)
         gerundet = []
         for x, y in p:
             q = (round(x, 1), round(y, 1))
@@ -127,22 +138,21 @@ def pfad(ringe):
     return "".join(teile)
 
 
-def karte(topo_pfad):
-    topo = json.loads(Path(topo_pfad).read_text(encoding="utf-8"))
+def karte(topo, region):
     alle = boegen(topo)
-    dach, nachbarn = [], []
+    innen, nachbarn = [], []
     for g in topo["objects"]["countries"]["geometries"]:
         polys = g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]] if g["type"] == "Polygon" else []
         ringe = [ring(r, alle) for poly in polys for r in poly]
-        d = pfad(ringe)
+        d = pfad(ringe, region)
         if d:
-            (dach if g.get("id") in DACH else nachbarn).append(d)
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BREITE} {HOEHE}">'
+            (innen if g.get("id") in region.laender else nachbarn).append(d)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BREITE} {region.hoehe}">'
            f'<!-- Ländergrenzen: Natural Earth (gemeinfrei), erzeugt mit werkzeuge/karte_bauen.py -->'
            f'<path fill="#8c6247" fill-opacity=".07" stroke="#8c6247" stroke-opacity=".25" stroke-width="1.5" stroke-linejoin="round" d="{"".join(nachbarn)}"/>'
-           f'<path fill="#8c6247" fill-opacity=".2" stroke="#8c6247" stroke-opacity=".7" stroke-width="2" stroke-linejoin="round" d="{"".join(dach)}"/>'
+           f'<path fill="#8c6247" fill-opacity=".2" stroke="#8c6247" stroke-opacity=".7" stroke-width="2" stroke-linejoin="round" d="{"".join(innen)}"/>'
            "</svg>\n")
-    (ORDNER / "karte-dach.svg").write_text(svg, encoding="utf-8")
+    (ORDNER / f"karte-{region.name}.svg").write_text(svg, encoding="utf-8")
     return len(svg)
 
 
@@ -190,20 +200,56 @@ def einfach(t):
 
 
 def staedte(pbf_pfad):
-    dach, welt = [], []
+    welt = []
+    je_region = {r.name: [] for r in REGIONEN}
     for o in orte(pbf_pfad):
         if o["code"] in ("PPLX", "PPLH", "PPLQ", "PPLW"):
             continue  # Stadtteile und verlassene Orte
-        if o["land"] in DACH.values():
-            if o["einw"] >= MIN_EINWOHNER_DACH:
+        region = next((r for r in REGIONEN if o["land"] in r.laender.values()), None)
+        if region and o["einw"] >= MIN_EINWOHNER:
+            if region is DACH:
                 o["name"] = DEUTSCH.get(o["name"], o["name"])
-                dach.append(o)
+            je_region[region.name].append(o)
         elif o["einw"] >= MIN_EINWOHNER_WELT or o["code"] == "PPLC":
             welt.append(o)
 
-    # Gleiche Namen unterscheiden: "Neustadt (Bayern)". Bleibt es doppelt, gewinnt der größere Ort.
+    karten, auf_karte = {}, set()
+    for region in REGIONEN:
+        eintraege = (dach_namen if region is DACH else iberien_namen)(je_region[region.name], region, welt)
+        sortiert = sorted(eintraege.items(), key=lambda kv: -kv[1][2])  # große Orte zuerst
+        karten[region.name] = [[n, w[0], w[1]] for n, w in sortiert]
+        auf_karte |= set(eintraege)
+
+    weitere = {}
+    for o in sorted(welt, key=lambda o: -o["einw"]):
+        name = f'{o["name"]} ({o["land"]})'
+        if name not in weitere and name not in auf_karte:
+            weitere[name] = o["einw"]
+
+    ergebnis = {
+        "hinweis": "Erzeugt mit werkzeuge/karte_bauen.py. Orte: GeoNames (CC BY 4.0, geonames.org), auf den Karten ab "
+                   f"{MIN_EINWOHNER} Einwohnern, weltweit ab {MIN_EINWOHNER_WELT} und alle Hauptstädte.",
+        "karten": karten,
+        "welt": [n for n, _ in sorted(weitere.items(), key=lambda kv: -kv[1])],
+        "andere": {alt: name for name, alts in ANDERE.items() if any(name == o[0] for k in karten.values() for o in k) for alt in alts},
+    }
+    text = json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":"))
+    (ORDNER / "staedte.json").write_text(text + "\n", encoding="utf-8")
+    return {k: len(v) for k, v in karten.items()}, len(ergebnis["welt"]), len(text)
+
+
+def position(o, region):
+    """Position auf der Karte in Prozent, oder None, wenn der Ort außerhalb liegt."""
+    x, y = region.punkt(o["lon"], o["lat"])
+    if not (0 <= x <= BREITE and 0 <= y <= region.hoehe):
+        return None
+    return [round(x / BREITE * 100, 2), round(y / region.hoehe * 100, 2), o["einw"]]
+
+
+def dach_namen(liste, region, welt):
+    """Gleiche Namen unterscheiden: "Neustadt (Bayern)". Bleibt es doppelt, gewinnt der größere Ort."""
     nach_name = defaultdict(list)
-    for o in dach:
+    for o in liste:
         nach_name[einfach(o["name"])].append(o)
     eintraege = {}
     for gruppe in nach_name.values():
@@ -217,33 +263,32 @@ def staedte(pbf_pfad):
                 name = f"{name} ({zusatz})" if o["land"] == "DE" else f"{name} ({zusatz}, {o['land']})"
             if einfach(name) in {einfach(k) for k in eintraege}:
                 continue
-            x, y = punkt(o["lon"], o["lat"])
-            if not (0 <= x <= BREITE and 0 <= y <= HOEHE):
-                continue
-            eintraege[name] = [round(x / BREITE * 100, 2), round(y / HOEHE * 100, 2), o["einw"]]
+            pos = position(o, region)
+            if pos:
+                eintraege[name] = pos
+    return eintraege
 
-    weitere = {}
-    for o in sorted(welt, key=lambda o: -o["einw"]):
+
+def iberien_namen(liste, region, welt):
+    """Spanien und Portugal: "Valencia (ES)". Gleichnamige kleinere Orte fallen weg.
+    Orte außerhalb des Ausschnitts (Kanaren, Madeira, Azoren) kommen in die Weltliste."""
+    eintraege = {}
+    for o in sorted(liste, key=lambda o: -o["einw"]):
         name = f'{o["name"]} ({o["land"]})'
-        if name not in weitere:
-            weitere[name] = o["einw"]
-
-    # Größere Orte zuerst, damit beim Tippen Berlin vor Berlingerode kommt.
-    sortiert = sorted(eintraege.items(), key=lambda kv: -kv[1][2])
-    ergebnis = {
-        "hinweis": "Erzeugt mit werkzeuge/karte_bauen.py. Orte: GeoNames (CC BY 4.0, geonames.org), ab "
-                   f"{MIN_EINWOHNER_DACH} Einwohnern in D-A-CH, weltweit ab {MIN_EINWOHNER_WELT} und alle Hauptstädte.",
-        "karte": [[n, w[0], w[1]] for n, w in sortiert],
-        "welt": [n for n, _ in sorted(weitere.items(), key=lambda kv: -kv[1])],
-        "andere": {alt: name for name, alts in ANDERE.items() if name in eintraege for alt in alts},
-    }
-    text = json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":"))
-    (ORDNER / "staedte.json").write_text(text + "\n", encoding="utf-8")
-    return len(ergebnis["karte"]), len(ergebnis["welt"]), len(text)
+        if name in eintraege:
+            continue
+        pos = position(o, region)
+        if pos:
+            eintraege[name] = pos
+        else:
+            welt.append(o)  # Kanaren, Madeira, Azoren: in der Liste "Außerhalb der Karte"
+    return eintraege
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    print("karte-dach.svg:", karte(sys.argv[1]), "Bytes")
-    print("staedte.json: %d Orte auf der Karte, %d weitere, %d Bytes" % staedte(sys.argv[2]))
+    topo = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    for region in REGIONEN:
+        print(f"karte-{region.name}.svg:", karte(topo, region), "Bytes")
+    print("staedte.json: Orte auf den Karten %s, %d weitere, %d Bytes" % staedte(sys.argv[2]))

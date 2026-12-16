@@ -181,10 +181,7 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     <h2 id="nachbacker-titel-de">Nachbacker-Karte</h2>
     <p>Du hast den Maulwurfkuchen nachgebacken? Trag deine Stadt ein, dann erscheint sie als Punkt auf der Karte. So sehen alle, wo überall schon Maulwurfkuchen gebacken wurde.</p>
     <div class="nachbacker-raster">
-      <figure class="landkarte">
-        <img src="karte-dach.svg" alt="Karte von Deutschland, Österreich und der Schweiz. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde." width="1000" height="1240" loading="lazy">
-        <div class="punkte" aria-hidden="true"></div>
-      </figure>
+      <div class="landkarten"><figure class="landkarte" data-karte="dach"><div class="karte-bild"><img src="karte-dach.svg" alt="Karte von Deutschland, Österreich und der Schweiz. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde." width="1000" height="1240" loading="lazy"><div class="punkte" aria-hidden="true"></div></div></figure><figure class="landkarte" data-karte="iberien" hidden><div class="karte-bild"><img src="karte-iberien.svg" alt="Karte von Spanien und Portugal. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde." width="1000" height="737" loading="lazy"><div class="punkte" aria-hidden="true"></div></div><figcaption>Spanien und Portugal</figcaption></figure></div>
       <div class="nachbacker-seite">
         <p class="nachbacker-zahl" role="status">Noch hat niemand nachgebacken. Sei die oder der Erste!</p>
         <form class="nachbacker-form" autocomplete="off">
@@ -310,10 +307,7 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     <h2 id="nachbacker-titel-en">Bake-along map</h2>
     <p>Did you bake the mole cake yourself? Add your city and it shows up as a dot on the map. That way everyone can see where mole cake has already been baked.</p>
     <div class="nachbacker-raster">
-      <figure class="landkarte">
-        <img src="karte-dach.svg" alt="Map of Germany, Austria and Switzerland. Dots show where the mole cake has been baked." width="1000" height="1240" loading="lazy">
-        <div class="punkte" aria-hidden="true"></div>
-      </figure>
+      <div class="landkarten"><figure class="landkarte" data-karte="dach"><div class="karte-bild"><img src="karte-dach.svg" alt="Map of Germany, Austria and Switzerland. Dots show where the mole cake has been baked." width="1000" height="1240" loading="lazy"><div class="punkte" aria-hidden="true"></div></div></figure><figure class="landkarte" data-karte="iberien" hidden><div class="karte-bild"><img src="karte-iberien.svg" alt="Map of Spain and Portugal. Dots show where the mole cake has been baked." width="1000" height="737" loading="lazy"><div class="punkte" aria-hidden="true"></div></div><figcaption>Spain and Portugal</figcaption></figure></div>
       <div class="nachbacker-seite">
         <p class="nachbacker-zahl" role="status">Nobody has baked it yet. Be the first!</p>
         <form class="nachbacker-form" autocomplete="off">

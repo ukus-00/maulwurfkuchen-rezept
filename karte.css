@@ -4,6 +4,10 @@
 .nachbacker-raster { display: grid; gap: 1.2rem; }
 .landkarte { position: relative; margin: 0 auto; width: 100%; max-width: 440px; }
 .landkarte img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.landkarten { display: grid; gap: 1.2rem; justify-items: center; }
+.landkarte[hidden] { display: none; }
+.landkarte figcaption { font-family: var(--serif); font-weight: 600; text-align: center; margin-top: .3rem; color: var(--leise2); }
+.karte-bild { position: relative; }
 .punkte { position: absolute; inset: 0; }
 /* Ein Punkt pro Ort, größer je öfter dort gebacken wurde */
 .punkt { position: absolute; width: calc(14px * var(--g, 1)); height: calc(14px * var(--g, 1)); transform: translate(-50%, -50%);

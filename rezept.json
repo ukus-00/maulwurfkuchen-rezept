@@ -141,6 +141,12 @@
     "knopf_pdf": "Rezept als PDF herunterladen",
     "zutaten_titel": "Zutaten",
     "schritte_titel": "Zubereitung",
+    "knopf_rezept": "Direkt zum Rezept",
+    "rezept_kategorie": "Kuchen · Backen",
+    "drucken": "Drucken",
+    "kochmodus": "Kochmodus",
+    "kochmodus_an": "Kochmodus an: Der Bildschirm bleibt an, solange diese Seite offen ist.",
+    "kochmodus_fehlt": "Dein Browser kann den Bildschirm leider nicht wach halten. Die Schrift ist trotzdem größer.",
     "quelle_text": "Rezept nach",
     "gruss": "Frohe Weihnachten!",
     "datenschutz": "Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.",
@@ -249,6 +255,12 @@
     "knopf_pdf": "Download recipe as PDF",
     "zutaten_titel": "Ingredients",
     "schritte_titel": "Instructions",
+    "knopf_rezept": "Jump to recipe",
+    "rezept_kategorie": "Cake · Baking",
+    "drucken": "Print",
+    "kochmodus": "Cook mode",
+    "kochmodus_an": "Cook mode on: your screen stays awake while this page is open.",
+    "kochmodus_fehlt": "Your browser can't keep the screen awake, but the text is larger now.",
     "quelle_text": "Recipe based on",
     "gruss": "Merry Christmas!",
     "datenschutz": "Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.",
@@ -382,5 +394,14 @@
       "de": "Mit den Kuchenbröseln bestreut – fertig für den Kühlschrank",
       "en": "Sprinkled with the cake crumbs – ready for the fridge"
     }
-  ]
+  ],
+  "schema": {
+    "prepTime": "PT35M",
+    "cookTime": "PT30M",
+    "totalTime": "PT1H35M",
+    "recipeCategory": "Kuchen",
+    "recipeCuisine": "Deutsch",
+    "recipeYield": "1 Springform (Ø 26 cm)",
+    "keywords": "Maulwurfkuchen, Banane, Schokolade, Sahne, Kuchen"
+  }
 }

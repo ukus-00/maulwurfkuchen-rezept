@@ -1,77 +1,149 @@
+/* ---------- Schriften (selbst gehostet, keine Verbindung zu Google) ---------- */
+@font-face { font-family: "Playfair Display"; src: url("schriften/playfair-display.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("schriften/playfair-display-kursiv.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("schriften/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* ---------- Farben: modernes Kochbuch ----------
+   Off-White als Grund, Salbeigrün und Terrakotta als Akzente, Senfgelb für die Sterne.
+   Die alten Namen (--rot, --gruen …) bleiben, damit alle Teile der Seite mitziehen. */
 :root {
   color-scheme: light;
-  --rot: #b3261e; --gruen: #1f5c3a; --papier: #fbf7f0; --text: #2b2420;
-  --karte: #fff; --leise: #777; --leise2: #555; --rand: #d9d2c5;
-  --rot-text: #b3261e; --gruen-text: #1f5c3a; --kopf: #1f5c3a; --schatten: var(--schatten);
+  --papier: #FAF8F5; --karte: #FFFFFF; --text: #2A2522; --leise: #6E665F; --leise2: #5A524C; --rand: #E7E0D6;
+  --salbei: #5C7457; --terrakotta: #C86D51; --senf: #D9A441;
+  --rot: #B05C41; --gruen: #5C7457; --rot-text: #A9543A; --gruen-text: #4E6449; --kopf: #4E6449;
+  --schatten: rgba(60, 45, 30, .08); --schatten-tief: rgba(60, 45, 30, .14);
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 /* Dunkles Design: Farben für "Dunkel" (und für "System", wenn das Gerät dunkel eingestellt ist) */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --papier: #14110f; --text: #eee6dc; --karte: #1f1b18; --leise: #a99f94; --leise2: #c2b8ad; --rand: #3a332d;
-  --rot-text: #ff8a7a; --gruen-text: #8fd4a8; --kopf: #17402a; --schatten: rgba(0,0,0,.5);
+  --papier: #1B1816; --karte: #26211E; --text: #EEE6DC; --leise: #A99F94; --leise2: #C2B8AD; --rand: #3A332D;
+  --rot: #B05C41; --gruen: #5C7457; --rot-text: #E59A80; --gruen-text: #A3BC9C; --kopf: #3F5239; --senf: #E8B85C;
+  --schatten: rgba(0, 0, 0, .35); --schatten-tief: rgba(0, 0, 0, .5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --papier: #14110f; --text: #eee6dc; --karte: #1f1b18; --leise: #a99f94; --leise2: #c2b8ad; --rand: #3a332d;
-    --rot-text: #ff8a7a; --gruen-text: #8fd4a8; --kopf: #17402a; --schatten: rgba(0,0,0,.5);
+    --papier: #1B1816; --karte: #26211E; --text: #EEE6DC; --leise: #A99F94; --leise2: #C2B8AD; --rand: #3A332D;
+    --rot: #B05C41; --gruen: #5C7457; --rot-text: #E59A80; --gruen-text: #A3BC9C; --kopf: #3F5239; --senf: #E8B85C;
+    --schatten: rgba(0, 0, 0, .35); --schatten-tief: rgba(0, 0, 0, .5);
   }
 }
+
+/* ---------- Grundlagen ---------- */
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--papier); color: var(--text); line-height: 1.55; }
-header { background: var(--kopf); color: #fff; text-align: center; padding: 2.5rem 1.25rem 2rem; }
-.anlass { margin: 0; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-h1 { margin: .4rem 0 .2rem; font-size: clamp(1.8rem, 7vw, 2.8rem); line-height: 1.15; }
-.unter { margin: 0 0 1.4rem; opacity: .9; }
-.knopf { display: inline-block; background: var(--rot); color: #fff; text-decoration: none; font-weight: 600; padding: .85rem 1.4rem; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-.knopf:active { transform: translateY(1px); }
-main { max-width: 720px; margin: 0 auto; padding: 1.25rem; }
-.eckdaten { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
-.eck { flex: 1 1 120px; background: var(--karte); border-radius: 12px; padding: .6rem .8rem; text-align: center; box-shadow: 0 1px 3px var(--schatten); }
-.eck span { display: block; font-size: .75rem; color: var(--leise); }
-.karte { background: var(--karte); border-radius: 16px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 1px 4px var(--schatten); }
-h2 { color: var(--rot-text); margin: .2rem 0 .6rem; }
-h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: var(--sans); font-size: 1rem; background: var(--papier); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, .kategorie { font-family: var(--serif); }
+h2 { font-weight: 600; font-size: 1.6rem; line-height: 1.2; color: var(--text); margin: .2rem 0 .8rem; }
+h3 { font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gruen-text); margin: 1.3rem 0 .4rem; }
+a { color: var(--rot-text); }
 ul { padding-left: 1.2rem; margin: .2rem 0; }
 li { margin: .25rem 0; }
-.schritte { padding-left: 1.4rem; }
-.schritte li { margin: .7rem 0; }
-footer { text-align: center; font-size: .85rem; color: var(--leise); padding: 1rem 1rem 2.5rem; }
-footer a { color: var(--gruen-text); }
-.logo { display: block; margin: 0 auto 1rem; width: 110px; height: 110px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-.klein { font-size: .75rem; max-width: 520px; margin: .6rem auto 0; }
-.umschalter { position: fixed; top: .75rem; right: .75rem; z-index: 10; display: flex; gap: 2px; background: var(--karte); border-radius: 999px; padding: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-.umschalter button { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: .9rem; padding: .45rem .8rem; border-radius: 999px; color: var(--gruen-text); cursor: pointer; }
-.umschalter button[aria-pressed="true"] { background: var(--gruen); color: #fff; }
 [hidden] { display: none !important; }
-.baecker { display: flex; align-items: center; gap: 1rem; background: var(--karte); border-radius: 16px; padding: .8rem 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px var(--schatten); }
-.baecker img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--rot); flex-shrink: 0; }
-.baecker p { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--gruen-text); }
-.held { margin: 0 0 1rem; background: var(--karte); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 4px var(--schatten); }
-.held img { display: block; width: 100%; height: auto; }
-.held figcaption, .galerie figcaption { padding: .6rem .9rem; font-size: .9rem; color: var(--leise2); text-align: center; }
-.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; }
-.galerie figure { margin: 0; background: var(--papier); border-radius: 12px; overflow: hidden; }
-.galerie img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+:focus-visible { outline: 2px solid var(--terrakotta); outline-offset: 2px; }
+
+/* ---------- Kopf ---------- */
+header { text-align: center; padding: 3rem 1.25rem 2.2rem; max-width: 760px; margin: 0 auto; }
+.logo { display: block; margin: 0 auto 1.2rem; width: 84px; height: 84px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px var(--schatten-tief); }
+.anlass { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gruen-text); }
+h1 { font-weight: 700; font-size: clamp(2.3rem, 9vw, 3.8rem); line-height: 1.08; letter-spacing: -.01em; margin: .7rem 0 .6rem; }
+.unter { margin: 0 auto 1.6rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--leise2); }
+.kopf-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.knopf { display: inline-block; background: var(--rot); color: #fff; text-decoration: none; font-weight: 600; padding: .85rem 1.4rem; border-radius: 999px; box-shadow: 0 2px 8px var(--schatten-tief); }
+.knopf:active { transform: translateY(1px); }
+.kopf-knoepfe .knopf { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--rand); }
+.kopf-knoepfe .knopf:hover { box-shadow: inset 0 0 0 1.5px var(--leise); }
+/* Sprungmarke: der wichtigste Knopf ganz oben */
+.sprungmarke { display: inline-flex; align-items: center; gap: .5rem; background: var(--rot); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; padding: .95rem 1.7rem; border-radius: 999px; box-shadow: 0 4px 14px rgba(176, 92, 65, .35); }
+.sprungmarke:hover { filter: brightness(1.06); }
+.sprungmarke:active { transform: translateY(1px); }
+
+/* ---------- Inhalt ---------- */
+main { max-width: 720px; margin: 0 auto; padding: 0 1.25rem 1.25rem; }
+.karte { background: var(--karte); border-radius: 6px; padding: 1.4rem 1.4rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px var(--schatten), 0 8px 24px var(--schatten); }
+
+/* Einstieg: Foto, Bäcker, Eckdaten */
+.einstieg { border-top: 1px solid var(--rand); padding-top: 1.8rem; margin-bottom: 2.2rem; }
+.held { margin: 0 0 1.2rem; }
+.held img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 10px 30px var(--schatten-tief); }
+.held figcaption, .galerie figcaption { padding: .6rem .2rem 0; font-size: .85rem; font-style: italic; font-family: var(--serif); color: var(--leise); text-align: center; }
+.baecker { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.2rem; }
+.baecker img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--karte); box-shadow: 0 0 0 1.5px var(--terrakotta); flex-shrink: 0; }
+.baecker p { margin: 0; font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
+.eckdaten { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rand); border-bottom: 1px solid var(--rand); }
+.eck { padding: .8rem .4rem; text-align: center; }
+.eck:nth-child(3n+2) { border-left: 1px solid var(--rand); border-right: 1px solid var(--rand); }
+.eck:nth-child(n+4) { border-top: 1px solid var(--rand); }
+.eck span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--leise); }
+.eck strong { display: block; font-size: .95rem; font-weight: 600; margin-top: .15rem; }
+
+/* ---------- Das Rezept ---------- */
+.rezept { scroll-margin-top: 1rem; margin-bottom: 2rem; }
+.rezept-kopf { text-align: center; border-top: 1px solid var(--rand); padding-top: 2rem; margin-bottom: 1.5rem; }
+.kategorie { margin: 0; font-style: italic; color: var(--rot-text); font-size: 1.05rem; }
+.rezept-titel { font-size: clamp(1.8rem, 6vw, 2.5rem); margin: .2rem 0 1rem; }
+.helfer { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.helfer-knopf { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-size: .92rem; font-weight: 600; color: var(--text); background: var(--karte); border: 1px solid var(--rand); border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; }
+.helfer-knopf:hover { border-color: var(--leise); }
+.helfer-knopf[aria-pressed="true"] { background: var(--gruen); border-color: var(--gruen); color: #fff; }
+.kochmodus-info { min-height: 1.2em; margin: .6rem 0 0; font-size: .85rem; color: var(--gruen-text); }
+.kochmodus-info:empty { min-height: 0; margin: 0; }
+
+.zutaten h2, .zubereitung h2 { font-size: 1.45rem; }
+.zutaten h2 { margin-bottom: .2rem; }
+.zutaten ul { list-style: none; padding-left: 0; }
+.zutaten li { padding: .45rem 0; margin: 0; border-bottom: 1px solid var(--rand); font-size: .98rem; }
+.zutaten li:last-child { border-bottom: 0; }
+.zubereitung { padding: .5rem 0 0; }
+.schritte { list-style: none; counter-reset: schritt; padding: 0; margin: 0; }
+.schritte li { counter-increment: schritt; position: relative; padding: 0 0 1.4rem 3.4rem; margin: 0 0 1.4rem; border-bottom: 1px solid var(--rand); font-size: 1.02rem; line-height: 1.7; }
+.schritte li:last-child { border-bottom: 0; margin-bottom: 0; }
+.schritte li::before { content: counter(schritt); position: absolute; left: 0; top: -.15rem; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--gruen); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
+
+/* Kochmodus: größere Schrift, damit man vom Herd aus lesen kann */
+.kochmodus-an .schritte li { font-size: 1.22rem; line-height: 1.75; }
+.kochmodus-an .zutaten li { font-size: 1.12rem; }
+
+/* ---------- Galerie ---------- */
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.galerie figure { margin: 0; }
+.galerie img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; box-shadow: 0 4px 14px var(--schatten); }
+
+/* ---------- Fuß ---------- */
+footer { text-align: center; font-size: .85rem; color: var(--leise); padding: 1.5rem 1rem 2.5rem; border-top: 1px solid var(--rand); max-width: 720px; margin: 0 auto; }
+footer a { color: var(--gruen-text); }
+.klein { font-size: .75rem; max-width: 520px; margin: .6rem auto 0; }
+
+/* ---------- Umschalter oben rechts ---------- */
+.umschalter { position: fixed; top: .75rem; right: .75rem; z-index: 10; display: flex; gap: 2px; background: var(--karte); border-radius: 999px; padding: 3px; box-shadow: 0 2px 10px var(--schatten-tief); }
+.umschalter button { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: .85rem; padding: .45rem .8rem; border-radius: 999px; color: var(--gruen-text); cursor: pointer; }
+.umschalter button[aria-pressed="true"] { background: var(--gruen); color: #fff; }
 
 /* ---------- Laptop / PC ---------- */
 @media (min-width: 900px) {
-  header { padding: 2rem 1.5rem 1.8rem; }
-  main { max-width: 1120px; padding: 1.5rem 2rem; }
-  .oben { display: grid; grid-template-columns: 5fr 6fr; gap: 1.25rem; align-items: start; }
-  .links { position: sticky; top: 1rem; }
-  .eckdaten .eck { flex: 1 1 30%; }
-  .karte { padding: 1.4rem 1.8rem; }
-  .schritte { columns: 2; column-gap: 2.5rem; }
-  .schritte li { break-inside: avoid; }
-  .galerie { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  header { padding: 4rem 1.5rem 2.8rem; }
+  main { max-width: 1120px; padding: 0 2rem 1.5rem; }
+  footer { max-width: 1120px; }
+  .einstieg { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem; align-items: center; padding-top: 2.5rem; margin-bottom: 3rem; }
+  .held { margin: 0; }
+  /* Zwei Spalten: links Zutaten (bleiben beim Scrollen stehen), rechts die Schritte */
+  .rezept-raster { display: grid; grid-template-columns: minmax(300px, 4fr) 7fr; gap: 3rem; align-items: start; }
+  .zutaten { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; margin-bottom: 0; }
+  .zubereitung { padding-top: 1.4rem; }
+  .karte { padding: 1.8rem 2rem; }
+  .galerie { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 }
+
+/* ---------- Bewertung ---------- */
 .bewertung { text-align: center; }
 .sterne { display: flex; justify-content: center; gap: .35rem; margin: .4rem 0; }
 .sterne button { border: 0; background: none; font-size: 2.4rem; line-height: 1; color: var(--rand); cursor: pointer; padding: .1rem; transition: transform .1s, color .1s; }
-.sterne:not(:has(button:disabled)):hover button { color: #f2b01e; }
+.sterne:not(:has(button:disabled)):hover button { color: var(--senf); }
 .sterne:not(:has(button:disabled)) button:hover ~ button { color: var(--rand); }
-.sterne button.an { color: #f2b01e; }
+.sterne button.an { color: var(--senf); }
 .sterne button:disabled { cursor: default; }
 .danke { font-weight: 700; color: var(--gruen-text); }
 
@@ -96,7 +168,28 @@ footer a { color: var(--gruen-text); }
 .design button { font-size: 1rem; padding: .4rem .6rem; line-height: 1; }
 @media (max-width: 899px) {
   .leiste { position: absolute; }
-  header { padding-top: 4.2rem; }
+  header { padding-top: 4.5rem; }
+}
+
+/* ---------- Drucken: nur das Rezept, schlicht in Schwarz auf Weiß ---------- */
+@media print {
+  :root, :root[data-theme="dark"] { --papier: #fff; --karte: #fff; --text: #000; --leise: #444; --leise2: #333; --rand: #ccc; --rot-text: #000; --gruen-text: #000; --gruen: #444; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .leiste, .kopf-knoepfe, .logo, .unter, .held, .baecker, .helfer, .kochmodus-info, .rezept-kopf .kategorie,
+  .galerie, .galerie-karte, .bewertung, .nachricht, .chat, footer,
+  .rechner, .einkauf input, .einkauf-tipp, .einkauf-knoepfe { display: none !important; }
+  header { padding: 0 0 .5rem; }
+  h1 { font-size: 22pt; margin: .2rem 0 .4rem; }
+  main { max-width: none; padding: 0; }
+  .einstieg { border: 0; padding: 0; margin: 0 0 .6rem; display: block; }
+  .rezept-kopf { display: none; }
+  .rezept-raster { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: start; }
+  .karte { box-shadow: none; padding: 0; margin: 0; }
+  .zutaten { position: static; max-height: none; overflow: visible; }
+  .schritte li { padding-left: 2.2rem; padding-bottom: .6rem; margin-bottom: .6rem; font-size: 10.5pt; line-height: 1.5; break-inside: avoid; }
+  .schritte li::before { width: 1.6rem; height: 1.6rem; font-size: 10pt; background: none; color: #000; border: 1px solid #000; }
+  .zutaten li { padding: .2rem 0; font-size: 10.5pt; }
+  .sprache[hidden] { display: none !important; }
 }
 
 /* ---------- Rezept-Chatbot (Maulwurf / Mole) ---------- */

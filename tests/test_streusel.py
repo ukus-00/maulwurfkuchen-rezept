@@ -138,7 +138,7 @@ def test_streusel_liegen_ueber_der_ganzen_seite_auch_mit_alter_style_css(page, s
         box = flaeche(page).bounding_box()
         assert box == {"x": 0, "y": 0, "width": 1280, "height": 800}
     assert flaeche(page).evaluate("c => getComputedStyle(c).position") == "fixed"
-    # Die Seite wird durch die Streusel nicht länger.
-    hoehe = page.evaluate("document.documentElement.scrollHeight")
-    page.locator(".streusel button").click()
-    assert page.evaluate("document.documentElement.scrollHeight") == hoehe
+    # Die Seite wird durch die Streusel nicht länger (im selben Moment gemessen, mit und ohne Zeichenfläche).
+    mit, ohne = flaeche(page).evaluate("""c => { const a = document.documentElement.scrollHeight; c.style.display = 'none';
+        const b = document.documentElement.scrollHeight; c.style.display = ''; return [a, b]; }""")
+    assert mit == ohne

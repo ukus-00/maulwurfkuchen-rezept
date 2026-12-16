@@ -125,3 +125,20 @@ def test_handy_320_pixel_ohne_seitliches_scrollen(page, server, netz):
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
     box = page.locator(".leiste").bounding_box()
     assert box["x"] >= 0 and box["x"] + box["width"] <= 320
+
+
+def test_streusel_liegen_ueber_der_ganzen_seite_auch_mit_alter_style_css(page, server, netz):
+    """Hat der Browser noch eine style.css ohne Streusel-Regeln, müssen sie trotzdem oben liegen."""
+    page.route("**/style.css", lambda route: route.fulfill(status=200, content_type="text/css", body="body{margin:0}"))
+    page.set_viewport_size({"width": 1280, "height": 800})
+    oeffnen(page, server)
+    expect(flaeche(page)).to_have_attribute("data-zustand", "laeuft")
+    for y in (0, 99999):
+        page.evaluate(f"window.scrollTo(0, {y})")
+        box = flaeche(page).bounding_box()
+        assert box == {"x": 0, "y": 0, "width": 1280, "height": 800}
+    assert flaeche(page).evaluate("c => getComputedStyle(c).position") == "fixed"
+    # Die Seite wird durch die Streusel nicht länger.
+    hoehe = page.evaluate("document.documentElement.scrollHeight")
+    page.locator(".streusel button").click()
+    assert page.evaluate("document.documentElement.scrollHeight") == hoehe

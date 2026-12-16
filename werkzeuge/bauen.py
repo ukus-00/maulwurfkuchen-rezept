@@ -29,6 +29,8 @@ gc = r.get("goatcounter_code", "").strip()
 # ---------- Portionsrechner und Einkaufsliste ----------
 RECHNER = r["rechner"]
 SPIEL_DAUER = 30  # Sekunden pro Runde der Krümel-Jagd
+# Größe der Nachbacker-Karte (aus karte-dach.svg, erzeugt mit werkzeuge/karte_bauen.py)
+KARTE_W, KARTE_H = re.search(r'viewBox="0 0 (\d+) (\d+)"', (ORDNER / "karte-dach.svg").read_text(encoding="utf-8")).groups()
 
 
 def flaeche(f):
@@ -172,6 +174,39 @@ def spiel_html(sp):
   </section>"""
 
 
+def karte_html(sp):
+    """Nachbacker-Karte: wer nachbackt, trägt seinen Ort ein. Logik in nachbacker.js, Aussehen in karte.css.
+    Die Karte (karte-dach.svg) und die Ortsliste (staedte.json) liegen auf dieser Website,
+    sie entstehen mit werkzeuge/karte_bauen.py. Es wird kein Kartendienst geladen."""
+    t = r[sp]["karte"]
+    js_texte = e(json.dumps({k: t[k] for k in ("unbekannt", "fehler", "danke", "schon", "zaehler", "zaehler_ein_ort", "leer", "punkt")}, ensure_ascii=False))
+    return f"""<section class="karte nachbacker nur-mit-db" id="nachbacker-{sp}" aria-labelledby="nachbacker-titel-{sp}" hidden data-texte="{js_texte}">
+    <h2 id="nachbacker-titel-{sp}">{e(t["titel"])}</h2>
+    <p>{e(t["text"])}</p>
+    <div class="nachbacker-raster">
+      <figure class="landkarte">
+        <img src="karte-dach.svg" alt="{e(t["karte_alt"])}" width="{KARTE_W}" height="{KARTE_H}" loading="lazy">
+        <div class="punkte" aria-hidden="true"></div>
+      </figure>
+      <div class="nachbacker-seite">
+        <p class="nachbacker-zahl" role="status">{e(t["leer"])}</p>
+        <form class="nachbacker-form" autocomplete="off">
+          <label>{e(t["label"])}<input name="stadt" required maxlength="80" list="staedte-{sp}" placeholder="{e(t["platzhalter"])}"></label>
+          <datalist id="staedte-{sp}"></datalist>
+          <button type="submit" class="knopf">{e(t["eintragen"])}</button>
+          <p class="gb-status" role="status"></p>
+        </form>
+        <p class="danke nachbacker-danke" hidden></p>
+        <div class="nachbacker-top" hidden><h3>{e(t["top"])}</h3><ol></ol></div>
+        <div class="nachbacker-weitere" hidden><h3>{e(t["weitere"])}</h3><p></p></div>
+        <details class="nachbacker-alle" hidden><summary>{e(t["alle"])}</summary><ul></ul></details>
+        <p class="klein">{e(t["datenschutz"])} <a href="datenschutz.html">{e(rl[sp]["datenschutz_link"])}</a></p>
+        <p class="klein quelle">{e(t["quelle"])}</p>
+      </div>
+    </div>
+  </section>"""
+
+
 def block(sp):
     t = r[sp]
     eck = "".join(f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>' for x in t["eckdaten"])
@@ -261,6 +296,7 @@ def block(sp):
   </section>
   {spiel_html(sp)}
   {galerie}
+  {karte_html(sp)}
   <section class="karte bewertung">
     <h2>{e(t["bewertung_titel"])}</h2>
     <p>{e(t["bewertung_text"])}</p>
@@ -330,6 +366,7 @@ seite = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="rechner.css">
 <link rel="stylesheet" href="spiel.css">
+<link rel="stylesheet" href="karte.css">
 {rezept_schema()}
 <script>
 // Design (System / Hell / Dunkel) sofort setzen, damit die Seite nicht kurz hell aufblitzt.
@@ -351,6 +388,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 {gb_element}
 <script src="rechner.js"></script>
 <script src="spiel.js"></script>
+<script src="nachbacker.js"></script>
 {chat_element}
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.

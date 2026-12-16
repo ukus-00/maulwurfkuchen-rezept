@@ -29,7 +29,7 @@
         {
           "titel": "3. Personenbezogene Daten",
           "text": [
-            "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung, einer Nachricht an Nico oder einem Eintrag in die Bestenliste der Krümel-Jagd. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
+            "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung, einer Nachricht an Nico, einem Eintrag in die Bestenliste der Krümel-Jagd oder einem Ort auf der Nachbacker-Karte. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
             "Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck nötig ist. Sie werden weder verkauft noch für Werbung genutzt. An Behörden werden sie nur weitergegeben, wenn eine gesetzliche Pflicht dazu besteht."
           ]
         },
@@ -80,13 +80,21 @@
           ]
         },
         {
-          "titel": "10. Speicherung in deinem Browser",
+          "titel": "10. Nachbacker-Karte",
           "text": [
-            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast, ob du schon bewertet hast und, falls du die Krümel-Jagd spielst, deinen Rekord und deinen zuletzt eingetragenen Namen. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
+            "Auf der Rezeptseite gibt es eine Karte, auf der du eintragen kannst, wo du den Maulwurfkuchen nachgebacken hast. Die Karte selbst und die Liste der Orte liegen direkt auf dieser Website. Es wird kein Kartendienst (wie Google Maps oder OpenStreetMap) geladen, deine IP-Adresse geht also an keinen weiteren Anbieter.",
+            "Wenn du freiwillig einen Ort einträgst, werden der Ort, die eingestellte Sprache der Seite und der Zeitpunkt in der Datenbank bei Supabase gespeichert (Supabase, Inc., USA). Ein Name wird nicht gespeichert. Öffentlich sichtbar ist nur, wie oft an welchem Ort gebacken wurde. Wähl bei einem kleinen Ort gern die nächste größere Stadt.",
+            "Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Eintragen gibst. Du kannst sie jederzeit widerrufen, dann löscht Nico deinen Eintrag; schreib ihm dazu einfach eine Nachricht mit Ort und ungefährem Zeitpunkt. Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag von Supabase (Art. 46 DSGVO). Die Einträge bleiben gespeichert, bis Nico sie löscht, spätestens bis die Website abgeschaltet wird."
           ]
         },
         {
-          "titel": "11. Auskunftsrecht und weitere Rechte",
+          "titel": "11. Speicherung in deinem Browser",
+          "text": [
+            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast, ob du schon bewertet hast und, falls du die Krümel-Jagd spielst, deinen Rekord und deinen zuletzt eingetragenen Namen sowie den Ort, den du auf der Nachbacker-Karte eingetragen hast. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
+          ]
+        },
+        {
+          "titel": "12. Auskunftsrecht und weitere Rechte",
           "text": [
             "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du jederzeit Widerspruch einlegen (Art. 21). Schreib dazu einfach an {email}. Da Bewertungen ohne Namen gespeichert werden, kann eine einzelne Bewertung allerdings meist keiner Person zugeordnet werden.",
             "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit: https://www.datenschutz-berlin.de"
@@ -121,7 +129,7 @@
         {
           "titel": "3. Personal data",
           "text": [
-            "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating, a message to Nico or a Crumb Hunt leaderboard entry. The sections below describe exactly what data that is.",
+            "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating, a message to Nico, a Crumb Hunt leaderboard entry or a place on the bake-along map. The sections below describe exactly what data that is.",
             "Data is only kept as long as necessary for the respective purpose. It is neither sold nor used for advertising. It is only passed on to authorities where there is a legal obligation to do so."
           ]
         },
@@ -172,13 +180,21 @@
           ]
         },
         {
-          "titel": "10. Storage in your browser",
+          "titel": "10. Bake-along map",
           "text": [
-            "The page remembers in your browser's storage (localStorage) which language and design you chose, whether you have already rated and, if you play Crumb Hunt, your record and the name you last entered. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
+            "The recipe page has a map where you can add the place where you baked the mole cake. The map itself and the list of places are part of this website. No map service (such as Google Maps or OpenStreetMap) is loaded, so your IP address is not passed to any further provider.",
+            "If you choose to add a place, the place, the language of the page and the time are stored in the database at Supabase (Supabase, Inc., USA). No name is stored. Only how often the cake was baked in each place is shown publicly. If you live in a small town, feel free to pick the nearest bigger city.",
+            "The legal basis is your consent (Art. 6(1)(a) GDPR), which you give by submitting the place. You can withdraw it at any time and Nico will delete your entry; just send him a message with the place and roughly when you added it. Transfers to the USA are based on the EU Standard Contractual Clauses in Supabase's data processing agreement (Art. 46 GDPR). Entries are kept until Nico deletes them, at the latest until the website is taken offline."
           ]
         },
         {
-          "titel": "11. Right of access and other rights",
+          "titel": "11. Storage in your browser",
+          "text": [
+            "The page remembers in your browser's storage (localStorage) which language and design you chose, whether you have already rated and, if you play Crumb Hunt, your record and the name you last entered, and the place you added to the bake-along map. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
+          ]
+        },
+        {
+          "titel": "12. Right of access and other rights",
           "text": [
             "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You can object at any time to processing based on Art. 6(1)(f) GDPR (Art. 21). Just write to {email}. Since ratings are stored without names, however, a single rating usually cannot be linked to a person.",
             "You can also lodge a complaint with a data protection supervisory authority, for example the Berlin Commissioner for Data Protection and Freedom of Information: https://www.datenschutz-berlin.de"

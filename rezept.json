@@ -270,6 +270,27 @@
       "krone_link": "Mitspielen",
       "zeile": "{n} Krümel",
       "datenschutz": "Für die Bestenliste werden dein Name und deine Punkte bei Supabase gespeichert und hier öffentlich angezeigt. Nimm ruhig einen Spitznamen."
+    },
+    "karte": {
+      "titel": "Nachbacker-Karte",
+      "text": "Du hast den Maulwurfkuchen nachgebacken? Trag deine Stadt ein, dann erscheint sie als Punkt auf der Karte. So sehen alle, wo überall schon Maulwurfkuchen gebacken wurde.",
+      "karte_alt": "Karte von Deutschland, Österreich und der Schweiz. Punkte zeigen, wo der Maulwurfkuchen nachgebacken wurde.",
+      "label": "Wo hast du gebacken?",
+      "platzhalter": "Stadt, z. B. Berlin",
+      "eintragen": "Ich hab nachgebacken!",
+      "unbekannt": "Diesen Ort kenne ich leider nicht. Wähl bitte einen Vorschlag aus der Liste, bei kleinen Orten die nächste größere Stadt.",
+      "fehler": "Eintragen hat nicht geklappt. Bitte versuch es gleich nochmal.",
+      "danke": "Danke! {stadt} ist jetzt auf der Karte. 🍰",
+      "schon": "Du hast schon eingetragen: {stadt}. Danke fürs Nachbacken! 🍰",
+      "zaehler": "{n}× nachgebacken an {s} Orten",
+      "zaehler_ein_ort": "{n}× nachgebacken an 1 Ort",
+      "leer": "Noch hat niemand nachgebacken. Sei die oder der Erste!",
+      "punkt": "{stadt}: {n}× nachgebacken",
+      "top": "Die meisten Nachbacker",
+      "weitere": "Außerhalb der Karte",
+      "alle": "Alle Orte anzeigen",
+      "datenschutz": "Gespeichert wird nur der Ort (kein Name), zusammen mit Sprache und Zeitpunkt, bei Supabase. Die Karte liegt direkt auf dieser Website, es wird kein Kartendienst geladen.",
+      "quelle": "Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)"
     }
   },
   "en": {
@@ -408,6 +429,27 @@
       "krone_link": "Play",
       "zeile": "{n} crumbs",
       "datenschutz": "For the leaderboard, your name and score are stored at Supabase and shown publicly here. A nickname is fine."
+    },
+    "karte": {
+      "titel": "Bake-along map",
+      "text": "Did you bake the mole cake yourself? Add your city and it shows up as a dot on the map. That way everyone can see where mole cake has already been baked.",
+      "karte_alt": "Map of Germany, Austria and Switzerland. Dots show where the mole cake has been baked.",
+      "label": "Where did you bake it?",
+      "platzhalter": "City, e.g. Berlin",
+      "eintragen": "I baked it!",
+      "unbekannt": "Sorry, I don't know that place. Please pick a suggestion from the list, or the nearest bigger city if your town is small.",
+      "fehler": "That didn't work. Please try again in a moment.",
+      "danke": "Thank you! {stadt} is on the map now. 🍰",
+      "schon": "You already added {stadt}. Thanks for baking! 🍰",
+      "zaehler": "Baked {n}× in {s} places",
+      "zaehler_ein_ort": "Baked {n}× in 1 place",
+      "leer": "Nobody has baked it yet. Be the first!",
+      "punkt": "{stadt}: baked {n}×",
+      "top": "Most bakers",
+      "weitere": "Outside the map",
+      "alle": "Show all places",
+      "datenschutz": "Only the place is stored (no name), together with language and time, at Supabase. The map is part of this website, no map service is loaded.",
+      "quelle": "Map: Natural Earth · Places: GeoNames (CC BY 4.0)"
     }
   },
   "foto_fertig": "fotos/fertig.jpg",

@@ -227,7 +227,20 @@
     "schnitt": "Ø {d} von 5 Sternen · {n} Bewertungen",
     "schnitt_eins": "Ø {d} von 5 Sternen · 1 Bewertung",
     "schnitt_leer": "Noch keine Bewertungen – mach den Anfang!",
-    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt."
+    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt.",
+    "chat_name": "Maulwurf",
+    "chat_knopf": "Frag den Maulwurf",
+    "chat_rolle": "Dein Rezept-Helfer",
+    "chat_hallo": "Hallo, ich bin der Maulwurf! Frag mich etwas zum Rezept: Mengenangaben, andere Wörter für eine Zutat, Ersatz, die Schritte oder die Mengen für eine andere Formgröße.",
+    "chat_beispiele": [
+      "Was ist Sahnesteif?",
+      "Mengen für eine 20-cm-Form?",
+      "Wie lange muss der Kuchen kühlen?"
+    ],
+    "chat_platzhalter": "Deine Frage zum Rezept …",
+    "chat_senden": "Senden",
+    "chat_schliessen": "Chat schließen",
+    "chat_hinweis": "Der Maulwurf ist keine KI: Er antwortet aus einer festen Liste mit Fragen und Antworten zu diesem Rezept. Deine Fragen bleiben auf deinem Gerät und werden nicht verschickt."
   },
   "en": {
     "titel": "Mole Cake with Banana",
@@ -322,7 +335,20 @@
     "schnitt": "Ø {d} out of 5 stars · {n} ratings",
     "schnitt_eins": "Ø {d} out of 5 stars · 1 rating",
     "schnitt_leer": "No ratings yet – be the first!",
-    "datenschutz_db": "Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly."
+    "datenschutz_db": "Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly.",
+    "chat_name": "Mole",
+    "chat_knopf": "Ask Mole",
+    "chat_rolle": "Your recipe helper",
+    "chat_hallo": "Hi, I'm Mole! Ask me about the recipe: amounts, other words for an ingredient, substitutes, the steps or the amounts for a different tin size.",
+    "chat_beispiele": [
+      "What is Sahnesteif?",
+      "Amounts for a 20 cm tin?",
+      "How long does the cake need to chill?"
+    ],
+    "chat_platzhalter": "Your question about the recipe …",
+    "chat_senden": "Send",
+    "chat_schliessen": "Close chat",
+    "chat_hinweis": "Mole is not an AI: it answers from a fixed list of questions and answers about this recipe. Your questions stay on your device and are not sent anywhere."
   },
   "foto_fertig": "fotos/fertig.jpg",
   "fotos_schritte": [

@@ -1,0 +1,609 @@
+{
+  "hinweis": "Fragen und Antworten für den Maulwurf (DE) / Mole (EN). Stichworte klein schreiben; passt eines davon in der Frage, kommt die Antwort. Danach python3 werkzeuge/bauen.py ausführen.",
+  "eintraege": [
+    {
+      "id": "sahnesteif",
+      "de": {
+        "frage": "Was ist Sahnesteif?",
+        "stichworte": [
+          "sahnesteif",
+          "sahnefestiger",
+          "sahne steif",
+          "sahne fest",
+          "sahnestabil"
+        ],
+        "antwort": "Sahnesteif ist ein Pulver (meist aus modifizierter Stärke und Zucker), das geschlagene Sahne länger fest hält. Andere Namen: Sahnefestiger oder Sahnestabilisator. Im Rezept kommen 3 Päckchen auf 600 g Sahne.\n\nTipp (nicht aus dem Rezept): Ohne Sahnesteif klappt es mit 1 TL Speisestärke pro 200 g Sahne oder indem du einen Teil der Sahne durch Mascarpone ersetzt."
+      },
+      "en": {
+        "frage": "What is Sahnesteif?",
+        "stichworte": [
+          "sahnesteif",
+          "stabiliser",
+          "stabilizer",
+          "stabilise",
+          "stabilize",
+          "cream stiff"
+        ],
+        "antwort": "Sahnesteif is a German powder (mostly modified starch and sugar) that keeps whipped cream firm for longer. In English it's called whipped cream stabiliser. The recipe uses 3 packets for 600 g of cream.\n\nTip (not from the recipe): without it, use 1 tsp of cornflour/cornstarch per 200 g of cream, or replace some of the cream with mascarpone."
+      }
+    },
+    {
+      "id": "schoko",
+      "de": {
+        "frage": "Was sind Schokoraspel?",
+        "stichworte": [
+          "raspel",
+          "schokoraspel",
+          "raspelschokolade",
+          "schokostreusel",
+          "geraspelt",
+          "schokolade"
+        ],
+        "antwort": "Schokoraspel (auch Raspelschokolade) sind feine Späne aus Zartbitterschokolade. Du brauchst 2 × 50 g: 50 g für den Teig und 50 g für die Sahnefüllung.\n\nTipp: Du kannst auch eine Tafel Zartbitterschokolade selbst grob raspeln oder fein hacken. Schokostreusel gehen zur Not auch."
+      },
+      "en": {
+        "frage": "What are chocolate shavings?",
+        "stichworte": [
+          "shaving",
+          "grated chocolate",
+          "chocolate chip",
+          "chocolate",
+          "sprinkles",
+          "raspel"
+        ],
+        "antwort": "Chocolate shavings (German: Schokoraspel) are fine flakes of dark chocolate. You need 2 × 50 g: 50 g for the batter and 50 g for the cream filling.\n\nTip: you can grate or finely chop a bar of dark chocolate yourself. Chocolate sprinkles work in a pinch."
+      }
+    },
+    {
+      "id": "kakao",
+      "de": {
+        "frage": "Welches Kakaopulver?",
+        "stichworte": [
+          "kakao",
+          "backkakao",
+          "kakaopulver"
+        ],
+        "antwort": "Gemeint ist Backkakao, also reines, ungesüßtes Kakaopulver (2–3 EL). Kakaogetränkepulver wie Kaba oder Nesquik ist zu süß und färbt den Teig zu wenig."
+      },
+      "en": {
+        "frage": "Which cocoa powder?",
+        "stichworte": [
+          "cocoa",
+          "cacao"
+        ],
+        "antwort": "Use unsweetened baking cocoa (2–3 tbsp), not drinking chocolate powder, which is too sweet and gives less colour."
+      }
+    },
+    {
+      "id": "sahne",
+      "de": {
+        "frage": "Andere Wörter für Sahne?",
+        "stichworte": [
+          "schlagsahne",
+          "schlagobers",
+          "obers",
+          "rahm",
+          "sahne"
+        ],
+        "antwort": "Schlagsahne ist Sahne mit mindestens 30 % Fett. In Österreich heißt sie Schlagobers, in der Schweiz Vollrahm oder Rahm. Im Rezept brauchst du 600 g für die Füllung.\n\nAuf Englisch: whipping cream oder heavy cream (USA), double cream (UK)."
+      },
+      "en": {
+        "frage": "What kind of cream?",
+        "stichworte": [
+          "cream",
+          "whipping",
+          "heavy cream",
+          "double cream"
+        ],
+        "antwort": "Use whipping cream with at least 30 % fat (heavy cream in the US, whipping or double cream in the UK). You need 600 g (about 600 ml or 2½ cups) for the filling."
+      }
+    },
+    {
+      "id": "loeffel",
+      "de": {
+        "frage": "Was bedeuten EL und TL?",
+        "stichworte": [
+          "el ",
+          "tl ",
+          "esslöffel",
+          "essloeffel",
+          "teelöffel",
+          "teeloeffel",
+          "abkürzung",
+          "abkuerzung",
+          "löffel",
+          "loeffel"
+        ],
+        "antwort": "EL = Esslöffel (etwa 15 ml), TL = Teelöffel (etwa 5 ml). Gemeint sind gestrichene Löffel.\n\nAuf Englisch: EL = tablespoon (tbsp), TL = teaspoon (tsp)."
+      },
+      "en": {
+        "frage": "What do tbsp and tsp mean?",
+        "stichworte": [
+          "tbsp",
+          "tsp",
+          "tablespoon",
+          "teaspoon",
+          "spoon",
+          "abbreviation"
+        ],
+        "antwort": "tbsp = tablespoon (about 15 ml), tsp = teaspoon (about 5 ml). Use level spoons.\n\nIn the German recipe they're called EL (Esslöffel) and TL (Teelöffel)."
+      }
+    },
+    {
+      "id": "vanille",
+      "de": {
+        "frage": "Was ist Vanillezucker?",
+        "stichworte": [
+          "vanille",
+          "vanillin"
+        ],
+        "antwort": "Vanillezucker ist Zucker mit Vanillearoma, ein Päckchen hat 8 g. Er kommt in die Sahne.\n\nTipp (nicht aus dem Rezept): Ersatz ist 1 TL Zucker mit ein paar Tropfen Vanilleextrakt oder das Mark einer halben Vanilleschote."
+      },
+      "en": {
+        "frage": "What is vanilla sugar?",
+        "stichworte": [
+          "vanilla"
+        ],
+        "antwort": "Vanilla sugar is sugar flavoured with vanilla; a German packet has 8 g. It goes into the cream.\n\nTip (not from the recipe): use 1 tsp sugar plus a few drops of vanilla extract instead."
+      }
+    },
+    {
+      "id": "paeckchen",
+      "de": {
+        "frage": "Wie viel ist ein Päckchen?",
+        "stichworte": [
+          "päckchen",
+          "paeckchen",
+          "packung",
+          "tüte",
+          "tuete"
+        ],
+        "antwort": "Die Päckchen im Rezept sind die üblichen deutschen Größen: Sahnesteif 8 g pro Päckchen (3 Päckchen = 24 g), Vanillezucker 8 g."
+      },
+      "en": {
+        "frage": "How much is a packet?",
+        "stichworte": [
+          "packet",
+          "sachet",
+          "pack "
+        ],
+        "antwort": "The packets are standard German sizes: cream stabiliser 8 g per packet (3 packets = 24 g), vanilla sugar 8 g."
+      }
+    },
+    {
+      "id": "ofen",
+      "de": {
+        "frage": "Welche Temperatur und wie lange backen?",
+        "stichworte": [
+          "temperatur",
+          "grad",
+          "ofen",
+          "umluft",
+          "heißluft",
+          "heissluft",
+          "ober",
+          "unterhitze",
+          "backzeit",
+          "wie lange back",
+          "gas"
+        ],
+        "antwort": "Ofen auf 180 °C Ober-/Unterhitze oder 160 °C Umluft vorheizen und den Boden ca. 25–30 Minuten backen. Gasherd: etwa Stufe 2–3.\n\nTipp: Mit einem Holzstäbchen testen. Bleibt kein Teig mehr daran kleben, ist er fertig."
+      },
+      "en": {
+        "frage": "What temperature and how long to bake?",
+        "stichworte": [
+          "temperature",
+          "degree",
+          "oven",
+          "fan",
+          "fahrenheit",
+          "celsius",
+          "bake for",
+          "how long to bake",
+          "baking time",
+          "gas"
+        ],
+        "antwort": "Preheat the oven to 180 °C (350 °F, gas mark 4) or 160 °C with a fan, and bake the base for about 25–30 minutes.\n\nTip: test with a skewer. If it comes out clean, it's done."
+      }
+    },
+    {
+      "id": "kuehlen",
+      "de": {
+        "frage": "Wie lange muss der Kuchen kühlen?",
+        "stichworte": [
+          "kühl",
+          "kuehl",
+          "kalt",
+          "kühlschrank",
+          "kuehlschrank",
+          "abkühl",
+          "abkuehl"
+        ],
+        "antwort": "Erst muss der gebackene Boden vollständig auskühlen, bevor du ihn aushöhlst. Danach den fertigen Kuchen mindestens 30 Minuten kalt stellen, gern länger, bis zum Servieren."
+      },
+      "en": {
+        "frage": "How long does the cake need to chill?",
+        "stichworte": [
+          "chill",
+          "cool",
+          "fridge",
+          "refrigerat",
+          "cold"
+        ],
+        "antwort": "First let the baked base cool completely before you hollow it out. Then chill the finished cake for at least 30 minutes, longer is fine, until serving."
+      }
+    },
+    {
+      "id": "dauer",
+      "de": {
+        "frage": "Wie lange dauert alles?",
+        "stichworte": [
+          "dauer",
+          "dauert",
+          "gesamtzeit",
+          "aufwand",
+          "wie lange dauert",
+          "zubereitungszeit"
+        ],
+        "antwort": "Insgesamt etwa 1 Std. 35 Min.: 35 Min. Zubereitung, ca. 30 Min. Backen und 30 Min. Kühlen. Das Rezept ist einfach."
+      },
+      "en": {
+        "frage": "How long does it take?",
+        "stichworte": [
+          "how long does it take",
+          "how long will it take",
+          "total time",
+          "duration",
+          "prep time"
+        ],
+        "antwort": "About 1 h 35 min in total: 35 min prep, about 30 min baking and 30 min chilling. It's an easy recipe."
+      }
+    },
+    {
+      "id": "aushoehlen",
+      "de": {
+        "frage": "Wie höhle ich den Kuchen aus?",
+        "stichworte": [
+          "aushöhl",
+          "aushoehl",
+          "höhl",
+          "hoehl",
+          "rand",
+          "brösel",
+          "broesel",
+          "krümel",
+          "kruemel",
+          "löffel aus"
+        ],
+        "antwort": "Den ausgekühlten Boden mit einem Löffel etwa 1 cm tief aushöhlen und außen einen Rand von etwa 2 cm stehen lassen. Die herausgelösten Stücke in einer Schüssel zerkrümeln. Sie kommen am Ende als „Maulwurfshügel“ obendrauf."
+      },
+      "en": {
+        "frage": "How do I hollow out the cake?",
+        "stichworte": [
+          "hollow",
+          "rim",
+          "crumb",
+          "scoop"
+        ],
+        "antwort": "Use a spoon to hollow out the cooled base about 1 cm deep, leaving a rim of about 2 cm. Crumble the removed pieces in a bowl. They go on top at the end as the \"molehill\"."
+      }
+    },
+    {
+      "id": "bananen",
+      "de": {
+        "frage": "Was mache ich mit den Bananen?",
+        "stichworte": [
+          "banane",
+          "bananen"
+        ],
+        "antwort": "Du brauchst 4 Bananen (ca. 450 g). Sie werden der Länge nach halbiert und auf den ausgehöhlten Boden gelegt, dann kommt die Sahne darüber.\n\nTipp: Reife, aber noch feste Bananen nehmen."
+      },
+      "en": {
+        "frage": "What do I do with the bananas?",
+        "stichworte": [
+          "banana"
+        ],
+        "antwort": "You need 4 bananas (approx. 450 g). Halve them lengthwise and lay them on the hollowed-out base, then spread the cream over them.\n\nTip: use ripe but still firm bananas."
+      }
+    },
+    {
+      "id": "allergene",
+      "de": {
+        "frage": "Welche Allergene sind drin?",
+        "stichworte": [
+          "allerg",
+          "gluten",
+          "laktose",
+          "lactose",
+          "unverträglich",
+          "unvertraeglich",
+          "nuss",
+          "nüsse",
+          "ei frei",
+          "vegan",
+          "vegetarisch"
+        ],
+        "antwort": "Laut Zutatenliste enthält der Kuchen Gluten (Weizenmehl), Ei und Milch (Butter, Milch, Sahne). Schokolade kann Soja oder Spuren von Nüssen enthalten. Er ist vegetarisch, aber nicht vegan.\n\nWichtig: Ich kenne die genauen Produkte nicht. Wenn du eine Allergie hast, frag bitte Nico direkt."
+      },
+      "en": {
+        "frage": "Which allergens does it contain?",
+        "stichworte": [
+          "allerg",
+          "gluten",
+          "lactose",
+          "dairy",
+          "intoleran",
+          "nut",
+          "vegan",
+          "vegetarian",
+          "egg free"
+        ],
+        "antwort": "Based on the ingredients it contains gluten (wheat flour), egg and milk (butter, milk, cream). Chocolate may contain soy or traces of nuts. It is vegetarian, but not vegan.\n\nImportant: I don't know the exact products used. If you have an allergy, please ask Nico directly."
+      }
+    },
+    {
+      "id": "ersatz",
+      "de": {
+        "frage": "Kann ich Zutaten ersetzen?",
+        "stichworte": [
+          "ersetz",
+          "ersatz",
+          "statt",
+          "anstatt",
+          "alternative",
+          "margarine",
+          "pflanzlich",
+          "hafermilch",
+          "sojamilch",
+          "laktosefrei"
+        ],
+        "antwort": "Tipps (nicht aus dem Rezept):\n- Butter: Margarine oder pflanzliche Butter klappt 1:1.\n- Milch: jede Pflanzenmilch, z. B. Hafermilch.\n- Schlagsahne: laktosefreie Sahne geht genauso; pflanzliche Schlagcreme wird oft weniger fest.\n- Sahnesteif: 1 TL Speisestärke pro 200 g Sahne.\n- Schokoraspel: gehackte Zartbitterschokolade.\nEier und Mehl würde ich bei diesem Rezept nicht ersetzen."
+      },
+      "en": {
+        "frage": "Can I substitute ingredients?",
+        "stichworte": [
+          "substitut",
+          "replace",
+          "instead",
+          "alternative",
+          "margarine",
+          "plant based",
+          "oat milk",
+          "soy milk",
+          "lactose free"
+        ],
+        "antwort": "Tips (not from the recipe):\n- Butter: margarine or plant-based butter works 1:1.\n- Milk: any plant milk, e.g. oat milk.\n- Whipping cream: lactose-free cream works the same; plant-based whipping cream often gets less firm.\n- Sahnesteif (cream stabiliser): 1 tsp cornflour/cornstarch per 200 g of cream.\n- Chocolate shavings: chopped dark chocolate.\nI wouldn't replace the eggs or the flour in this recipe."
+      }
+    },
+    {
+      "id": "haltbar",
+      "de": {
+        "frage": "Wie lange ist der Kuchen haltbar?",
+        "stichworte": [
+          "haltbar",
+          "aufbewahr",
+          "vortag",
+          "vorher",
+          "einfrier",
+          "frieren",
+          "tage"
+        ],
+        "antwort": "Tipp (nicht aus dem Rezept): Wegen Sahne und Bananen hält er im Kühlschrank etwa 1–2 Tage. Den Boden kannst du gut am Vortag backen, die Füllung am besten am selben Tag machen. Einfrieren ist wegen der Bananen nicht ideal."
+      },
+      "en": {
+        "frage": "How long does the cake keep?",
+        "stichworte": [
+          "keep",
+          "store",
+          "storage",
+          "day before",
+          "advance",
+          "freez",
+          "days"
+        ],
+        "antwort": "Tip (not from the recipe): because of the cream and bananas it keeps for about 1–2 days in the fridge. You can bake the base the day before; make the filling on the day. Freezing isn't ideal because of the bananas."
+      }
+    },
+    {
+      "id": "form",
+      "de": {
+        "frage": "Welche Form brauche ich?",
+        "stichworte": [
+          "springform",
+          "backform",
+          "form",
+          "größe",
+          "groesse",
+          "durchmesser",
+          "cm"
+        ],
+        "antwort": "Eine Springform mit 26 cm Durchmesser, gut eingefettet.\n\nFür eine andere Größe frag mich einfach, z. B. „Mengen für eine 20-cm-Form?“. Dann rechne ich die Zutaten um."
+      },
+      "en": {
+        "frage": "Which tin do I need?",
+        "stichworte": [
+          "springform",
+          "tin",
+          "pan",
+          "size",
+          "diameter",
+          "cm",
+          "inch"
+        ],
+        "antwort": "A 26 cm (10 inch) springform tin, well greased.\n\nFor a different size just ask, e.g. \"Amounts for a 20 cm tin?\", and I'll convert the ingredients."
+      }
+    },
+    {
+      "id": "cups",
+      "de": {
+        "frage": "Kann ich das in Cups umrechnen?",
+        "stichworte": [
+          "cup",
+          "tasse",
+          "tassen",
+          "unze"
+        ],
+        "antwort": "Ungefähr in amerikanischen Cups: 125 g Butter ≈ ½ Cup + 1 EL, 120 g Zucker ≈ ⅔ Cup, 150 g Mehl ≈ 1¼ Cups, 600 g Sahne ≈ 2½ Cups, 450 g Bananen ≈ 4 mittlere Bananen."
+      },
+      "en": {
+        "frage": "Can I get the amounts in cups?",
+        "stichworte": [
+          "cup",
+          "ounce",
+          "oz",
+          "imperial",
+          "american",
+          "us measure"
+        ],
+        "antwort": "Roughly, in US cups: 125 g butter ≈ ½ cup + 1 tbsp, 120 g sugar ≈ ⅔ cup, 150 g flour ≈ 1¼ cups, 600 g cream ≈ 2½ cups, 50 g chocolate shavings ≈ ⅓ cup. 26 cm ≈ 10 inch tin."
+      }
+    },
+    {
+      "id": "name",
+      "de": {
+        "frage": "Warum heißt er Maulwurfkuchen?",
+        "stichworte": [
+          "maulwurfkuchen",
+          "maulwurf kuchen",
+          "warum maulwurf",
+          "warum heisst",
+          "name"
+        ],
+        "antwort": "Weil die Kuchenbrösel auf der Sahnekuppel aussehen wie ein frisch aufgeworfener Maulwurfshügel. Deshalb heiße ich auch Maulwurf. 🙂"
+      },
+      "en": {
+        "frage": "Why is it called mole cake?",
+        "stichworte": [
+          "mole cake",
+          "why mole",
+          "why is it called",
+          "name"
+        ],
+        "antwort": "Because the cake crumbs on the dome of cream look like a fresh molehill. That's also why I'm called Mole. 🙂"
+      }
+    },
+    {
+      "id": "wer",
+      "de": {
+        "frage": "Wer hat den Kuchen gebacken?",
+        "stichworte": [
+          "wer hat",
+          "gebacken",
+          "nico",
+          "rezept von",
+          "quelle",
+          "original"
+        ],
+        "antwort": "Gebacken hat ihn Nico für die Weihnachtsfeier im KAOS Berlin. Das Rezept stammt von einfachbacken.de."
+      },
+      "en": {
+        "frage": "Who baked the cake?",
+        "stichworte": [
+          "who baked",
+          "baked by",
+          "nico",
+          "source",
+          "original"
+        ],
+        "antwort": "Nico baked it for the KAOS Berlin Christmas party. The recipe is from einfachbacken.de."
+      }
+    },
+    {
+      "id": "hallo",
+      "de": {
+        "frage": "Hallo",
+        "stichworte": [
+          "hallo",
+          "hi ",
+          "hey",
+          "moin",
+          "servus",
+          "guten tag",
+          "danke",
+          "dankeschön"
+        ],
+        "antwort": "Hallo! Frag mich gern etwas zum Rezept, zum Beispiel „Wie viel Zucker?“, „Was ist Sahnesteif?“ oder „Mengen für eine 20-cm-Form?“."
+      },
+      "en": {
+        "frage": "Hello",
+        "stichworte": [
+          "hello",
+          "hi ",
+          "hey",
+          "thanks",
+          "thank you"
+        ],
+        "antwort": "Hi! Ask me anything about the recipe, for example \"How much sugar?\", \"What is Sahnesteif?\" or \"Amounts for a 20 cm tin?\"."
+      }
+    }
+  ],
+  "texte": {
+    "de": {
+      "unbekannt": "Hm, das weiß ich leider nicht. Ich kenne mich nur mit diesem Rezept aus. Probier es mit anderen Worten, z. B. „Wie viel Zucker?“, oder tipp auf eine der Fragen unten.",
+      "mengen": "Laut Rezept:",
+      "umgerechnet": "Umgerechnet für {was} (Faktor {f}):",
+      "form": "eine {d}-cm-Form",
+      "halb": "die halbe Menge",
+      "doppelt": "die doppelte Menge",
+      "mal": "die {f}-fache Menge",
+      "gleich": "26 cm ist genau die Form aus dem Rezept, die Mengen bleiben also gleich.",
+      "hinweis_umrechnung": "Gerundet. Die Backzeit ändert sich mit: bei kleinerer Form etwas früher mit einem Holzstäbchen prüfen, bei größerer etwas später."
+    },
+    "en": {
+      "unbekannt": "Hmm, I'm afraid I don't know that. I only know about this recipe. Try different words, e.g. \"How much sugar?\", or tap one of the questions below.",
+      "mengen": "According to the recipe:",
+      "umgerechnet": "Converted for {was} (factor {f}):",
+      "form": "a {d} cm tin",
+      "halb": "half the amount",
+      "doppelt": "double the amount",
+      "mal": "{f} times the amount",
+      "gleich": "26 cm is exactly the tin from the recipe, so the amounts stay the same.",
+      "hinweis_umrechnung": "Rounded. The baking time changes too: check a smaller cake a bit earlier with a skewer, a larger one a bit later."
+    }
+  },
+  "woerter": {
+    "menge_de": [
+      "wie viel",
+      "wieviel",
+      "wie viele",
+      "wieviele",
+      "menge",
+      "gramm",
+      "brauch",
+      "benoetig"
+    ],
+    "menge_en": [
+      "how much",
+      "how many",
+      "amount",
+      "gram",
+      "need",
+      "quantity"
+    ],
+    "ignorieren": [
+      "weiche",
+      "etwas",
+      "fuer",
+      "die",
+      "den",
+      "form",
+      "packungen",
+      "packung",
+      "prise",
+      "ca",
+      "soft",
+      "little",
+      "for",
+      "the",
+      "pan",
+      "packets",
+      "packet",
+      "pinch",
+      "approx",
+      "of",
+      "zartbitter",
+      "dark",
+      "butter fuer"
+    ]
+  }
+}

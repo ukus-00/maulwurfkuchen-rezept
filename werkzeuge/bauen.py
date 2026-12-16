@@ -382,6 +382,9 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   <nav class="umschalter" aria-label="Sprache / Language">
     <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
   </nav>
+  <div class="umschalter streusel" hidden>
+    <button type="button" aria-pressed="false" title="Schokostreusel an/aus · Chocolate sprinkles on/off" aria-label="Schokostreusel / Chocolate sprinkles">🍫</button>
+  </div>
 </div>
 {block("de")}
 {block("en")}
@@ -521,6 +524,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 }})();
 </script>
 <script src="kochhilfe.js"></script>
+<script src="streusel.js"></script>
 </body>
 </html>
 """

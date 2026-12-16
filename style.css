@@ -175,7 +175,7 @@ footer a { color: var(--gruen-text); }
 @media print {
   :root, :root[data-theme="dark"] { --papier: #fff; --karte: #fff; --text: #000; --leise: #444; --leise2: #333; --rand: #ccc; --rot-text: #000; --gruen-text: #000; --gruen: #444; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  .leiste, .kopf-knoepfe, .logo, .unter, .held, .baecker, .helfer, .kochmodus-info, .rezept-kopf .kategorie,
+  .leiste, .streusel-flaeche, .kopf-knoepfe, .logo, .unter, .held, .baecker, .helfer, .kochmodus-info, .rezept-kopf .kategorie,
   .galerie, .galerie-karte, .bewertung, .nachricht, .chat, footer,
   .rechner, .einkauf input, .einkauf-tipp, .einkauf-knoepfe { display: none !important; }
   header { padding: 0 0 .5rem; }
@@ -235,3 +235,9 @@ main.text p { overflow-wrap: anywhere; }
 main.text a { color: var(--gruen-text); }
 .rechtliches { margin-top: .8rem; }
 mark { background: #ffe08a; color: #2b2420; padding: 0 .2em; }
+
+/* ---------- Schneefall-Modus: Schokostreusel zur Weihnachtszeit (streusel.js) ---------- */
+.streusel button { font-size: 1rem; padding: .4rem .6rem; line-height: 1; }
+.streusel-flaeche { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; transition: opacity .4s; }
+.streusel-flaeche.ruht { opacity: 0; }
+@media print { .streusel-flaeche { display: none !important; } }

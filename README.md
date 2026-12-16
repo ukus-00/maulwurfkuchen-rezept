@@ -45,8 +45,8 @@ Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Act
 
 ## Nachbacker-Karte
 
-- Wer nachbackt, trägt seinen Ort ein und erscheint als Punkt auf der Karte (Deutschland, Österreich, Schweiz). Orte weiter weg stehen unter „Außerhalb der Karte“. Gespeichert wird nur der Ort, kein Name.
-- Kein Kartendienst: Die Karte (`karte-dach.svg`) und die Ortsliste (`staedte.json`, rund 3.000 Orte ab 5.000 Einwohnern plus große Städte weltweit) liegen direkt auf der Website. Logik in `nachbacker.js`, Aussehen in `karte.css`, Texte in `rezept.json` unter `karte`.
+- Wer nachbackt, trägt seinen Ort ein und erscheint als Punkt auf der Karte (Deutschland, Österreich, Schweiz). Darunter erscheint eine zweite Karte für Spanien und Portugal, sobald dort jemand gebacken hat. Orte weiter weg stehen unter „Außerhalb der Karte“. Gespeichert wird nur der Ort, kein Name.
+- Kein Kartendienst: Die Karten (`karte-dach.svg`, `karte-iberien.svg`) und die Ortsliste (`staedte.json`, rund 4.600 Orte ab 5.000 Einwohnern auf den Karten plus große Städte weltweit) liegen direkt auf der Website. Logik in `nachbacker.js`, Aussehen in `karte.css`, Texte in `rezept.json` unter `karte`.
 - Auf der Karte erscheinen nur Orte aus `staedte.json`. Was jemand an der Seite vorbei in die Datenbank schreibt, taucht also nie öffentlich auf.
 - Einmalig einrichten: In Supabase im „SQL Editor“ den Inhalt von `werkzeuge/supabase-nachbacker.sql` ausführen. Vorher zeigt die Karte keine Punkte, und Eintragen schlägt fehl.
 - Unpassende oder doppelte Einträge löschst du im Admin-Bereich unter „Nachbacker-Karte“.

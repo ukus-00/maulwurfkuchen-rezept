@@ -1,5 +1,5 @@
 // Nachbacker-Karte: Wer den Kuchen nachbackt, trägt seinen Ort ein und erscheint als Punkt auf der Karte.
-// Datenschutz: Die Karte (karte-dach.svg) und die Ortsliste (staedte.json) liegen auf dieser Website,
+// Datenschutz: Die Karten (karte-dach.svg, karte-iberien.svg) und die Ortsliste (staedte.json) liegen auf dieser Website,
 // es wird KEIN Kartendienst geladen. An Supabase geht nur der gewählte Ort und die Sprache
 // (Tabelle "nachbacker", siehe werkzeuge/supabase-nachbacker.sql). Öffentlich gelesen wird
 // nur die Funktion nachbacker_karte() (Ort und Anzahl).
@@ -25,18 +25,20 @@
   function texte(bereich) { return JSON.parse(bereich.dataset.texte); }
 
   // ---------- Ortsliste ----------
-  var ORTE = null;        // Name -> [x %, y %] auf der Karte
+  var ORTE = null;        // Name -> [Karte, x %, y %], z. B. ["dach", 61.2, 30.5]
   var WELT = {};          // Orte außerhalb der Karte
   var NAMEN = [];         // alle Namen in sinnvoller Reihenfolge (große Orte zuerst)
   var SUCHE = {};         // einfach(Name oder andere Schreibweise) -> Name
   function ladeOrte() {
     return fetch("staedte.json").then(function (r) { return r.json(); }).then(function (j) {
       ORTE = {};
-      j.karte.forEach(function (o) { ORTE[o[0]] = [o[1], o[2]]; NAMEN.push(o[0]); SUCHE[einfach(o[0])] = o[0]; });
+      Object.keys(j.karten).forEach(function (karte) {
+        j.karten[karte].forEach(function (o) { ORTE[o[0]] = [karte, o[1], o[2]]; NAMEN.push(o[0]); SUCHE[einfach(o[0])] = o[0]; });
+      });
       j.welt.forEach(function (n) { WELT[n] = true; NAMEN.push(n); if (!SUCHE[einfach(n)]) SUCHE[einfach(n)] = n; });
       Object.keys(j.andere || {}).forEach(function (a) { SUCHE[einfach(a)] = j.andere[a]; });
-      // "Paris" findet auch "Paris (FR)", wenn es keinen gleichnamigen Ort auf der Karte gibt.
-      j.welt.forEach(function (n) { var kurz = einfach(n.replace(/ \([A-Z]{2}\)$/, "")); if (!SUCHE[kurz]) SUCHE[kurz] = n; });
+      // "Madrid" findet auch "Madrid (ES)", wenn es keinen gleichnamigen Ort in D-A-CH gibt.
+      NAMEN.forEach(function (n) { var kurz = einfach(n.replace(/ \([A-Z]{2}\)$/, "")); if (!SUCHE[kurz]) SUCHE[kurz] = n; });
     });
   }
   function finde(eingabe) { return SUCHE[einfach(eingabe)] || null; }
@@ -67,19 +69,27 @@
       zahl.textContent = !bekannt.length ? t.leer
         : (bekannt.length === 1 ? t.zaehler_ein_ort : t.zaehler).replace("{n}", gesamt).replace("{s}", bekannt.length);
 
-      var punkte = bereich.querySelector(".punkte");
-      punkte.textContent = "";
+      var karten = {};
+      bereich.querySelectorAll(".landkarte").forEach(function (fig) {
+        karten[fig.dataset.karte] = fig;
+        fig.querySelector(".punkte").textContent = "";
+      });
       // Große Punkte zuerst, damit kleine darüber liegen und sichtbar bleiben.
       bekannt.filter(function (x) { return ORTE[x.stadt]; })
         .sort(function (a, b) { return b.anzahl - a.anzahl; })
         .forEach(function (x) {
-          var p = document.createElement("span"), pos = ORTE[x.stadt];
+          var p = document.createElement("span"), pos = ORTE[x.stadt], fig = karten[pos[0]];
+          if (!fig) return;
           p.className = "punkt" + (x.stadt === meins ? " ich" : "");
-          p.style.left = pos[0] + "%"; p.style.top = pos[1] + "%";
+          p.style.left = pos[1] + "%"; p.style.top = pos[2] + "%";
           p.style.setProperty("--g", (1 + 1.2 * Math.sqrt((Number(x.anzahl) - 1) / Math.max(max - 1, 1))).toFixed(2));
           p.title = t.punkt.replace("{stadt}", x.stadt).replace("{n}", x.anzahl);
-          punkte.appendChild(p);
+          fig.querySelector(".punkte").appendChild(p);
         });
+      // Weitere Karten (Spanien und Portugal) nur zeigen, wenn dort jemand gebacken hat.
+      Object.keys(karten).forEach(function (name) {
+        if (name !== "dach") karten[name].hidden = !karten[name].querySelector(".punkt");
+      });
 
       var top = bereich.querySelector(".nachbacker-top"), ol = top.querySelector("ol");
       ol.textContent = "";

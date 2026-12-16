@@ -29,8 +29,9 @@ gc = r.get("goatcounter_code", "").strip()
 # ---------- Portionsrechner und Einkaufsliste ----------
 RECHNER = r["rechner"]
 SPIEL_DAUER = 30  # Sekunden pro Runde der Krümel-Jagd
-# Größe der Nachbacker-Karte (aus karte-dach.svg, erzeugt mit werkzeuge/karte_bauen.py)
-KARTE_W, KARTE_H = re.search(r'viewBox="0 0 (\d+) (\d+)"', (ORDNER / "karte-dach.svg").read_text(encoding="utf-8")).groups()
+# Größe der Nachbacker-Karten (aus karte-*.svg, erzeugt mit werkzeuge/karte_bauen.py)
+KARTEN = {name: re.search(r'viewBox="0 0 (\d+) (\d+)"', (ORDNER / f"karte-{name}.svg").read_text(encoding="utf-8")).groups()
+          for name in ("dach", "iberien")}
 
 
 def flaeche(f):
@@ -176,18 +177,33 @@ def spiel_html(sp):
 
 def karte_html(sp):
     """Nachbacker-Karte: wer nachbackt, trägt seinen Ort ein. Logik in nachbacker.js, Aussehen in karte.css.
-    Die Karte (karte-dach.svg) und die Ortsliste (staedte.json) liegen auf dieser Website,
+    Die Karten (karte-dach.svg, karte-iberien.svg) und die Ortsliste (staedte.json) liegen auf dieser Website,
     sie entstehen mit werkzeuge/karte_bauen.py. Es wird kein Kartendienst geladen."""
     t = r[sp]["karte"]
+    # Deutschland, Österreich, Schweiz immer; Spanien und Portugal erst, wenn dort jemand gebacken hat.
+    landkarten = "".join(
+        f'<figure class="landkarte" data-karte="{name}"{"" if name == "dach" else " hidden"}>'
+        f'<div class="karte-bild"><img src="karte-{name}.svg" alt="{e(t["karte_alt_" + name])}" width="{w}" height="{h}" loading="lazy">'
+        f'<div class="punkte" aria-hidden="true"></div></div>'
+        + ("" if name == "dach" else f'<figcaption>{e(t["karte_titel_" + name])}</figcaption>')
+        + "</figure>"
+        for name, (w, h) in KARTEN.items()
+    )
+    # Deutschland, Österreich, Schweiz immer; Spanien und Portugal erst, wenn dort jemand gebacken hat.
+    landkarten = "".join(
+        f'<figure class="landkarte" data-karte="{name}"{"" if name == "dach" else " hidden"}>'
+        f'<div class="karte-bild"><img src="karte-{name}.svg" alt="{e(t["karte_alt_" + name])}" width="{w}" height="{h}" loading="lazy">'
+        f'<div class="punkte" aria-hidden="true"></div></div>'
+        + ("" if name == "dach" else f'<figcaption>{e(t["karte_titel_" + name])}</figcaption>')
+        + "</figure>"
+        for name, (w, h) in KARTEN.items()
+    )
     js_texte = e(json.dumps({k: t[k] for k in ("unbekannt", "fehler", "danke", "schon", "zaehler", "zaehler_ein_ort", "leer", "punkt")}, ensure_ascii=False))
     return f"""<section class="karte nachbacker nur-mit-db" id="nachbacker-{sp}" aria-labelledby="nachbacker-titel-{sp}" hidden data-texte="{js_texte}">
     <h2 id="nachbacker-titel-{sp}">{e(t["titel"])}</h2>
     <p>{e(t["text"])}</p>
     <div class="nachbacker-raster">
-      <figure class="landkarte">
-        <img src="karte-dach.svg" alt="{e(t["karte_alt"])}" width="{KARTE_W}" height="{KARTE_H}" loading="lazy">
-        <div class="punkte" aria-hidden="true"></div>
-      </figure>
+      <div class="landkarten">{landkarten}</div>
       <div class="nachbacker-seite">
         <p class="nachbacker-zahl" role="status">{e(t["leer"])}</p>
         <form class="nachbacker-form" autocomplete="off">

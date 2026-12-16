@@ -29,7 +29,7 @@
         {
           "titel": "3. Personenbezogene Daten",
           "text": [
-            "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung oder einer Nachricht an Nico. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
+            "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung, einer Nachricht an Nico oder einem Eintrag in die Bestenliste der Krümel-Jagd. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
             "Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck nötig ist. Sie werden weder verkauft noch für Werbung genutzt. An Behörden werden sie nur weitergegeben, wenn eine gesetzliche Pflicht dazu besteht."
           ]
         },
@@ -73,13 +73,20 @@
           ]
         },
         {
-          "titel": "9. Speicherung in deinem Browser",
+          "titel": "9. Krümel-Jagd und Bestenliste",
           "text": [
-            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast und ob du schon bewertet hast. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
+            "Auf der Rezeptseite kannst du das kleine Spiel „Krümel-Jagd“ spielen. Das Spiel selbst läuft nur in deinem Browser. Wenn du dich danach freiwillig in die Bestenliste einträgst, werden der Name, den du eingibst, deine Punktzahl, die eingestellte Sprache der Seite und der Zeitpunkt in der Datenbank bei Supabase gespeichert (Supabase, Inc., USA). Name und Punktzahl der besten Einträge sind für alle Besucher der Seite sichtbar. Nimm deshalb gern einen Spitznamen statt deines vollen Namens.",
+            "Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Eintragen gibst. Du kannst sie jederzeit widerrufen, dann löscht Nico deinen Eintrag; schreib ihm dazu einfach eine Nachricht. Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag von Supabase (Art. 46 DSGVO). Die Einträge bleiben gespeichert, bis Nico sie löscht, spätestens bis die Website abgeschaltet wird."
           ]
         },
         {
-          "titel": "10. Auskunftsrecht und weitere Rechte",
+          "titel": "10. Speicherung in deinem Browser",
+          "text": [
+            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast, ob du schon bewertet hast und, falls du die Krümel-Jagd spielst, deinen Rekord und deinen zuletzt eingetragenen Namen. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
+          ]
+        },
+        {
+          "titel": "11. Auskunftsrecht und weitere Rechte",
           "text": [
             "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du jederzeit Widerspruch einlegen (Art. 21). Schreib dazu einfach an {email}. Da Bewertungen ohne Namen gespeichert werden, kann eine einzelne Bewertung allerdings meist keiner Person zugeordnet werden.",
             "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit: https://www.datenschutz-berlin.de"
@@ -114,7 +121,7 @@
         {
           "titel": "3. Personal data",
           "text": [
-            "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating or a message to Nico. The sections below describe exactly what data that is.",
+            "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating, a message to Nico or a Crumb Hunt leaderboard entry. The sections below describe exactly what data that is.",
             "Data is only kept as long as necessary for the respective purpose. It is neither sold nor used for advertising. It is only passed on to authorities where there is a legal obligation to do so."
           ]
         },
@@ -158,13 +165,20 @@
           ]
         },
         {
-          "titel": "9. Storage in your browser",
+          "titel": "9. Crumb Hunt and leaderboard",
           "text": [
-            "The page remembers in your browser's storage (localStorage) which language and design you chose and whether you have already rated. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
+            "On the recipe page you can play the small game “Crumb Hunt”. The game itself runs only in your browser. If you then choose to add yourself to the leaderboard, the name you enter, your score, the language of the page and the time are stored in the database at Supabase (Supabase, Inc., USA). The names and scores of the top entries are visible to everyone visiting the page, so feel free to use a nickname instead of your full name.",
+            "The legal basis is your consent (Art. 6(1)(a) GDPR), which you give by submitting your entry. You can withdraw it at any time and Nico will delete your entry; just send him a message. Transfers to the USA are based on the EU Standard Contractual Clauses in Supabase's data processing agreement (Art. 46 GDPR). Entries are kept until Nico deletes them, at the latest until the website is taken offline."
           ]
         },
         {
-          "titel": "10. Right of access and other rights",
+          "titel": "10. Storage in your browser",
+          "text": [
+            "The page remembers in your browser's storage (localStorage) which language and design you chose, whether you have already rated and, if you play Crumb Hunt, your record and the name you last entered. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
+          ]
+        },
+        {
+          "titel": "11. Right of access and other rights",
           "text": [
             "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You can object at any time to processing based on Art. 6(1)(f) GDPR (Art. 21). Just write to {email}. Since ratings are stored without names, however, a single rating usually cannot be linked to a person.",
             "You can also lodge a complaint with a data protection supervisory authority, for example the Berlin Commissioner for Data Protection and Freedom of Information: https://www.datenschutz-berlin.de"

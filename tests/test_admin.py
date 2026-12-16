@@ -100,3 +100,25 @@ def test_abmelden(page, anmelden, netz):
     assert page.evaluate("sessionStorage.getItem('admin-sitzung')") is None
     page.reload()
     expect(page.locator("#login")).to_be_visible()
+
+
+def test_bestenliste_im_admin_bereich(page, anmelden, netz):
+    netz.antwort("supabase.co/rest/v1/highscores", body=[
+        {"id": 7, "erstellt_am": "2026-12-16T18:00:00Z", "name": "<i>Anna</i>", "punkte": 42, "sprache": "de"},
+    ])
+    anmelden()
+    liste = page.locator("#spiel-liste")
+    expect(liste).to_contain_text("1. <i>Anna</i> · 42 Krümel")
+    assert liste.locator("i").count() == 0
+    netz.antwort("supabase.co/rest/v1/highscores?id=eq.7", status=204)
+    knopf = liste.locator('.loeschen[data-id="7"]')
+    knopf.click()
+    knopf.click()
+    page.wait_for_timeout(300)
+    loesch = [a for a in netz.anfragen if a["methode"] == "DELETE"]
+    assert len(loesch) == 1 and loesch[0]["url"].endswith("highscores?id=eq.7")
+
+
+def test_bestenliste_fehlt_noch(page, anmelden):
+    anmelden()
+    expect(page.locator("#spiel-fehler")).to_contain_text("supabase-highscore.sql")

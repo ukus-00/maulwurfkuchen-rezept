@@ -28,3 +28,10 @@ Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Act
 - Backformen, Texte und Einzahl/Mehrzahl (z. B. „Ei“/„Eier“) stehen in `rezept.json` unter `rechner`, die Logik in `rechner.js`, das Aussehen in `rechner.css`.
 - `bauen.py` erzeugt neben `index.html` auch `en.html`: gleiche Seite, startet auf Englisch und hat eine englische Vorschau beim Teilen. Englische Links also als https://maulwurfcake.de/en.html teilen.
 - Texte der Vorschau stehen in `rezept.json` unter `teilen`. Die Vorschaubilder (`fotos/teilen-de.jpg`, `fotos/teilen-en.jpg`) neu erzeugen mit `python3 werkzeuge/teilen_bilder.py`.
+
+## Krümel-Jagd (Hau den Maulwurf) mit Bestenliste
+
+- Kleines Spiel unter dem Rezept: 30 Sekunden, jeder Maulwurf bringt 1 Krümel, die goldene Banane 3. Logik in `spiel.js`, Aussehen in `spiel.css`, Texte in `rezept.json` unter `spiel`, Spieldauer in `werkzeuge/bauen.py` (`SPIEL_DAUER`).
+- Die besten 5 stehen in der Bestenliste neben dem Spiel, Platz 1 zusätzlich direkt unter dem Rezepttitel. Wer am Ende vorne liegt, bekommt das nächste Stück.
+- Einmalig einrichten: In Supabase im „SQL Editor“ den Inhalt von `werkzeuge/supabase-highscore.sql` ausführen. Vorher erscheint die Bestenliste ohne Einträge und Eintragen schlägt fehl.
+- Unpassende Namen löschst du im Admin-Bereich unter „Krümel-Jagd“.

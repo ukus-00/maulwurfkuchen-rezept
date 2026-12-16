@@ -132,6 +132,23 @@ def teilen_meta(sp):
     return "\n".join(zeilen)
 
 
+# ---------- Versionsnummern gegen alte Dateien im Browser-Speicher ----------
+# GitHub Pages erlaubt Browsern, CSS und JavaScript 10 Minuten lang aus dem eigenen Speicher zu nehmen.
+# Nach einem Update passen dann neue und alte Dateien nicht zusammen. Deshalb bekommt jede eigene
+# Datei einen kurzen Fingerabdruck ihres Inhalts angehängt ("nachbacker.js?v=1a2b3c4d"):
+# Ändert sich die Datei, ändert sich die Adresse, und der Browser lädt sie neu.
+def version(datei):
+    import hashlib
+    return hashlib.sha1((ORDNER / datei).read_bytes()).hexdigest()[:8]
+
+
+def mit_versionen(html):
+    def ersetze(m):
+        datei = m.group(2)
+        return f'{m.group(1)}="{datei}?v={version(datei)}"' if (ORDNER / datei).is_file() else m.group(0)
+    return re.sub(r'(src|href)="([\w-]+\.(?:js|css|svg))"', ersetze, html)
+
+
 # ---------- Website ----------
 # Kleiner Maulwurf als Bild für den Chat (selbst gezeichnet, kein externes Bild nötig).
 MAULWURF = ('<svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true">'
@@ -199,7 +216,7 @@ def karte_html(sp):
         for name, (w, h) in KARTEN.items()
     )
     js_texte = e(json.dumps({k: t[k] for k in ("unbekannt", "fehler", "danke", "schon", "zaehler", "zaehler_ein_ort", "leer", "punkt")}, ensure_ascii=False))
-    return f"""<section class="karte nachbacker nur-mit-db" id="nachbacker-{sp}" aria-labelledby="nachbacker-titel-{sp}" hidden data-texte="{js_texte}">
+    return f"""<section class="karte nachbacker nur-mit-db" id="nachbacker-{sp}" aria-labelledby="nachbacker-titel-{sp}" hidden data-orte="staedte.json?v={version('staedte.json')}" data-texte="{js_texte}">
     <h2 id="nachbacker-titel-{sp}">{e(t["titel"])}</h2>
     <p>{e(t["text"])}</p>
     <div class="nachbacker-raster">
@@ -546,6 +563,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 </body>
 </html>
 """
+seite = mit_versionen(seite)
 (ORDNER / "index.html").write_text(seite, encoding="utf-8")
 
 # ---------- Datenschutzerklärung ----------
@@ -626,7 +644,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 """
 
 
-(ORDNER / "datenschutz.html").write_text(rechtsseite("datenschutz"), encoding="utf-8")
+(ORDNER / "datenschutz.html").write_text(mit_versionen(rechtsseite("datenschutz")), encoding="utf-8")
 
 # ---------- PDFs ----------
 rot = colors.HexColor("#b3261e")

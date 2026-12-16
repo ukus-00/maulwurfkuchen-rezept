@@ -129,7 +129,7 @@ def test_handy_320_pixel_ohne_seitliches_scrollen(page, server, netz):
 
 def test_streusel_liegen_ueber_der_ganzen_seite_auch_mit_alter_style_css(page, server, netz):
     """Hat der Browser noch eine style.css ohne Streusel-Regeln, müssen sie trotzdem oben liegen."""
-    page.route("**/style.css", lambda route: route.fulfill(status=200, content_type="text/css", body="body{margin:0}"))
+    page.route("**/style.css*", lambda route: route.fulfill(status=200, content_type="text/css", body="body{margin:0}"))
     page.set_viewport_size({"width": 1280, "height": 800})
     oeffnen(page, server)
     expect(flaeche(page)).to_have_attribute("data-zustand", "laeuft")

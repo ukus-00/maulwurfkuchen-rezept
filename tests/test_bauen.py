@@ -91,8 +91,23 @@ def test_alle_lokalen_dateien_existieren(seite):
     p = Verweise()
     p.feed((ORDNER / seite).read_text(encoding="utf-8"))
     assert p.pfade
-    fehlend = [x for x in p.pfade if not (ORDNER / x).is_file()]
+    # "spiel.js?v=1a2b3c4d": die Versionsnummer gehört nicht zum Dateinamen (siehe werkzeuge/bauen.py)
+    fehlend = [x for x in p.pfade if not (ORDNER / x.split("?")[0]).is_file()]
     assert not fehlend, f"Fehlende Dateien in {seite}: {fehlend}"
+
+
+@pytest.mark.parametrize("seite", ["index.html", "en.html", "datenschutz.html"])
+def test_versionsnummern_passen_zum_inhalt(seite):
+    """Nach einem Update holt der Browser geänderte Dateien neu, statt alte aus seinem Speicher zu nehmen."""
+    import hashlib
+    import re
+    html = (ORDNER / seite).read_text(encoding="utf-8")
+    gefunden = re.findall(r'(?:src|href|data-orte)="([\w.-]+)\?v=(\w+)"', html)
+    assert any(d == "style.css" for d, _ in gefunden)
+    for datei, v in gefunden:
+        assert v == hashlib.sha1((ORDNER / datei).read_bytes()).hexdigest()[:8], f"{datei}: python3 werkzeuge/bauen.py laufen lassen"
+    ohne = re.findall(r'(?:src|href)="([\w-]+\.(?:js|css))"', html)
+    assert ohne == [], f"Dateien ohne Versionsnummer in {seite}: {ohne}"
 
 
 def test_admin_seite_ist_nicht_fuer_suchmaschinen():

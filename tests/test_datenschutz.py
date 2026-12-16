@@ -126,9 +126,9 @@ def test_alle_teile_des_hinweises_sind_sichtbar(page, server, netz, rezept, sp):
 
 def test_hinweis_ohne_dienste_bleibt_kurz(page, server, netz, rezept):
     """Ohne Supabase-/Web3Forms-Schlüssel werden die Teile dazu nicht angezeigt."""
-    page.route("**/supabase-einstellungen.js", lambda r: r.fulfill(content_type="text/javascript",
+    page.route("**/supabase-einstellungen.js*", lambda r: r.fulfill(content_type="text/javascript",
                body='window.SUPABASE_URL="HIER";window.SUPABASE_KEY="HIER";'))
-    page.route("**/nachrichten-schluessel.js", lambda r: r.fulfill(content_type="text/javascript",
+    page.route("**/nachrichten-schluessel.js*", lambda r: r.fulfill(content_type="text/javascript",
                body='window.FORM_KEY="HIER";'))
     page.goto(server + "/index.html")
     fuss = page.locator('.sprache[data-sprache="de"] footer .datenschutz-kurz')

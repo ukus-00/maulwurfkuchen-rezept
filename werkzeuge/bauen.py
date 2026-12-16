@@ -5,8 +5,6 @@ Aufruf im Hauptordner:  python3 werkzeuge/bauen.py
 """
 import html
 import json
-import math
-import re
 from pathlib import Path
 
 import qrcode
@@ -15,6 +13,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
+import math
+import re
 
 ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
@@ -75,7 +75,9 @@ def rechner_html(sp):
         f'{e(form_name(f, sp))}{" " + e(t["original"]) if f["id"] == RECHNER["standard"] else ""}</option>'
         for f in RECHNER["formen"]
     )
+    mal = "".join(f'<button type="button" data-mal="{m}" aria-pressed="{"true" if m == 1 else "false"}">{m}×</button>' for m in RECHNER["mal"])
     return (f'<div class="rechner"><label>{e(t["form_label"])} <select class="form-wahl">{optionen}</select></label>'
+            f'<div class="mal-wahl" role="group" aria-label="{e(t["mal_label"])}"><span>{e(t["mal_label"])}</span>{mal}</div>'
             f'<p class="stuecke" data-text="{e(t["stuecke"])}" data-basis="{RECHNER["stuecke"]}">{e(t["stuecke"].format(n=RECHNER["stuecke"]))}</p>'
             f'<p class="rechner-hinweis" hidden>{e(t["hinweis"])}</p></div>')
 
@@ -406,4 +408,4 @@ qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=2
 qr.add_data(r["website_url"])
 qr.make(fit=True)
 qr.make_image(fill_color="black", back_color="white").save(ORDNER / "qr-code.png")
-print("Fertig: index.html, en.html, rezept.pdf, recipe-en.pdf, qr-code.png")
+print("Fertig: index.html, rezept.pdf, recipe-en.pdf, qr-code.png")

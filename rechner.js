@@ -1,12 +1,14 @@
 // Portionsrechner und Einkaufsliste.
-// - Backform wählen: alle Mengen in den Zutaten werden umgerechnet (nach Fläche der Form).
+// - Backform wählen und/oder Menge (1×, 2×, 4×): alle Mengen in den Zutaten werden umgerechnet
+//   (Backform nach Fläche, Menge als Vielfaches).
 // - Zutaten abhaken: was abgehakt ist, hast du schon; geteilt wird nur der Rest.
 // - Einkaufsliste per WhatsApp teilen.
-// Backform und Haken werden im Browser gemerkt (localStorage) und gelten für DE und EN.
+// Backform, Menge und Haken werden im Browser gemerkt (localStorage) und gelten für DE und EN.
 (function () {
   var selects = document.querySelectorAll(".form-wahl");
   if (!selects.length) return;
   var haken = document.querySelectorAll(".einkauf input[type=checkbox]");
+  var mal = 1;
 
   function merke(name, wert) { try { localStorage.setItem(name, wert); } catch (e) {} }
   function lies(name) { try { return localStorage.getItem(name); } catch (e) { return null; } }
@@ -57,7 +59,10 @@
       if (s.querySelector('option[value="' + id + '"]')) s.value = id;
       faktor = Number(s.selectedOptions[0].dataset.faktor) || 1;
     });
-    rechne(faktor);
+    document.querySelectorAll("[data-mal]").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.mal) === mal);
+    });
+    rechne(faktor * mal);
     aktualisiereLinks();
   }
 
@@ -65,7 +70,7 @@
   function listenText(block) {
     var knopf = block.querySelector(".whatsapp");
     var s = block.querySelector(".form-wahl");
-    var form = s.selectedOptions[0].textContent.replace(/\s*\(.*\)\s*$/, "");
+    var form = s.selectedOptions[0].textContent.replace(/\s*\(.*\)\s*$/, "") + (mal > 1 ? ", " + mal + "×" : "");
     var zeilen = [knopf.dataset.titel.replace("{form}", form)];
     var alleDa = block.querySelectorAll(".einkauf input:not(:checked)").length === 0;
     block.querySelectorAll(".einkauf").forEach(function (ul) {
@@ -105,6 +110,13 @@
   selects.forEach(function (s) {
     s.addEventListener("change", function () { merke("form", s.value); waehleForm(s.value); });
   });
+  document.querySelectorAll("[data-mal]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      mal = Number(b.dataset.mal) || 1;
+      merke("mal", mal);
+      waehleForm(selects[0].value);
+    });
+  });
   haken.forEach(function (h) {
     h.addEventListener("change", function () {
       var liste = gemerkteHaken().filter(function (id) { return id !== h.dataset.id; });
@@ -116,6 +128,8 @@
     b.addEventListener("click", function () { setzeHaken([]); });
   });
 
+  mal = Number(lies("mal")) || 1;
+  if (!document.querySelector('[data-mal="' + mal + '"]')) mal = 1;
   var start = lies("form");
   waehleForm(start && selects[0].querySelector('option[value="' + start + '"]') ? start : selects[0].value);
   setzeHaken(gemerkteHaken());

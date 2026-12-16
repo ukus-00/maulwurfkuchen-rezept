@@ -18,6 +18,11 @@
   "rechner": {
     "standard": "s26",
     "stuecke": 12,
+    "mal": [
+      1,
+      2,
+      4
+    ],
     "formen": [
       {
         "id": "s18",
@@ -60,6 +65,7 @@
       "blech": "Backblech {b} × {l} cm",
       "original": "(Original)",
       "form_label": "Backform",
+      "mal_label": "Menge",
       "stuecke": "reicht für ca. {n} Stücke",
       "hinweis": "Mengen sind umgerechnet. Die Backzeit kann abweichen: am besten mit einem Holzstäbchen prüfen, ob der Teig durch ist.",
       "abhaken": "Tipp: Hake ab, was du schon zu Hause hast. Geteilt wird nur, was noch fehlt.",
@@ -96,6 +102,7 @@
       "blech": "Baking tray {b} × {l} cm",
       "original": "(original)",
       "form_label": "Baking pan",
+      "mal_label": "Amount",
       "stuecke": "makes about {n} slices",
       "hinweis": "Amounts have been converted. The baking time may differ: check with a wooden skewer whether the cake is done.",
       "abhaken": "Tip: tick off what you already have at home. Only what's missing gets shared.",

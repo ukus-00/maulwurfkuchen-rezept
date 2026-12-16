@@ -3,6 +3,10 @@
 .rechner label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-weight: 600; font-size: .9rem; }
 .form-wahl { flex: 1 1 200px; font: inherit; font-weight: 400; padding: .5rem .7rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--karte); color: var(--text); }
 .form-wahl:focus { outline: 2px solid var(--gruen); border-color: transparent; }
+.mal-wahl { display: flex; align-items: center; gap: .35rem; margin-top: .55rem; font-weight: 600; font-size: .9rem; }
+.mal-wahl span { margin-right: .3rem; }
+.mal-wahl button { font: inherit; font-weight: 700; min-width: 3rem; padding: .4rem .7rem; border: 1px solid var(--rand); border-radius: 999px; background: var(--karte); color: var(--gruen-text); cursor: pointer; }
+.mal-wahl button[aria-pressed="true"] { background: var(--gruen); border-color: var(--gruen); color: #fff; }
 .stuecke { margin: .45rem 0 0; font-size: .85rem; color: var(--leise2); }
 .rechner-hinweis { margin: .35rem 0 0; font-size: .8rem; color: var(--rot-text); }
 .menge { font-weight: 700; }

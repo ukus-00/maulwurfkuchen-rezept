@@ -198,3 +198,25 @@ def test_en_html_ist_aktuell(tmp_path):
     assert erg.returncode == 0, erg.stderr
     neu = (kopie / "en.html").read_text(encoding="utf-8")
     assert neu == (ORDNER / "en.html").read_text(encoding="utf-8"), "en.html ist nicht aktuell: bitte python3 werkzeuge/bauen.py ausführen"
+
+
+def test_menge_verdoppeln_und_vervierfachen(page, server, netz):
+    oeffnen(page, server, netz)
+    block = de(page)
+    liste = block.locator(".einkauf li")
+    block.locator('[data-mal="2"]').click()
+    expect(block.locator('[data-mal="2"]')).to_have_attribute("aria-pressed", "true")
+    expect(liste.nth(0)).to_have_text("250 g weiche Butter")
+    expect(liste.nth(2)).to_have_text("6 Eier")
+    expect(liste.nth(4)).to_have_text("4–6 EL Kakaopulver")
+    expect(block.locator(".stuecke")).to_have_text("reicht für ca. 24 Stücke")
+    assert "(Springform Ø 26 cm, 2×)" in whatsapp_text(page, block)
+    # Menge und Backform wirken zusammen: 4× in 20 cm = 4 × 0,59
+    block.locator('[data-mal="4"]').click()
+    block.locator(".form-wahl").select_option("s20")
+    expect(liste.nth(2)).to_have_text("7 Eier")
+    page.reload()
+    expect(en(page).locator('[data-mal="4"]')).to_have_attribute("aria-pressed", "true")
+    block.locator('[data-mal="1"]').click()
+    block.locator(".form-wahl").select_option("s26")
+    expect(liste.nth(0)).to_have_text("125 g weiche Butter")

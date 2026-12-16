@@ -15,6 +15,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
+import math
+import re
 
 ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
@@ -24,14 +26,127 @@ PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf"
 gc = r.get("goatcounter_code", "").strip()
 
 
+# ---------- Portionsrechner und Einkaufsliste ----------
+RECHNER = r["rechner"]
+
+
+def flaeche(f):
+    return math.pi * (f["durchmesser"] / 2) ** 2 if "durchmesser" in f else f["breite"] * f["laenge"]
+
+
+def form_name(f, sp):
+    t = RECHNER[sp]
+    if "durchmesser" in f:
+        return t["springform"].format(d=f["durchmesser"])
+    return t["blech" if f["id"] == "blech" else "eckig"].format(b=f["breite"], l=f["laenge"])
+
+
+GRUND = flaeche(next(f for f in RECHNER["formen"] if f["id"] == RECHNER["standard"]))
+MENGE = re.compile(r"(\d+(?:[.,]\d+)?)(?:–(\d+(?:[.,]\d+)?))?( +)([^\s()]+)?")
+
+
+def mengen_html(text, sp):
+    """Markiert Mengen in einer Zutat, damit der Portionsrechner sie umrechnen kann.
+    Der sichtbare Text bleibt genau gleich."""
+    woerter = {w: (eins, mehr, schritt) for eins, mehr, schritt in RECHNER[sp]["woerter"] for w in (eins, mehr)}
+    teile, pos = [], 0
+    for m in MENGE.finditer(text):
+        von, bis, luecke, wort = m.groups()
+        wort = wort or ""
+        if wort in ("g", "ml"):
+            art = "g"
+        elif wort in woerter:
+            art = str(woerter[wort][2])
+        else:
+            art = "0.5"
+        zahl = lambda x: x.replace(",", ".")
+        menge = f'<span class="menge" data-von="{zahl(von)}"' + (f' data-bis="{zahl(bis)}"' if bis else "") + f' data-art="{art}">{e(m.group(0)[:m.start(3) - m.start()])}</span>'
+        if wort in woerter:
+            eins, mehr, _ = woerter[wort]
+            wort_html = f'<span class="wort" data-eins="{e(eins)}" data-mehr="{e(mehr)}">{e(wort)}</span>'
+        else:
+            wort_html = e(wort)
+        teile += [e(text[pos:m.start()]), menge, luecke, wort_html]
+        pos = m.end()
+    return "".join(teile) + e(text[pos:])
+
+
+def rechner_html(sp):
+    t = RECHNER[sp]
+    optionen = "".join(
+        f'<option value="{f["id"]}" data-faktor="{flaeche(f) / GRUND:.4f}"{" selected" if f["id"] == RECHNER["standard"] else ""}>'
+        f'{e(form_name(f, sp))}{" " + e(t["original"]) if f["id"] == RECHNER["standard"] else ""}</option>'
+        for f in RECHNER["formen"]
+    )
+    mal = "".join(f'<button type="button" data-mal="{m}" aria-pressed="{"true" if m == 1 else "false"}">{m}×</button>' for m in RECHNER["mal"])
+    return (f'<div class="rechner"><label>{e(t["form_label"])} <select class="form-wahl">{optionen}</select></label>'
+            f'<div class="mal-wahl" role="group" aria-label="{e(t["mal_label"])}"><span>{e(t["mal_label"])}</span>{mal}</div>'
+            f'<p class="stuecke" data-text="{e(t["stuecke"])}" data-basis="{RECHNER["stuecke"]}">{e(t["stuecke"].format(n=RECHNER["stuecke"]))}</p>'
+            f'<p class="rechner-hinweis" hidden>{e(t["hinweis"])}</p></div>')
+
+
+def einkauf_knoepfe(sp):
+    t = RECHNER[sp]
+    link = r["website_url"] + ("" if sp == "de" else "en.html")
+    return (f'<p class="einkauf-tipp">{e(t["abhaken"])}</p>'
+            f'<div class="einkauf-knoepfe"><a class="knopf whatsapp" href="https://wa.me/" target="_blank" rel="noopener" '
+            f'data-titel="{e(t["liste_titel"].replace("{titel}", r[sp]["titel"]))}" data-rezept="{e(t["liste_rezept"])}" data-link="{e(link)}" '
+            f'data-goatcounter-click="einkaufsliste-whatsapp-{sp}" data-goatcounter-title="Einkaufsliste WhatsApp ({sp.upper()})" data-goatcounter-no-session="1">{e(t["whatsapp"])}</a>'
+            f'<button type="button" class="haken-weg">{e(t["zuruecksetzen"])}</button></div>')
+
+
+# ---------- Vorschau beim Teilen (Open Graph / Twitter) ----------
+def teilen_meta(sp):
+    t, url = r["teilen"], r["website_url"]
+    seite_url = url + ("" if sp == "de" else "en.html")
+    titel, text, bild, alt = r[sp]["titel"], t[sp]["beschreibung"], url + t["bild_" + sp], t[sp]["bild_alt"]
+    andere = {"de": "en_GB", "en": "de_DE"}[sp]
+    zeilen = [
+        f'<meta name="description" content="{e(text)}">',
+        f'<link rel="canonical" href="{seite_url}">',
+        f'<link rel="alternate" hreflang="de" href="{url}">',
+        f'<link rel="alternate" hreflang="en" href="{url}en.html">',
+        f'<link rel="alternate" hreflang="x-default" href="{url}">',
+        '<meta property="og:type" content="article">',
+        f'<meta property="og:site_name" content="{e(url.split("//")[1].strip("/"))}">',
+        f'<meta property="og:title" content="{e(titel)}">',
+        f'<meta property="og:description" content="{e(text)}">',
+        f'<meta property="og:url" content="{seite_url}">',
+        f'<meta property="og:locale" content="{"de_DE" if sp == "de" else "en_GB"}">',
+        f'<meta property="og:locale:alternate" content="{andere}">',
+        f'<meta property="og:image" content="{bild}">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(titel)}">',
+        f'<meta name="twitter:description" content="{e(text)}">',
+        f'<meta name="twitter:image" content="{bild}">',
+        f'<meta name="twitter:image:alt" content="{e(alt)}">',
+    ]
+    return "\n".join(zeilen)
+
+
 # ---------- Website ----------
+# Kleiner Maulwurf als Bild für den Chat (selbst gezeichnet, kein externes Bild nötig).
+MAULWURF = ('<svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true">'
+            '<ellipse cx="32" cy="38" rx="24" ry="20" fill="#4a3b33"/>'
+            '<ellipse cx="32" cy="44" rx="13" ry="9" fill="#6b574b"/>'
+            '<circle cx="23" cy="33" r="3" fill="#fff"/><circle cx="41" cy="33" r="3" fill="#fff"/>'
+            '<circle cx="23.6" cy="33.6" r="1.6" fill="#111"/><circle cx="41.6" cy="33.6" r="1.6" fill="#111"/>'
+            '<ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/>'
+            '<path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            '<path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg>')
 def block(sp):
     t = r[sp]
     eck = "".join(f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>' for x in t["eckdaten"])
-    zut = "".join(
-        f'<h3>{e(g["gruppe"])}</h3><ul>' + "".join(f"<li>{e(z)}</li>" for z in g["liste"]) + "</ul>"
-        for g in t["zutaten"]
-    )
+    zut = rechner_html(sp) + "".join(
+        f'<h3>{e(g["gruppe"])}</h3><ul class="einkauf">'
+        + "".join(f'<li><label><input type="checkbox" data-id="{gi}-{zi}"><span>{mengen_html(z, sp)}</span></label></li>'
+                  for zi, z in enumerate(g["liste"])) + "</ul>"
+        for gi, g in enumerate(t["zutaten"])
+    ) + einkauf_knoepfe(sp)
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
     teile = t["datenschutz"].replace(" Messages to Nico", "|Messages to Nico").replace(" Nachrichten an Nico", "|Nachrichten an Nico").split("|")
@@ -59,27 +174,56 @@ def block(sp):
     </form>
     <p class="danke gb-danke" hidden>{e(t["gb_danke"])}</p>
   </section>"""
-    galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
+    vorschlaege = "".join(f'<button type="button">{e(v)}</button>' for v in t["chat_beispiele"])
+    chat = f"""<div class="chat" hidden data-sprache="{sp}">
+  <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-{sp}">{MAULWURF}<span>{e(t["chat_knopf"])}</span></button>
+  <section class="chat-fenster" id="chat-{sp}" hidden aria-label="{e(t["chat_name"])}">
+    <div class="chat-kopf">{MAULWURF}<div><strong>{e(t["chat_name"])}</strong><span>{e(t["chat_rolle"])}</span></div>
+      <button type="button" class="chat-zu" aria-label="{e(t["chat_schliessen"])}">×</button></div>
+    <div class="chat-verlauf" aria-live="polite"><p class="chat-msg bot">{e(t["chat_hallo"])}</p></div>
+    <div class="chat-vorschlaege">{vorschlaege}</div>
+    <form class="chat-form">
+      <input name="frage" required maxlength="500" autocomplete="off" placeholder="{e(t["chat_platzhalter"])}" aria-label="{e(t["chat_platzhalter"])}">
+      <button type="submit" class="knopf">{e(t["chat_senden"])}</button>
+    </form>
+    <p class="chat-hinweis">{e(t["chat_hinweis"])}</p>
+  </section>
+</div>"""
+    galerie = f'<section class="karte galerie-karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
   <img class="logo" src="kaos-logo.png" alt="KAOS Berlin Logo" width="110" height="110">
   <p class="anlass">{e(t["anlass"])}</p>
   <h1>{e(t["titel"])}</h1>
   <p class="unter">{e(t["untertitel"])} 🎄</p>
-  <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
+  <div class="kopf-knoepfe">
+    <a class="sprungmarke" href="#rezept-{sp}">{e(t["knopf_rezept"])} <span aria-hidden="true">↓</span></a>
+    <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
+  </div>
 </header>
 <main>
-  <div class="oben">
-    <div class="links">
-      {held}
+  <div class="einstieg">
+    {held}
+    <div class="einstieg-text">
       <section class="baecker"><img src="nico.jpg" alt="{e(t["foto_alt"])}" width="96" height="96"><p>{e(t["gebacken_von"])} 👨‍🍳</p></section>
-    </div>
-    <div class="rechts">
       <section class="eckdaten">{eck}</section>
-      <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
     </div>
   </div>
-  <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
+  <section class="rezept" id="rezept-{sp}" aria-labelledby="rezept-titel-{sp}">
+    <div class="rezept-kopf">
+      <p class="kategorie">{e(t["rezept_kategorie"])}</p>
+      <h2 class="rezept-titel" id="rezept-titel-{sp}">{e(t["titel"])}</h2>
+      <div class="helfer">
+        <button type="button" class="helfer-knopf drucken"><span aria-hidden="true">🖨️</span> {e(t["drucken"])}</button>
+        <button type="button" class="helfer-knopf kochmodus" aria-pressed="false"><span aria-hidden="true">🔆</span> {e(t["kochmodus"])}</button>
+      </div>
+      <p class="kochmodus-info" role="status" data-an="{e(t["kochmodus_an"])}" data-fehlt="{e(t["kochmodus_fehlt"])}"></p>
+    </div>
+    <div class="rezept-raster">
+      <section class="karte zutaten"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
+      <section class="zubereitung"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
+    </div>
+  </section>
   {galerie}
   <section class="karte bewertung">
     <h2>{e(t["bewertung_titel"])}</h2>
@@ -100,12 +244,42 @@ def block(sp):
   {ds}
   <p class="rechtliches"><a href="datenschutz.html">{e(rl[sp]["datenschutz_link"])}</a></p>
 </footer>
+{chat}
 </div>"""
+
+
+# ---------- Rezeptdaten für Suchmaschinen (Schema.org Recipe) ----------
+def rezept_schema():
+    t, sc, url = r["de"], r.get("schema", {}), r["website_url"]
+    daten = {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": t["titel"],
+        "description": t["untertitel"],
+        "inLanguage": "de",
+        "url": url,
+        "author": {"@type": "Person", "name": "Nico"},
+        "image": [url + r["foto_fertig"]] if r.get("foto_fertig") else [],
+        **{k: sc[k] for k in ("prepTime", "cookTime", "totalTime", "recipeYield", "recipeCategory", "recipeCuisine", "keywords") if k in sc},
+        "recipeIngredient": [z for g in t["zutaten"] for z in g["liste"]],
+        "recipeInstructions": [{"@type": "HowToStep", "position": i, "text": s} for i, s in enumerate(t["schritte"], 1)],
+    }
+    # "</" darf im Skript-Block nicht vorkommen, sonst endet er zu früh.
+    text = json.dumps(daten, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{text}\n</script>'
 
 
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
 gb_element = '<script src="nachrichten-schluessel.js"></script>\n<script src="supabase-einstellungen.js"></script>'
+
+# Daten für den Maulwurf-Chat (faq.json + Zutaten), direkt in die Seite geschrieben.
+faq = json.loads((ORDNER / "faq.json").read_text(encoding="utf-8"))
+maulwurf_daten = json.dumps({
+    "faq": faq["eintraege"], "texte": faq["texte"], "woerter": faq["woerter"],
+    "zutaten": {sp: r[sp]["zutaten"] for sp in ("de", "en")},
+}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+chat_element = f'<script>window.MAULWURF = {maulwurf_daten};</script>\n<script src="maulwurf.js"></script>'
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -113,7 +287,13 @@ seite = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(r["de"]["titel"])} · {e(r["en"]["titel"])}</title>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="preload" href="schriften/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/inter.woff2" as="font" type="font/woff2" crossorigin>
+{teilen_meta("de")}
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rechner.css">
+{rezept_schema()}
 <script>
 // Design (System / Hell / Dunkel) sofort setzen, damit die Seite nicht kurz hell aufblitzt.
 try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; }} catch (e) {{}}
@@ -132,6 +312,8 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 {block("de")}
 {block("en")}
 {gb_element}
+<script src="rechner.js"></script>
+{chat_element}
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
 (function () {{
@@ -258,9 +440,11 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   var gemerkt = null;
   try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
   var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
-  zeige(gemerkt || browser);
+  // en.html startet immer auf Englisch (für geteilte englische Links).
+  zeige(document.documentElement.dataset.start || gemerkt || browser);
 }})();
 </script>
+<script src="kochhilfe.js"></script>
 </body>
 </html>
 """
@@ -371,6 +555,11 @@ for sp, (datei, _) in PDF.items():
     inhalt += [Spacer(1, 8 * mm), Paragraph(f'{e(t["quelle_text"])} {e(r["quelle_name"])}: {e(r["quelle_url"])}', st_unter)]
     SimpleDocTemplate(str(ORDNER / datei), pagesize=A4, title=t["titel"],
                       leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm).build(inhalt)
+
+# ---------- Englische Seite (en.html) ----------
+# Gleicher Inhalt wie index.html, aber mit englischer Vorschau beim Teilen und Start auf Englisch.
+en_seite = seite.replace('<html lang="de">', '<html lang="en" data-start="en">', 1).replace(teilen_meta("de"), teilen_meta("en"), 1)
+(ORDNER / "en.html").write_text(en_seite, encoding="utf-8")
 
 # ---------- QR-Code ----------
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=4)

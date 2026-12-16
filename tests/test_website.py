@@ -39,7 +39,7 @@ def test_seite_laedt_ohne_fehler(page, server, netz, rezept):
 def test_zutaten_und_schritte_werden_angezeigt(page, server, netz, rezept):
     oeffnen(page, server, netz)
     zutaten = [z for g in rezept["de"]["zutaten"] for z in g["liste"]]
-    expect(de(page).locator(".rechts li")).to_have_text(zutaten)
+    expect(de(page).locator(".zutaten li")).to_have_text(zutaten)
     expect(de(page).locator("ol.schritte li")).to_have_text(rezept["de"]["schritte"])
 
 

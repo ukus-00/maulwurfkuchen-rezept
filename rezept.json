@@ -3,6 +3,137 @@
   "quelle_url": "https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane",
   "quelle_name": "einfachbacken.de",
   "goatcounter_code": "ukus-cake",
+  "teilen": {
+    "bild_de": "fotos/teilen-de.jpg",
+    "bild_en": "fotos/teilen-en.jpg",
+    "de": {
+      "beschreibung": "Schoko-Boden, Bananen und ganz viel Sahne: das Rezept für Nicos Maulwurfkuchen von der KAOS-Weihnachtsfeier, mit Portionsrechner und Einkaufsliste.",
+      "bild_alt": "Der fertige Maulwurfkuchen mit Schokobröseln"
+    },
+    "en": {
+      "beschreibung": "Chocolate base, bananas and lots of cream: the recipe for Nico's mole cake from the KAOS Christmas party, with a serving calculator and shopping list.",
+      "bild_alt": "The finished mole cake topped with chocolate crumbs"
+    }
+  },
+  "rechner": {
+    "standard": "s26",
+    "stuecke": 12,
+    "mal": [
+      1,
+      2,
+      4
+    ],
+    "formen": [
+      {
+        "id": "s18",
+        "durchmesser": 18
+      },
+      {
+        "id": "s20",
+        "durchmesser": 20
+      },
+      {
+        "id": "s22",
+        "durchmesser": 22
+      },
+      {
+        "id": "s24",
+        "durchmesser": 24
+      },
+      {
+        "id": "s26",
+        "durchmesser": 26
+      },
+      {
+        "id": "s28",
+        "durchmesser": 28
+      },
+      {
+        "id": "e20x30",
+        "breite": 20,
+        "laenge": 30
+      },
+      {
+        "id": "blech",
+        "breite": 30,
+        "laenge": 40
+      }
+    ],
+    "de": {
+      "springform": "Springform Ø {d} cm",
+      "eckig": "Eckige Form {b} × {l} cm",
+      "blech": "Backblech {b} × {l} cm",
+      "original": "(Original)",
+      "form_label": "Backform",
+      "mal_label": "Menge",
+      "stuecke": "reicht für ca. {n} Stücke",
+      "hinweis": "Mengen sind umgerechnet. Die Backzeit kann abweichen: am besten mit einem Holzstäbchen prüfen, ob der Teig durch ist.",
+      "abhaken": "Tipp: Hake ab, was du schon zu Hause hast. Geteilt wird nur, was noch fehlt.",
+      "whatsapp": "Einkaufsliste per WhatsApp teilen",
+      "zuruecksetzen": "Haken entfernen",
+      "liste_titel": "🛒 Einkaufsliste: {titel} ({form})",
+      "liste_rezept": "Rezept:",
+      "woerter": [
+        [
+          "Ei",
+          "Eier",
+          1
+        ],
+        [
+          "Banane",
+          "Bananen",
+          1
+        ],
+        [
+          "Packung",
+          "Packungen",
+          0.5
+        ],
+        [
+          "Prise",
+          "Prisen",
+          1
+        ]
+      ]
+    },
+    "en": {
+      "springform": "Springform Ø {d} cm",
+      "eckig": "Rectangular pan {b} × {l} cm",
+      "blech": "Baking tray {b} × {l} cm",
+      "original": "(original)",
+      "form_label": "Baking pan",
+      "mal_label": "Amount",
+      "stuecke": "makes about {n} slices",
+      "hinweis": "Amounts have been converted. The baking time may differ: check with a wooden skewer whether the cake is done.",
+      "abhaken": "Tip: tick off what you already have at home. Only what's missing gets shared.",
+      "whatsapp": "Share shopping list on WhatsApp",
+      "zuruecksetzen": "Clear ticks",
+      "liste_titel": "🛒 Shopping list: {titel} ({form})",
+      "liste_rezept": "Recipe:",
+      "woerter": [
+        [
+          "egg",
+          "eggs",
+          1
+        ],
+        [
+          "banana",
+          "bananas",
+          1
+        ],
+        [
+          "packet",
+          "packets",
+          0.5
+        ],
+        [
+          "pinch",
+          "pinches",
+          1
+        ]
+      ]
+    }
+  },
   "de": {
     "titel": "Maulwurfkuchen mit Banane",
     "untertitel": "Gebacken für die Weihnachtsfeier im KAOS Berlin",
@@ -10,6 +141,12 @@
     "knopf_pdf": "Rezept als PDF herunterladen",
     "zutaten_titel": "Zutaten",
     "schritte_titel": "Zubereitung",
+    "knopf_rezept": "Direkt zum Rezept",
+    "rezept_kategorie": "Kuchen · Backen",
+    "drucken": "Drucken",
+    "kochmodus": "Kochmodus",
+    "kochmodus_an": "Kochmodus an: Der Bildschirm bleibt an, solange diese Seite offen ist.",
+    "kochmodus_fehlt": "Dein Browser kann den Bildschirm leider nicht wach halten. Die Schrift ist trotzdem größer.",
     "quelle_text": "Rezept nach",
     "gruss": "Frohe Weihnachten!",
     "datenschutz": "Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.",
@@ -96,7 +233,20 @@
     "schnitt": "Ø {d} von 5 Sternen · {n} Bewertungen",
     "schnitt_eins": "Ø {d} von 5 Sternen · 1 Bewertung",
     "schnitt_leer": "Noch keine Bewertungen – mach den Anfang!",
-    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt."
+    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt.",
+    "chat_name": "Maulwurf",
+    "chat_knopf": "Frag den Maulwurf",
+    "chat_rolle": "Dein Rezept-Helfer",
+    "chat_hallo": "Hallo, ich bin der Maulwurf! Frag mich etwas zum Rezept: Mengenangaben, andere Wörter für eine Zutat, Ersatz, die Schritte oder die Mengen für eine andere Formgröße.",
+    "chat_beispiele": [
+      "Was ist Sahnesteif?",
+      "Mengen für eine 20-cm-Form?",
+      "Wie lange muss der Kuchen kühlen?"
+    ],
+    "chat_platzhalter": "Deine Frage zum Rezept …",
+    "chat_senden": "Senden",
+    "chat_schliessen": "Chat schließen",
+    "chat_hinweis": "Der Maulwurf ist keine KI: Er antwortet aus einer festen Liste mit Fragen und Antworten zu diesem Rezept. Deine Fragen bleiben auf deinem Gerät und werden nicht verschickt."
   },
   "en": {
     "titel": "Mole Cake with Banana",
@@ -105,6 +255,12 @@
     "knopf_pdf": "Download recipe as PDF",
     "zutaten_titel": "Ingredients",
     "schritte_titel": "Instructions",
+    "knopf_rezept": "Jump to recipe",
+    "rezept_kategorie": "Cake · Baking",
+    "drucken": "Print",
+    "kochmodus": "Cook mode",
+    "kochmodus_an": "Cook mode on: your screen stays awake while this page is open.",
+    "kochmodus_fehlt": "Your browser can't keep the screen awake, but the text is larger now.",
     "quelle_text": "Recipe based on",
     "gruss": "Merry Christmas!",
     "datenschutz": "Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.",
@@ -191,7 +347,20 @@
     "schnitt": "Ø {d} out of 5 stars · {n} ratings",
     "schnitt_eins": "Ø {d} out of 5 stars · 1 rating",
     "schnitt_leer": "No ratings yet – be the first!",
-    "datenschutz_db": "Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly."
+    "datenschutz_db": "Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly.",
+    "chat_name": "Mole",
+    "chat_knopf": "Ask Mole",
+    "chat_rolle": "Your recipe helper",
+    "chat_hallo": "Hi, I'm Mole! Ask me about the recipe: amounts, other words for an ingredient, substitutes, the steps or the amounts for a different tin size.",
+    "chat_beispiele": [
+      "What is Sahnesteif?",
+      "Amounts for a 20 cm tin?",
+      "How long does the cake need to chill?"
+    ],
+    "chat_platzhalter": "Your question about the recipe …",
+    "chat_senden": "Send",
+    "chat_schliessen": "Close chat",
+    "chat_hinweis": "Mole is not an AI: it answers from a fixed list of questions and answers about this recipe. Your questions stay on your device and are not sent anywhere."
   },
   "foto_fertig": "fotos/fertig.jpg",
   "fotos_schritte": [
@@ -225,5 +394,14 @@
       "de": "Mit den Kuchenbröseln bestreut – fertig für den Kühlschrank",
       "en": "Sprinkled with the cake crumbs – ready for the fridge"
     }
-  ]
+  ],
+  "schema": {
+    "prepTime": "PT35M",
+    "cookTime": "PT30M",
+    "totalTime": "PT1H35M",
+    "recipeCategory": "Kuchen",
+    "recipeCuisine": "Deutsch",
+    "recipeYield": "1 Springform (Ø 26 cm)",
+    "keywords": "Maulwurfkuchen, Banane, Schokolade, Sahne, Kuchen"
+  }
 }

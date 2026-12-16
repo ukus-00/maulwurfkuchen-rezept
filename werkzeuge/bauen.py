@@ -66,7 +66,7 @@ def block(sp):
     <p class="danke gb-danke" hidden>{e(t["gb_danke"])}</p>
   </section>"""
     vorschlaege = "".join(f'<button type="button">{e(v)}</button>' for v in t["chat_beispiele"])
-    chat = f"""<div class="chat nur-mit-chat" hidden data-sprache="{sp}" data-denkt="{e(t["chat_denkt"])}" data-fehler="{e(t["chat_fehler"])}" data-zu-viele="{e(t["chat_zu_viele"])}">
+    chat = f"""<div class="chat" hidden data-sprache="{sp}">
   <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-{sp}">{MAULWURF}<span>{e(t["chat_knopf"])}</span></button>
   <section class="chat-fenster" id="chat-{sp}" hidden aria-label="{e(t["chat_name"])}">
     <div class="chat-kopf">{MAULWURF}<div><strong>{e(t["chat_name"])}</strong><span>{e(t["chat_rolle"])}</span></div>
@@ -128,6 +128,14 @@ zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" asy
 
 gb_element = '<script src="nachrichten-schluessel.js"></script>\n<script src="supabase-einstellungen.js"></script>'
 
+# Daten für den Maulwurf-Chat (faq.json + Zutaten), direkt in die Seite geschrieben.
+faq = json.loads((ORDNER / "faq.json").read_text(encoding="utf-8"))
+maulwurf_daten = json.dumps({
+    "faq": faq["eintraege"], "texte": faq["texte"], "woerter": faq["woerter"],
+    "zutaten": {sp: r[sp]["zutaten"] for sp in ("de", "en")},
+}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+chat_element = f'<script>window.MAULWURF = {maulwurf_daten};</script>\n<script src="maulwurf.js"></script>'
+
 seite = f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -153,6 +161,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 {block("de")}
 {block("en")}
 {gb_element}
+{chat_element}
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
 (function () {{
@@ -260,67 +269,6 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
         .catch(function () {{ status.textContent = f.dataset.fehler; knopf.disabled = false; }});
     }});
   }});
-  // ---------- Rezept-Chatbot (Maulwurf / Mole) ----------
-  // Nur aktiv, wenn in supabase-einstellungen.js MAULWURF_CHAT = true steht
-  // und die Edge Function "maulwurf-chat" bei Supabase eingerichtet ist (werkzeuge/maulwurf-chat.md).
-  if (DB && window.MAULWURF_CHAT === true) {{
-    var chatUrl = window.SUPABASE_URL.replace(/\\/$/, "") + "/functions/v1/maulwurf-chat";
-    document.querySelectorAll(".chat").forEach(function (c) {{
-      c.hidden = false;
-      var knopf = c.querySelector(".chat-knopf"), fenster = c.querySelector(".chat-fenster");
-      var verlauf = c.querySelector(".chat-verlauf"), form = c.querySelector(".chat-form");
-      var feld = form.querySelector("input"), senden = form.querySelector("button");
-      var gespraech = [];
-      function auf(offen) {{
-        fenster.hidden = !offen; knopf.hidden = offen;
-        knopf.setAttribute("aria-expanded", offen);
-        if (offen) feld.focus(); else knopf.focus();
-      }}
-      knopf.addEventListener("click", function () {{ auf(true); }});
-      c.querySelector(".chat-zu").addEventListener("click", function () {{ auf(false); }});
-      fenster.addEventListener("keydown", function (ev) {{ if (ev.key === "Escape") auf(false); }});
-      function blase(text, art) {{
-        var p = document.createElement("p");
-        p.className = "chat-msg " + art; p.textContent = text;
-        verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight;
-        return p;
-      }}
-      function frage(text) {{
-        text = text.trim();
-        if (!text || senden.disabled) return;
-        c.querySelector(".chat-vorschlaege").hidden = true;
-        blase(text, "gast");
-        gespraech.push({{ rolle: "user", text: text }});
-        feld.value = ""; senden.disabled = true; feld.disabled = true;
-        var warte = blase(c.dataset.denkt, "bot denkt");
-        if (window.goatcounter && window.goatcounter.count) {{
-          window.goatcounter.count({{ path: "chat-frage-" + c.dataset.sprache, title: "Chat-Frage (" + c.dataset.sprache.toUpperCase() + ")", event: true, no_session: true }});
-        }}
-        fetch(chatUrl, {{
-          method: "POST",
-          headers: {{ apikey: window.SUPABASE_KEY, "Content-Type": "application/json" }},
-          body: JSON.stringify({{ sprache: c.dataset.sprache, nachrichten: gespraech.slice(-12) }})
-        }}).then(function (r) {{
-          if (r.status === 429) throw new Error("zu_viele");
-          return r.json().then(function (j) {{ if (!r.ok || !j.antwort) throw new Error(j.fehler || r.status); return j.antwort; }});
-        }}).then(function (antwort) {{
-          warte.remove();
-          blase(antwort, "bot");
-          gespraech.push({{ rolle: "assistant", text: antwort }});
-        }}).catch(function (fehler) {{
-          warte.remove();
-          gespraech.pop();
-          blase(fehler.message === "zu_viele" ? c.dataset.zuViele : c.dataset.fehler, "bot fehler");
-        }}).then(function () {{
-          senden.disabled = false; feld.disabled = false; feld.focus();
-        }});
-      }}
-      form.addEventListener("submit", function (ev) {{ ev.preventDefault(); frage(feld.value); }});
-      c.querySelectorAll(".chat-vorschlaege button").forEach(function (b) {{
-        b.addEventListener("click", function () {{ frage(b.textContent); }});
-      }});
-    }});
-  }}
   document.querySelectorAll("[data-wahl]").forEach(function (b) {{
     b.addEventListener("click", function () {{ zeige(b.dataset.wahl); }});
   }});

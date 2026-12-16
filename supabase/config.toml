@@ -3,6 +3,3 @@
 # daher braucht sie keinen Supabase-Login-Token.
 [functions.neue-bewertung]
 verify_jwt = false
-
-[functions.maulwurf-chat]
-verify_jwt = false

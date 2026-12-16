@@ -112,7 +112,7 @@ footer a { color: var(--gruen-text); }
 .chat-kopf span { font-size: .8rem; opacity: .85; }
 .chat-zu { border: 0; background: transparent; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; padding: .1rem .5rem; border-radius: 8px; }
 .chat-zu:hover { background: rgba(255,255,255,.15); }
-.chat-verlauf { flex: 1; overflow-y: auto; padding: .9rem; display: flex; flex-direction: column; gap: .55rem; background: var(--papier); }
+.chat-verlauf { position: relative; flex: 1; overflow-y: auto; padding: .9rem; display: flex; flex-direction: column; gap: .55rem; background: var(--papier); }
 .chat-msg { margin: 0; padding: .55rem .8rem; border-radius: 14px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
 .chat-msg.bot { background: var(--karte); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px var(--schatten); }
 .chat-msg.gast { background: var(--gruen); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }

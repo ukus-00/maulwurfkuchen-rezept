@@ -125,10 +125,7 @@
         {
           "titel": "8. Rezept-Chatbot „Maulwurf“",
           "text": [
-            "Auf der Rezeptseite kannst du dem Chatbot „Maulwurf“ Fragen zum Rezept stellen. Deine Frage und der bisherige Gesprächsverlauf werden über eine Funktion bei Supabase (siehe Abschnitt „Sterne-Bewertungen“) an die KI Claude der Anthropic, PBC, USA, geschickt, die daraus eine Antwort erzeugt. Nach deinem Namen wird nicht gefragt. Bitte gib deshalb auch keine persönlichen Angaben in den Chat ein.",
-            "Ich speichere die Fragen und Antworten nicht. Um Missbrauch zu verhindern, wird deine IP-Adresse kurzzeitig im Arbeitsspeicher der Funktion genutzt, um die Zahl der Fragen pro Minute zu begrenzen. Die Anzahl der gestellten Fragen wird anonym mit GoatCounter gezählt (siehe Abschnitt „Besucherstatistik mit GoatCounter“). Anthropic nutzt Eingaben über die Programmierschnittstelle nach eigenen Angaben nicht zum Training seiner Modelle und speichert sie nur begrenzt, bei Verdacht auf Missbrauch auch länger.",
-            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Fragen zum Rezept schnell beantworten zu können. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO) aus dem Auftragsverarbeitungsvertrag von Anthropic.",
-            "Mehr dazu: https://www.anthropic.com/legal/privacy"
+            "Der Chatbot „Maulwurf“ auf der Rezeptseite beantwortet häufige Fragen zum Rezept direkt in deinem Browser. Deine Fragen werden nicht verschickt und nicht gespeichert. GoatCounter zählt nur anonym, wie viele Fragen gestellt wurden und wie viele der Chatbot nicht beantworten konnte, nie den Text der Fragen (siehe Abschnitt „Besucherstatistik mit GoatCounter“)."
           ]
         },
         {
@@ -268,10 +265,7 @@
         {
           "titel": "8. Recipe chatbot “Mole”",
           "text": [
-            "On the recipe page you can ask the chatbot “Mole” questions about the recipe. Your question and the conversation so far are sent via a function at Supabase (see the section “Star ratings”) to the AI Claude by Anthropic, PBC, USA, which generates an answer. You are not asked for your name, so please don't enter any personal details in the chat either.",
-            "I do not store the questions and answers. To prevent abuse, your IP address is used briefly in the function's memory to limit the number of questions per minute. The number of questions asked is counted anonymously with GoatCounter (see the section “Visitor statistics with GoatCounter”). According to Anthropic, inputs via its API are not used to train its models and are only kept for a limited time, longer if abuse is suspected.",
-            "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is being able to answer questions about the recipe quickly. Transfers to the USA are based on the EU Standard Contractual Clauses (Art. 46 GDPR) in Anthropic's data processing agreement.",
-            "More information: https://www.anthropic.com/legal/privacy"
+            "The chatbot “Mole” on the recipe page answers common questions about the recipe directly in your browser. Your questions are not sent anywhere and not stored. GoatCounter only counts anonymously how many questions were asked and how many the chatbot could not answer, never the text of the questions (see the section “Visitor statistics with GoatCounter”)."
           ]
         },
         {

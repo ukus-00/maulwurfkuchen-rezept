@@ -28,6 +28,7 @@ gc = r.get("goatcounter_code", "").strip()
 
 # ---------- Portionsrechner und Einkaufsliste ----------
 RECHNER = r["rechner"]
+SPIEL_DAUER = 30  # Sekunden pro Runde der Krümel-Jagd
 
 
 def flaeche(f):
@@ -138,6 +139,39 @@ MAULWURF = ('<svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true">'
             '<ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/>'
             '<path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/>'
             '<path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg>')
+def spiel_html(sp):
+    """Krümel-Jagd (Hau den Maulwurf) mit Bestenliste. Logik in spiel.js, Aussehen in spiel.css."""
+    t, d = r[sp]["spiel"], SPIEL_DAUER
+    js_texte = e(json.dumps({k: t[k] for k in ("ende", "ende_eins", "bestwert", "start", "nochmal", "vorne", "fehler", "eingetragen", "zeile", "leer")}, ensure_ascii=False))
+    loecher = "".join(
+        f'<button type="button" class="loch" aria-label="{e(t["loch"].format(n=n))}" tabindex="-1">'
+        f'<span class="wesen">{MAULWURF}<span class="banane" aria-hidden="true">🍌</span></span><span class="huegel" aria-hidden="true"></span></button>'
+        for n in range(1, 10)
+    )
+    return f"""<section class="spiel-bereich" id="spiel-{sp}" aria-labelledby="spiel-titel-{sp}">
+    <div class="karte spiel" data-dauer="{d}" data-texte="{js_texte}">
+      <h2 id="spiel-titel-{sp}">{e(t["titel"])}</h2>
+      <p>{e(t["text"].format(s=d))}</p>
+      <div class="spiel-anzeige"><span>{e(t["zeit"])}: <strong class="spiel-zeit">{d}</strong></span><span>{e(t["punkte"])}: <strong class="spiel-punkte">0</strong></span></div>
+      <div class="spiel-feld">{loecher}</div>
+      <p class="spiel-ergebnis" role="status"></p>
+      <button type="button" class="knopf spiel-start">{e(t["start"])}</button>
+      <p class="spiel-rekord" data-text="{e(t["bestwert"])}" hidden></p>
+      <form class="spiel-form" hidden>
+        <label>{e(t["name_label"])}<input name="name" required maxlength="20" autocomplete="nickname"></label>
+        <button type="submit" class="knopf">{e(t["eintragen"])}</button>
+        <p class="gb-status" role="status"></p>
+      </form>
+    </div>
+    <aside class="karte bestenliste-karte nur-mit-db" hidden>
+      <h2><span aria-hidden="true">🏆</span> {e(t["bestenliste"])}</h2>
+      <p class="preis">{e(t["preis"])}</p>
+      <ol class="bestenliste"><li class="leer">{e(t["leer"])}</li></ol>
+      <p class="klein">{e(t["datenschutz"])} <a href="datenschutz.html">{e(rl[sp]["datenschutz_link"])}</a></p>
+    </aside>
+  </section>"""
+
+
 def block(sp):
     t = r[sp]
     eck = "".join(f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>' for x in t["eckdaten"])
@@ -217,6 +251,7 @@ def block(sp):
         <button type="button" class="helfer-knopf drucken"><span aria-hidden="true">🖨️</span> {e(t["drucken"])}</button>
         <button type="button" class="helfer-knopf kochmodus" aria-pressed="false"><span aria-hidden="true">🔆</span> {e(t["kochmodus"])}</button>
       </div>
+      <p class="spiel-krone" hidden data-text="{e(t["spiel"]["krone"])}"><span></span> <a href="#spiel-{sp}">{e(t["spiel"]["krone_link"])} <span aria-hidden="true">↓</span></a></p>
       <p class="kochmodus-info" role="status" data-an="{e(t["kochmodus_an"])}" data-fehlt="{e(t["kochmodus_fehlt"])}"></p>
     </div>
     <div class="rezept-raster">
@@ -224,6 +259,7 @@ def block(sp):
       <section class="zubereitung"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
     </div>
   </section>
+  {spiel_html(sp)}
   {galerie}
   <section class="karte bewertung">
     <h2>{e(t["bewertung_titel"])}</h2>
@@ -293,6 +329,7 @@ seite = f"""<!DOCTYPE html>
 {teilen_meta("de")}
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="rechner.css">
+<link rel="stylesheet" href="spiel.css">
 {rezept_schema()}
 <script>
 // Design (System / Hell / Dunkel) sofort setzen, damit die Seite nicht kurz hell aufblitzt.
@@ -313,6 +350,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 {block("en")}
 {gb_element}
 <script src="rechner.js"></script>
+<script src="spiel.js"></script>
 {chat_element}
 <script>
 // Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.

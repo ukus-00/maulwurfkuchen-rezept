@@ -109,6 +109,14 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
       <p class="fehler" id="daten-fehler" role="alert"></p>
       <div id="liste"></div>
     </section>
+
+    <h2 class="abschnitt">Krümel-Jagd (Bestenliste)</h2>
+    <section class="karte">
+      <h2>Alle Einträge</h2>
+      <p class="hinweis">Platz 1 bekommt das nächste Stück. Unpassende Namen kannst du hier löschen.</p>
+      <p class="fehler" id="spiel-fehler" role="alert"></p>
+      <div id="spiel-liste"></div>
+    </section>
   </section>
 </main>
 
@@ -260,8 +268,29 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     });
   }
 
+  function ladeSpiel() {
+    $("spiel-fehler").textContent = "";
+    db("GET", "highscores?select=*&order=punkte.desc,erstellt_am.asc").then(function (rows) {
+      rows = rows || [];
+      if (!rows.length) {
+        $("spiel-liste").innerHTML = '<p class="ohne">Noch keine Einträge. Falls doch schon jemand gespielt hat: Ist werkzeuge/supabase-highscore.sql in Supabase gelaufen?</p>';
+        return;
+      }
+      $("spiel-liste").innerHTML = rows.map(function (r, i) {
+        return '<div class="eintrag">' +
+          "<div><strong>" + (i + 1) + ". " + text(r.name) + "</strong> · " + r.punkte + " Krümel<br>" +
+          '<span class="info">' + datum(r.erstellt_am) + (r.sprache ? " · " + r.sprache.toUpperCase() : "") + "</span></div>" +
+          '<button type="button" class="loeschen" data-id="' + r.id + '">Löschen</button>' +
+          "</div>";
+      }).join("");
+    }).catch(function () {
+      $("spiel-fehler").textContent = "Die Bestenliste konnte nicht geladen werden. Ist werkzeuge/supabase-highscore.sql in Supabase gelaufen?";
+    });
+  }
+
   function laden() {
     ladeBesuche();
+    ladeSpiel();
     $("daten-fehler").textContent = "";
     db("GET", "bewertungen?select=*&order=erstellt_am.desc").then(function (rows) {
       rows = rows || [];
@@ -297,7 +326,7 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   }
 
   // ---------- Löschen: erster Klick fragt nach, zweiter Klick löscht ----------
-  $("liste").addEventListener("click", function (ev) {
+  function loeschKlick(tabelle, fehlerId, ev) {
     var b = ev.target.closest(".loeschen");
     if (!b) return;
     if (!b.classList.contains("sicher")) {
@@ -306,10 +335,12 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
       return;
     }
     b.disabled = true;
-    db("DELETE", "bewertungen?id=eq." + encodeURIComponent(b.dataset.id)).then(laden).catch(function () {
-      $("daten-fehler").textContent = "Löschen hat nicht geklappt."; b.disabled = false;
+    db("DELETE", tabelle + "?id=eq." + encodeURIComponent(b.dataset.id)).then(laden).catch(function () {
+      $(fehlerId).textContent = "Löschen hat nicht geklappt."; b.disabled = false;
     });
-  });
+  }
+  $("liste").addEventListener("click", function (ev) { loeschKlick("bewertungen", "daten-fehler", ev); });
+  $("spiel-liste").addEventListener("click", function (ev) { loeschKlick("highscores", "spiel-fehler", ev); });
 
   // ---------- Knöpfe ----------
   $("login-form").addEventListener("submit", function (ev) {

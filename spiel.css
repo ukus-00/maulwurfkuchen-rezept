@@ -1,0 +1,69 @@
+/* ---------- Krümel-Jagd (Hau den Maulwurf) und Bestenliste ---------- */
+.spiel-bereich { margin: 2.5rem 0 0; scroll-margin-top: 1rem; }
+.spiel h2, .bestenliste-karte h2 { margin-top: 0; }
+.spiel { text-align: center; }
+.spiel-anzeige { display: flex; justify-content: center; gap: 1.6rem; font-size: 1.05rem; margin: .4rem 0 1rem; color: var(--leise2); }
+.spiel-anzeige strong { color: var(--text); font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+.spiel-feld { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 380px; margin: 0 auto 1rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.loch { position: relative; aspect-ratio: 1 / .85; border: 0; padding: 0; background: transparent; overflow: hidden; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.spiel:not(.laeuft) .loch { cursor: default; }
+/* Hügel aus Schokokrümeln, wie oben auf dem Maulwurfkuchen */
+.huegel { position: absolute; left: 2%; right: 2%; bottom: 0; height: 46%; border-radius: 50% 50% 12% 12% / 70% 70% 12% 12%; z-index: 2;
+  background:
+    radial-gradient(circle at 18% 40%, #8a6247 0 5%, transparent 6%),
+    radial-gradient(circle at 42% 22%, #9b7155 0 4%, transparent 5%),
+    radial-gradient(circle at 66% 45%, #8a6247 0 6%, transparent 7%),
+    radial-gradient(circle at 82% 30%, #9b7155 0 4%, transparent 5%),
+    radial-gradient(circle at 30% 70%, #2e211b 0 5%, transparent 6%),
+    radial-gradient(circle at 56% 75%, #2e211b 0 6%, transparent 7%),
+    radial-gradient(circle at 78% 68%, #2e211b 0 4%, transparent 5%),
+    #4a3428; box-shadow: inset 0 -6px 10px rgba(0,0,0,.35); }
+.wesen { position: absolute; left: 50%; bottom: 12%; width: 74%; transform: translate(-50%, 110%); transition: transform .12s ease-out; z-index: 1; pointer-events: none; }
+.wesen .maulwurf { width: 100%; height: auto; display: block; }
+.loch.oben .wesen { transform: translate(-50%, 0); }
+.banane { display: none; position: absolute; right: -14%; top: -8%; font-size: 1.9rem; transform: rotate(-20deg); filter: drop-shadow(0 0 6px #f6d36b); }
+.loch.bonus .banane { display: block; }
+.loch.bonus .maulwurf { filter: drop-shadow(0 0 8px #f2c94c); }
+/* Krümel fliegen beim Treffer */
+.kruemel { position: absolute; left: 50%; top: 45%; z-index: 3; pointer-events: none; }
+.kruemel i { position: absolute; width: 8px; height: 8px; border-radius: 40%; background: #5a3d2e; animation: kruemel .6s ease-out forwards; }
+.kruemel i:nth-child(1) { --x: -34px; --y: -28px; }
+.kruemel i:nth-child(2) { --x: 30px; --y: -34px; background: #8a6247; }
+.kruemel i:nth-child(3) { --x: -22px; --y: 18px; background: #f2d98d; }
+.kruemel i:nth-child(4) { --x: 36px; --y: 10px; }
+.kruemel i:nth-child(5) { --x: 2px; --y: -42px; background: #8a6247; }
+.kruemel b { position: absolute; transform: translate(-50%, -50%); font-size: 1.4rem; font-weight: 800; color: var(--rot-text); animation: plus .6s ease-out forwards; }
+@keyframes kruemel { to { transform: translate(var(--x), var(--y)) rotate(160deg); opacity: 0; } }
+@keyframes plus { to { transform: translate(-50%, -160%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wesen { transition: none; } .kruemel i { display: none; } }
+.spiel-start { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.spiel-ergebnis { font-weight: 600; min-height: 1.5em; margin: .2rem 0 .8rem; }
+.spiel-rekord { color: var(--leise); font-size: .92rem; margin: .8rem 0 0; }
+.spiel-form { display: grid; gap: .6rem; max-width: 320px; margin: 1rem auto 0; text-align: left; }
+.spiel-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+.spiel-form input { font: inherit; padding: .6rem .7rem; border: 1px solid var(--rand); border-radius: 8px; background: var(--papier); color: var(--text); }
+.spiel-form .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
+.spiel-form .gb-status:empty { display: none; }
+/* Bestenliste */
+.preis { color: var(--rot-text); font-weight: 600; }
+.bestenliste { list-style: none; counter-reset: platz; padding: 0; margin: 0 0 1rem; }
+.bestenliste li { counter-increment: platz; display: flex; align-items: baseline; gap: .6rem; padding: .5rem 0; border-bottom: 1px solid var(--rand); }
+.bestenliste li:last-child { border-bottom: 0; }
+.bestenliste li::before { content: counter(platz) "."; color: var(--leise); min-width: 1.6rem; font-variant-numeric: tabular-nums; }
+.bestenliste li span { flex: 1; overflow-wrap: anywhere; }
+.bestenliste li strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bestenliste li.erster::before { content: "🥇"; }
+.bestenliste li.erster { font-size: 1.08rem; }
+.bestenliste li.ich span { font-weight: 700; }
+.bestenliste li.leer { color: var(--leise); }
+.bestenliste li.leer::before { content: none; }
+/* Krone neben dem Rezepttitel: wer gerade vorne liegt */
+.spiel-krone { display: inline-block; margin: 1rem auto 0; padding: .55rem 1.1rem; border-radius: 999px; background: color-mix(in srgb, var(--senf) 22%, var(--karte)); border: 1px solid color-mix(in srgb, var(--senf) 60%, var(--rand)); font-size: .95rem; }
+.spiel-krone[hidden] { display: none; }
+.spiel-krone a { color: var(--rot-text); font-weight: 600; white-space: nowrap; }
+@media (min-width: 900px) {
+  .spiel-bereich { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem; align-items: start; }
+  .spiel-bereich .karte { margin-bottom: 0; }
+  .spiel-bereich:has(.bestenliste-karte[hidden]) { grid-template-columns: 1fr; max-width: 640px; margin-left: auto; margin-right: auto; }
+}
+@media print { .spiel-bereich, .spiel-krone { display: none !important; } }

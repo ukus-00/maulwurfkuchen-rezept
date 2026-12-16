@@ -13,7 +13,7 @@ from playwright.sync_api import expect
 
 from conftest import ORDNER
 
-SPRACHEN = ("de", "en")
+SPRACHEN = ("de", "en", "es")
 
 # Was der kurze Hinweis (alle drei Teile zusammen) erwähnen muss.
 PFLICHT_IM_HINWEIS = {
@@ -21,6 +21,8 @@ PFLICHT_IM_HINWEIS = {
            "Krümel-Jagd", "Nachbacker-Karte", "Web3Forms"],
     "en": ["GoatCounter", "without cookies", "chatbot", "browser", "Supabase", "Ratings",
            "Crumb Hunt", "bake-along map", "Web3Forms"],
+    "es": ["GoatCounter", "sin cookies", "chatbot", "navegador", "Supabase", "valoraciones",
+           "Caza de Migas", "mapa de reposteros", "Web3Forms"],
 }
 
 # Jeder localStorage-Eintrag der Seite und das Stichwort, mit dem er im Abschnitt
@@ -65,7 +67,7 @@ def test_hinweis_passt_zur_datenschutzerklaerung(rezept, rechtliches, sp):
             assert dienst in erklaerung, f"{dienst} steht im Hinweis, aber nicht in der Datenschutzerklärung ({sp})"
 
 
-@pytest.mark.parametrize("seite,sp", [("index.html", "de"), ("index.html", "en"), ("en.html", "en")])
+@pytest.mark.parametrize("seite,sp", [("index.html", "de"), ("index.html", "en"), ("index.html", "es"), ("en.html", "en"), ("es.html", "es")])
 def test_hinweis_steht_im_seitenfuss(rezept, rechtliches, seite, sp):
     html = (ORDNER / seite).read_text(encoding="utf-8")
     block = re.search(rf'<div class="sprache" lang="{sp}".*?<footer>(.*?)</footer>', html, re.S)
@@ -95,6 +97,28 @@ def test_streusel_hinweis_auch_englisch(rechtliches):
     text = " ".join(abschnitt["text"])
     for wort in ("language", "design", "sprinkles", "rated", "pan", "ticked", "record", "map"):
         assert wort in text, f"'{wort}' fehlt im englischen Abschnitt zur Browser-Speicherung"
+
+
+def test_streusel_hinweis_auch_spanisch(rechtliches):
+    abschnitt = next(a for a in rechtliches["es"]["datenschutz"]["abschnitte"] if "navegador" in a["titel"])
+    text = " ".join(abschnitt["text"])
+    for wort in ("idioma", "diseño", "virutas", "valorado", "molde", "marcaste", "récord", "mapa"):
+        assert wort in text, f"'{wort}' fehlt im spanischen Abschnitt zur Browser-Speicherung"
+
+
+def test_datenschutzerklaerung_hat_alle_sprachen(rechtliches):
+    de = rechtliches["de"]["datenschutz"]["abschnitte"]
+    for sp in SPRACHEN[1:]:
+        x = rechtliches[sp]["datenschutz"]["abschnitte"]
+        assert [len(a["text"]) for a in x] == [len(a["text"]) for a in de], f"{sp}: Abschnitte passen nicht zur deutschen Fassung"
+        assert set(rechtliches[sp]) == set(rechtliches["de"]), sp
+
+
+def test_datenschutzseite_auf_spanisch(page, server, netz, rechtliches):
+    page.goto(server + "/datenschutz.html")
+    page.click('[data-wahl="es"]')
+    expect(page.locator('.sprache[data-sprache="es"] h1')).to_have_text(rechtliches["es"]["datenschutz"]["titel"])
+    expect(page.locator('.sprache[data-sprache="de"]')).to_be_hidden()
 
 
 # ---------- im Browser ----------

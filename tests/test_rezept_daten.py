@@ -1,11 +1,16 @@
 """Prüft, dass rezept.json vollständig ist und alle Dateien existieren."""
 from conftest import ORDNER
 
-SPRACHEN = ("de", "en")
+SPRACHEN = ("de", "en", "es")
 
 
-def test_beide_sprachen_haben_dieselben_felder(rezept):
-    assert set(rezept["de"]) == set(rezept["en"])
+def test_alle_sprachen_haben_dieselben_felder(rezept):
+    for sp in SPRACHEN[1:]:
+        assert set(rezept["de"]) == set(rezept[sp]), sp
+        assert set(rezept["de"]["spiel"]) == set(rezept[sp]["spiel"]), sp
+        assert set(rezept["de"]["karte"]) == set(rezept[sp]["karte"]), sp
+        assert set(rezept["rechner"]["de"]) == set(rezept["rechner"][sp]), sp
+        assert set(rezept["teilen"]["de"]) == set(rezept["teilen"][sp]), sp
 
 
 def test_pflichtfelder_sind_gefuellt(rezept):
@@ -21,11 +26,13 @@ def test_pflichtfelder_sind_gefuellt(rezept):
             assert gruppe["gruppe"].strip() and gruppe["liste"], f"{sp}: leere Zutatengruppe"
 
 
-def test_deutsch_und_englisch_passen_zusammen(rezept):
-    de, en = rezept["de"], rezept["en"]
-    assert len(de["schritte"]) == len(en["schritte"])
-    assert len(de["eckdaten"]) == len(en["eckdaten"])
-    assert [len(g["liste"]) for g in de["zutaten"]] == [len(g["liste"]) for g in en["zutaten"]]
+def test_alle_sprachen_passen_zusammen(rezept):
+    de = rezept["de"]
+    for sp in SPRACHEN[1:]:
+        x = rezept[sp]
+        assert len(de["schritte"]) == len(x["schritte"]), sp
+        assert len(de["eckdaten"]) == len(x["eckdaten"]), sp
+        assert [len(g["liste"]) for g in de["zutaten"]] == [len(g["liste"]) for g in x["zutaten"]], sp
 
 
 def test_platzhalter_fuer_sterne_texte(rezept):

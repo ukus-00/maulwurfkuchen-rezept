@@ -6,6 +6,7 @@
   "teilen": {
     "bild_de": "fotos/teilen-de.jpg",
     "bild_en": "fotos/teilen-en.jpg",
+    "bild_es": "fotos/teilen-es.jpg",
     "de": {
       "beschreibung": "Schoko-Boden, Bananen und ganz viel Sahne: das Rezept für Nicos Maulwurfkuchen von der KAOS-Weihnachtsfeier, mit Portionsrechner und Einkaufsliste.",
       "bild_alt": "Der fertige Maulwurfkuchen mit Schokobröseln"
@@ -13,6 +14,10 @@
     "en": {
       "beschreibung": "Chocolate base, bananas and lots of cream: the recipe for Nico's mole cake from the KAOS Christmas party, with a serving calculator and shopping list.",
       "bild_alt": "The finished mole cake topped with chocolate crumbs"
+    },
+    "es": {
+      "beschreibung": "Base de chocolate, plátanos y mucha nata: la receta de la tarta topo de Nico de la fiesta de Navidad de KAOS, con calculadora de raciones y lista de la compra.",
+      "bild_alt": "La tarta topo terminada, cubierta de migas de chocolate"
     }
   },
   "rechner": {
@@ -129,6 +134,43 @@
         [
           "pinch",
           "pinches",
+          1
+        ]
+      ]
+    },
+    "es": {
+      "springform": "Desmontable Ø {d} cm",
+      "eckig": "Rectangular {b} × {l} cm",
+      "blech": "Bandeja de horno {b} × {l} cm",
+      "original": "(original)",
+      "form_label": "Molde",
+      "mal_label": "Cantidad",
+      "stuecke": "da para unos {n} trozos",
+      "hinweis": "Las cantidades están convertidas. El tiempo de horneado puede variar: comprueba con un palillo si el bizcocho está hecho.",
+      "abhaken": "Consejo: marca lo que ya tienes en casa. Solo se comparte lo que falta.",
+      "whatsapp": "Compartir la lista de la compra por WhatsApp",
+      "zuruecksetzen": "Quitar marcas",
+      "liste_titel": "🛒 Lista de la compra: {titel} ({form})",
+      "liste_rezept": "Receta:",
+      "woerter": [
+        [
+          "huevo",
+          "huevos",
+          1
+        ],
+        [
+          "plátano",
+          "plátanos",
+          1
+        ],
+        [
+          "sobre",
+          "sobres",
+          0.5
+        ],
+        [
+          "pizca",
+          "pizcas",
           1
         ]
       ]
@@ -458,37 +500,205 @@
       "quelle": "Map: Natural Earth · Places: GeoNames (CC BY 4.0)"
     }
   },
+  "es": {
+    "titel": "Tarta topo con plátano",
+    "untertitel": "Hecha para la fiesta de Navidad de KAOS Berlin",
+    "anlass": "KAOS – Kreative Arbeitsgemeinschaft Oberschöneweide · Fiesta de Navidad 12/12/2026",
+    "knopf_pdf": "Descargar la receta en PDF",
+    "zutaten_titel": "Ingredientes",
+    "schritte_titel": "Preparación",
+    "knopf_rezept": "Ir a la receta",
+    "rezept_kategorie": "Tarta · Repostería",
+    "drucken": "Imprimir",
+    "kochmodus": "Modo cocina",
+    "kochmodus_an": "Modo cocina activado: la pantalla no se apagará mientras esta página esté abierta.",
+    "kochmodus_fehlt": "Tu navegador no puede mantener la pantalla encendida, pero ahora el texto es más grande.",
+    "quelle_text": "Receta basada en",
+    "gruss": "¡Feliz Navidad!",
+    "datenschutz": "Privacidad: esta página cuenta de forma anónima las visitas, las descargas y el uso de algunas funciones con GoatCounter, sin cookies. El chatbot de la receta responde directamente en tu navegador y no envía tus preguntas a ningún sitio. Ajustes como el idioma, el diseño o la lista de la compra solo los recuerda tu navegador.",
+    "eckdaten": [
+      {
+        "name": "Tiempo total",
+        "wert": "1 h 35 min"
+      },
+      {
+        "name": "Preparación",
+        "wert": "35 min"
+      },
+      {
+        "name": "Horneado",
+        "wert": "30 min"
+      },
+      {
+        "name": "Enfriado",
+        "wert": "30 min"
+      },
+      {
+        "name": "Molde",
+        "wert": "Desmontable Ø 26 cm"
+      },
+      {
+        "name": "Dificultad",
+        "wert": "Fácil"
+      }
+    ],
+    "zutaten": [
+      {
+        "gruppe": "Para la masa",
+        "liste": [
+          "125 g de mantequilla blanda",
+          "120 g de azúcar",
+          "3 huevos",
+          "150 g de harina",
+          "2–3 cucharadas de cacao en polvo",
+          "3 cucharaditas de levadura química",
+          "50 g de virutas de chocolate negro",
+          "1 pizca de sal",
+          "5 cucharadas de leche",
+          "un poco de mantequilla para el molde"
+        ]
+      },
+      {
+        "gruppe": "Para el relleno",
+        "liste": [
+          "4 plátanos (aprox. 450 g)",
+          "600 g de nata para montar",
+          "3 sobres de estabilizante para nata (Sahnesteif)",
+          "1 sobre de azúcar avainillado",
+          "50 g de virutas de chocolate negro"
+        ]
+      }
+    ],
+    "schritte": [
+      "Precalienta el horno a 180 °C (160 °C con ventilador). Engrasa bien un molde desmontable (Ø 26 cm).",
+      "Para la masa, bate la mantequilla con el azúcar, añade poco a poco los huevos y la leche y bate hasta obtener una crema. Mezcla la harina, el cacao en polvo, la levadura química y la sal y añádelo a la mezcla de mantequilla. Remueve todo bien. Incorpora las virutas de chocolate. Vierte la masa en el molde y hornéala en el horno precalentado unos 25–30 minutos. Deja que se enfríe por completo.",
+      "Cuando el bizcocho se haya enfriado, vacíalo con una cuchara hasta 1 cm de profundidad, dejando alrededor un borde de unos 2 cm. Reúne en un bol los trozos que saques y desmenúzalos.",
+      "Corta los plátanos por la mitad a lo largo y colócalos sobre la base. Para el relleno, monta un poco la nata, añade el azúcar avainillado, después el estabilizante y monta hasta que esté completamente firme. Incorpora las virutas de chocolate. Extiende la nata sobre la capa de plátano de forma que en el centro quede una pequeña cúpula.",
+      "Esparce con cuidado las migas del bizcocho por encima con las manos y presiónalas ligeramente. Guarda la tarta en la nevera hasta servirla."
+    ],
+    "gebacken_von": "Hecha por Nico",
+    "foto_alt": "Nico, quien hizo esta tarta",
+    "foto_fertig_alt": "La tarta topo terminada en el molde desmontable",
+    "foto_fertig_text": "Aquí está: la tarta topo terminada",
+    "galerie_titel": "Así se hizo la tarta",
+    "bewertung_titel": "¿Qué te ha parecido la tarta?",
+    "bewertung_text": "Toca las estrellas. Tu valoración es anónima.",
+    "bewertung_danke": "¡Gracias por tu valoración! 🎉",
+    "sterne_label": "{n} de 5 estrellas",
+    "gaestebuch_titel": "Mensaje para Nico",
+    "gaestebuch_text": "¿Te ha gustado? Envía a Nico un mensaje corto. Le llega directamente y no se publica.",
+    "gb_name": "Tu nombre",
+    "gb_nachricht": "Tu mensaje",
+    "gb_senden": "Enviar mensaje",
+    "gb_sendet": "Enviando …",
+    "gb_danke": "¡Gracias! Tu mensaje ha llegado a Nico. 💌",
+    "gb_fehler": "Lo siento, no ha funcionado. Vuelve a intentarlo en un momento.",
+    "kommentar_label": "¿Quieres añadir algo? (opcional)",
+    "bewertung_senden": "Enviar valoración",
+    "bewertung_fehler": "Lo siento, no ha funcionado. Vuelve a intentarlo en un momento.",
+    "schnitt": "Ø {d} de 5 estrellas · {n} valoraciones",
+    "schnitt_eins": "Ø {d} de 5 estrellas · 1 valoración",
+    "schnitt_leer": "Todavía no hay valoraciones. ¡Deja tú la primera!",
+    "datenschutz_db": "Las valoraciones (estrellas y comentario opcional, sin nombres), las entradas de la clasificación de la Caza de Migas (nombre y puntuación, visibles públicamente) y los lugares del mapa de reposteros (sin nombres) se guardan en Supabase.",
+    "datenschutz_formular": "Los mensajes para Nico se le reenvían por correo electrónico a través del servicio Web3Forms (nombre y mensaje) y no se publican.",
+    "chat_name": "Topo",
+    "chat_knopf": "Pregunta a Topo",
+    "chat_rolle": "Tu ayudante de la receta",
+    "chat_hallo": "¡Hola, soy Topo! Pregúntame sobre la receta: cantidades, otros nombres de un ingrediente, sustitutos, los pasos o las cantidades para otro tamaño de molde.",
+    "chat_beispiele": [
+      "¿Qué es Sahnesteif?",
+      "¿Cantidades para un molde de 20 cm?",
+      "¿Cuánto tiempo tiene que enfriarse la tarta?"
+    ],
+    "chat_platzhalter": "Tu pregunta sobre la receta …",
+    "chat_senden": "Enviar",
+    "chat_schliessen": "Cerrar chat",
+    "chat_hinweis": "Topo no es una IA: responde a partir de una lista fija de preguntas y respuestas sobre esta receta. Tus preguntas se quedan en tu dispositivo y no se envían a ningún sitio.",
+    "spiel": {
+      "titel": "Caza de Migas",
+      "text": "¡Golpea al topo! Está escarbando entre las migas de la tarta. Cada acierto vale una miga y el plátano dorado, tres. Tienes {s} segundos.",
+      "start": "¡Vamos!",
+      "nochmal": "Jugar otra vez",
+      "zeit": "Tiempo",
+      "punkte": "Migas",
+      "loch": "Topera {n}",
+      "ende": "¡Se acabó el tiempo! Has cazado {n} migas.",
+      "ende_eins": "¡Se acabó el tiempo! Has cazado 1 miga.",
+      "bestwert": "Tu récord: {n} migas",
+      "name_label": "Tu nombre para la clasificación",
+      "eintragen": "Enviar",
+      "eingetragen": "Ya estás en la clasificación.",
+      "vorne": "¡Vas en primer lugar! Si nadie te supera antes del final, el próximo trozo es tuyo. 🍰",
+      "fehler": "No ha funcionado. Vuelve a intentarlo en un momento.",
+      "bestenliste": "Clasificación",
+      "preis": "Quien vaya en primer lugar al final se lleva el próximo trozo de tarta. 🍰",
+      "leer": "Todavía no ha jugado nadie. ¡Estrena tú la clasificación!",
+      "krone": "🏆 {name} lidera la Caza de Migas con {n} migas y se lleva el próximo trozo.",
+      "krone_link": "Jugar",
+      "zeile": "{n} migas",
+      "datenschutz": "Para la clasificación, tu nombre y tu puntuación se guardan en Supabase y se muestran aquí públicamente. Puedes usar un apodo."
+    },
+    "karte": {
+      "titel": "Mapa de reposteros",
+      "text": "¿Has hecho tú también la tarta topo? Añade tu ciudad y aparecerá como un punto en el mapa. Así todo el mundo puede ver dónde ya se ha horneado.",
+      "karte_alt_dach": "Mapa de Alemania, Austria y Suiza. Los puntos muestran dónde se ha hecho la tarta topo.",
+      "karte_alt_iberien": "Mapa de España y Portugal. Los puntos muestran dónde se ha hecho la tarta topo.",
+      "karte_titel_iberien": "España y Portugal",
+      "label": "¿Dónde la has hecho?",
+      "platzhalter": "Ciudad, p. ej. Madrid",
+      "eintragen": "¡La he hecho!",
+      "unbekannt": "Lo siento, no conozco ese lugar. Elige una sugerencia de la lista o, si tu pueblo es pequeño, la ciudad grande más cercana.",
+      "fehler": "No ha funcionado. Vuelve a intentarlo en un momento.",
+      "danke": "¡Gracias! {stadt} ya está en el mapa. 🍰",
+      "schon": "Ya añadiste {stadt}. ¡Gracias por hornearla! 🍰",
+      "zaehler": "Horneada {n}× en {s} lugares",
+      "zaehler_ein_ort": "Horneada {n}× en 1 lugar",
+      "leer": "Todavía nadie la ha hecho. ¡Estrena tú el mapa!",
+      "punkt": "{stadt}: horneada {n}×",
+      "top": "Dónde más se ha hecho",
+      "weitere": "Fuera del mapa",
+      "alle": "Ver todos los lugares",
+      "datenschutz": "Solo se guarda el lugar (sin nombre), junto con el idioma y la hora, en Supabase. El mapa forma parte de esta web; no se carga ningún servicio de mapas.",
+      "quelle": "Mapa: Natural Earth · Lugares: GeoNames (CC BY 4.0)"
+    }
+  },
   "foto_fertig": "fotos/fertig.jpg",
   "fotos_schritte": [
     {
       "datei": "fotos/schritt-1.jpg",
       "de": "Der Teig in der Springform – bereit zum Backen",
-      "en": "The batter in the springform pan – ready for the oven"
+      "en": "The batter in the springform pan – ready for the oven",
+      "es": "La masa en el molde desmontable, lista para el horno"
     },
     {
       "datei": "fotos/schritt-2.jpg",
       "de": "Der Boden nach dem Backen",
-      "en": "The cake base after baking"
+      "en": "The cake base after baking",
+      "es": "La base después de hornearla"
     },
     {
       "datei": "fotos/schritt-3.jpg",
       "de": "Ausgehöhlt: ca. 1 cm tief, mit 2 cm Rand",
-      "en": "Hollowed out: about 1 cm deep, with a 2 cm rim"
+      "en": "Hollowed out: about 1 cm deep, with a 2 cm rim",
+      "es": "Vaciada: 1 cm de profundidad, con 2 cm de borde"
     },
     {
       "datei": "fotos/schritt-4.jpg",
       "de": "Mit Bananenhälften belegt",
-      "en": "Topped with banana halves"
+      "en": "Topped with banana halves",
+      "es": "Cubierta con mitades de plátano"
     },
     {
       "datei": "fotos/schritt-5.jpg",
       "de": "Mit der Sahne-Schoko-Füllung bestrichen",
-      "en": "Covered with the chocolate-chip cream filling"
+      "en": "Covered with the chocolate-chip cream filling",
+      "es": "Untada con el relleno de nata y chocolate"
     },
     {
       "datei": "fotos/schritt-6.jpg",
       "de": "Mit den Kuchenbröseln bestreut – fertig für den Kühlschrank",
-      "en": "Sprinkled with the cake crumbs – ready for the fridge"
+      "en": "Sprinkled with the cake crumbs – ready for the fridge",
+      "es": "Espolvoreada con las migas: lista para la nevera"
     }
   ],
   "schema": {

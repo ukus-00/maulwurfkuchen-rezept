@@ -7,7 +7,7 @@ create table if not exists public.bewertungen (
   erstellt_am timestamptz not null default now(),
   sterne      smallint not null check (sterne between 1 and 5),
   kommentar   text check (char_length(kommentar) <= 300),
-  sprache     text check (sprache in ('de', 'en'))
+  sprache     text check (sprache in ('de', 'en', 'es'))
 );
 
 -- 2. Sicherheit: Row Level Security einschalten.

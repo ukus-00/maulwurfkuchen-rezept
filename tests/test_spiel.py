@@ -161,6 +161,15 @@ def test_englisch(page, server, netz, rezept):
     expect(en.locator(".bestenliste li").first).to_contain_text("42 crumbs")
 
 
+def test_spanisch(page, server, netz, rezept):
+    oeffnen(page, server, netz)
+    page.click('[data-wahl="es"]')
+    es = page.locator('.sprache[data-sprache="es"]')
+    expect(es.locator(".spiel h2")).to_have_text(rezept["es"]["spiel"]["titel"])
+    expect(es.locator(".spiel-krone")).to_contain_text("Anna lidera la Caza de Migas con 42 migas")
+    expect(es.locator(".bestenliste li").first).to_contain_text("42 migas")
+
+
 def test_spiel_ist_nicht_im_druck(page, server, netz):
     oeffnen(page, server, netz)
     page.emulate_media(media="print")

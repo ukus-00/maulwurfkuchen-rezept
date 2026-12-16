@@ -179,6 +179,19 @@ def test_englisch(page, server, netz, rezept):
     assert json.loads(gesendet[0]["daten"]) == {"stadt": "Wien", "sprache": "en"}
 
 
+def test_spanisch(page, server, netz, rezept):
+    oeffnen(page, server, netz)
+    page.click('[data-wahl="es"]')
+    es = page.locator('.sprache[data-sprache="es"] .nachbacker')
+    expect(es.locator("h2")).to_have_text(rezept["es"]["karte"]["titel"])
+    expect(es.locator(".nachbacker-zahl")).to_have_text("Horneada 6× en 3 lugares")
+    es.locator("input[name=stadt]").fill("Viena")
+    es.locator(".nachbacker-form button").click()
+    expect(es.locator(".nachbacker-danke")).to_contain_text("ya está en el mapa")
+    gesendet = [a for a in netz.an(SUPA + "nachbacker") if a["methode"] == "POST" and "rpc/" not in a["url"]]
+    assert json.loads(gesendet[0]["daten"])["sprache"] == "es"
+
+
 def test_karte_ist_nicht_im_druck(page, server, netz):
     oeffnen(page, server, netz)
     page.emulate_media(media="print")

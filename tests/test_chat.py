@@ -1,4 +1,4 @@
-"""Tests für den Rezept-Chatbot (Maulwurf / Mole).
+"""Tests für den Rezept-Chatbot (Maulwurf / Mole / Topo).
 
 Der Bot läuft komplett im Browser (maulwurf.js + faq.json), ohne KI und ohne Server.
 """
@@ -55,11 +55,12 @@ def test_faq_hat_beide_sprachen(faq):
     ids = [e["id"] for e in faq["eintraege"]]
     assert len(ids) == len(set(ids)), "doppelte id in faq.json"
     for e in faq["eintraege"]:
-        for sp in ("de", "en"):
+        for sp in ("de", "en", "es"):
             x = e[sp]
             assert x["frage"].strip() and x["antwort"].strip() and x["stichworte"], f'{e["id"]}.{sp}'
             assert all(s == s.lower() for s in x["stichworte"]), f'{e["id"]}.{sp}: Stichworte bitte klein'
-    assert set(faq["texte"]["de"]) == set(faq["texte"]["en"])
+    assert set(faq["texte"]["de"]) == set(faq["texte"]["en"]) == set(faq["texte"]["es"])
+    assert faq["woerter"]["menge_es"]
 
 
 # ---------- Oberfläche ----------
@@ -131,6 +132,9 @@ def test_chat_schliessen(page, server, netz):
     ("Wie viel Sahnesteif?", "de", "3 Packungen Sahnesteif"),
     ("How much flour?", "en", "150 g flour"),
     ("How many eggs?", "en", "3 eggs"),
+    ("¿Cuánta harina?", "es", "150 g de harina"),
+    ("¿Cuántos huevos necesito?", "es", "3 huevos"),
+    ("¿Cuánta mantequilla?", "es", "125 g de mantequilla blanda"),
 ])
 def test_mengenfragen(page, server, netz, frage, sp, erwartet):
     oeffnen(page, server, netz)
@@ -148,6 +152,13 @@ def test_mengenfragen(page, server, netz, frage, sp, erwartet):
     ("What is Sahnesteif?", "en", "stabiliser"),
     ("Oven temperature in Fahrenheit?", "en", "350 °F"),
     ("Can I get the amounts in cups?", "en", "cup"),
+    ("¿Qué es Sahnesteif?", "es", "estabilizante"),
+    ("¿Cuánto tiempo tiene que enfriarse la tarta?", "es", "30 minutos"),
+    ("¿A qué temperatura se hornea?", "es", "180 °C"),
+    ("¿Es apta para intolerantes a la lactosa?", "es", "gluten"),
+    ("¿Puedo usar margarina en vez de mantequilla?", "es", "margarina"),
+    ("¿Cuánto tiempo se conserva?", "es", "1–2 días"),
+    ("¿Por qué se llama tarta topo?", "es", "topera"),
 ])
 def test_faq_antworten(page, server, netz, frage, sp, stichwort):
     oeffnen(page, server, netz)
@@ -169,3 +180,28 @@ def test_umrechnung_einzelne_zutat_und_gleiche_form(page, server, netz, faq):
     assert "- 240 g Zucker" in text and "Mehl" not in text
     assert "75 g flour" in antwort(page, "half the recipe", "en")
     assert antwort(page, "Ich habe eine 26 cm Form", "de") == faq["texte"]["de"]["gleich"]
+
+
+def test_topo_rechnet_auf_spanisch_um(page, server, netz, faq):
+    oeffnen(page, server, netz)
+    text = antwort(page, "¿Cantidades para un molde de 20 cm?", "es")
+    assert "un molde de 20 cm" in text and "0,59" in text
+    assert "- 70 g de azúcar" in text and "- 2 huevos" in text and "- 1 pizca de sal" in text
+    assert "- 75 g de harina" in antwort(page, "la mitad de la receta", "es")
+    assert "- 240 g de azúcar" in antwort(page, "¿Cuánto azúcar para el doble?", "es")
+    assert antwort(page, "Tengo un molde de 26 cm", "es") == faq["texte"]["es"]["gleich"]
+
+
+def test_topo_auf_spanisch(page, server, netz, rezept, faq):
+    fehler = oeffnen(page, server, netz)
+    page.click('[data-wahl="es"]')
+    c = chat(page, "es")
+    expect(c.locator(".chat-knopf")).to_have_text(rezept["es"]["chat_knopf"])
+    c.locator(".chat-knopf").click()
+    expect(c.locator(".chat-kopf strong")).to_have_text("Topo")
+    expect(c.locator(".chat-vorschlaege button")).to_have_text(rezept["es"]["chat_beispiele"])
+    # Jede Beispielfrage muss eine Antwort bekommen.
+    for frage in rezept["es"]["chat_beispiele"]:
+        assert antwort(page, frage, "es"), frage
+    assert "estabilizante" in fragen(page, "¿Qué es Sahnesteif?", "es")
+    assert fehler == []

@@ -1,7 +1,7 @@
 /* ---------- Portionsrechner und Einkaufsliste ---------- */
 .rechner { background: var(--papier); border-radius: 12px; padding: .7rem .9rem; margin: .2rem 0 .6rem; }
 .rechner label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-weight: 600; font-size: .9rem; }
-.form-wahl { flex: 1 1 200px; font: inherit; font-weight: 400; padding: .5rem .7rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--karte); color: var(--text); }
+.form-wahl { flex: 1 1 200px; min-width: 0; max-width: 100%; font: inherit; font-weight: 400; padding: .5rem .7rem; border: 1px solid var(--rand); border-radius: 10px; background: var(--karte); color: var(--text); }
 .form-wahl:focus { outline: 2px solid var(--gruen); border-color: transparent; }
 .mal-wahl { display: flex; align-items: center; gap: .35rem; margin-top: .55rem; font-weight: 600; font-size: .9rem; }
 .mal-wahl span { margin-right: .3rem; }

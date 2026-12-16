@@ -151,7 +151,7 @@
       var meine = Number(form.dataset.punkte);
       if (!name) return;
       knopf.disabled = true; status.textContent = "";
-      db("highscores", { name: name, punkte: meine, sprache: document.documentElement.lang === "en" ? "en" : "de" }, "return=minimal")
+      db("highscores", { name: name, punkte: meine, sprache: /^(en|es)$/.test(document.documentElement.lang) ? document.documentElement.lang : "de" }, "return=minimal")
         .then(function () {
           meinName = name; merke("spiel-name", name);
           form.hidden = true;

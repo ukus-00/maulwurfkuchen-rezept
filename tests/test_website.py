@@ -31,7 +31,7 @@ def de(page):
 
 def test_seite_laedt_ohne_fehler(page, server, netz, rezept):
     fehler = oeffnen(page, server, netz)
-    expect(page).to_have_title(f'{rezept["de"]["titel"]} · {rezept["en"]["titel"]}')
+    expect(page).to_have_title(f'{rezept["de"]["titel"]} · {rezept["en"]["titel"]} · {rezept["es"]["titel"]}')
     expect(de(page).locator("h1")).to_have_text(rezept["de"]["titel"])
     assert fehler == []
 
@@ -65,6 +65,32 @@ def test_sprache_wechseln_und_merken(page, server, netz, rezept):
     expect(page.locator('[data-wahl="en"]')).to_have_attribute("aria-pressed", "true")
 
 
+def test_auf_spanisch_wechseln(page, server, netz, rezept):
+    oeffnen(page, server, netz)
+    expect(page.locator(".leiste [data-wahl]")).to_have_text(["DE", "EN", "ES"])
+    page.click('[data-wahl="es"]')
+    es = page.locator('.sprache[data-sprache="es"]')
+    expect(es.locator("h1")).to_have_text(rezept["es"]["titel"])
+    expect(es.locator(".zutaten li")).to_have_text([z for g in rezept["es"]["zutaten"] for z in g["liste"]])
+    expect(es.locator("ol.schritte li")).to_have_text(rezept["es"]["schritte"])
+    expect(de(page)).to_be_hidden()
+    expect(page.locator('.sprache[data-sprache="en"]')).to_be_hidden()
+    assert page.evaluate("document.documentElement.lang") == "es"
+    page.reload()
+    expect(es).to_be_visible()
+    expect(page.locator('[data-wahl="es"]')).to_have_attribute("aria-pressed", "true")
+
+
+@pytest.mark.parametrize("locale,sp", [("es-ES", "es"), ("es-MX", "es"), ("fr-FR", "en")])
+def test_browsersprache_bestimmt_den_start(browser, server, locale, sp):
+    ctx = browser.new_context(locale=locale)
+    page = ctx.new_page()
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(server) else r.fulfill(status=503))
+    page.goto(server + "/index.html")
+    expect(page.locator(f'.sprache[data-sprache="{sp}"]')).to_be_visible()
+    ctx.close()
+
+
 def test_englischer_browser_startet_auf_englisch(browser, server):
     ctx = browser.new_context(locale="en-US")
     page = ctx.new_page()
@@ -85,7 +111,8 @@ def test_dunkles_design_wird_gemerkt(page, server, netz):
 
 
 @pytest.mark.parametrize("sp,datei,name", [("de", "rezept.pdf", "Maulwurfkuchen-Rezept.pdf"),
-                                           ("en", "recipe-en.pdf", "Mole-Cake-Recipe.pdf")])
+                                           ("en", "recipe-en.pdf", "Mole-Cake-Recipe.pdf"),
+                                           ("es", "receta-es.pdf", "Receta-Tarta-Topo.pdf")])
 def test_pdf_download(page, server, netz, sp, datei, name):
     oeffnen(page, server, netz)
     page.click(f'[data-wahl="{sp}"]')
@@ -112,6 +139,8 @@ def test_durchschnitt_wird_angezeigt(page, server, netz):
     expect(de(page).locator(".schnitt")).to_contain_text("3")
     page.click('[data-wahl="en"]')
     expect(page.locator('.sprache[data-sprache="en"] .schnitt')).to_contain_text("4.3")
+    page.click('[data-wahl="es"]')
+    expect(page.locator('.sprache[data-sprache="es"] .schnitt')).to_contain_text("4,3")
 
 
 @pytest.mark.parametrize("anzahl,feld", [(0, "schnitt_leer"), (1, "schnitt_eins")])

@@ -170,6 +170,12 @@ footer a { color: var(--gruen-text); }
   .leiste { position: absolute; }
   header { padding-top: 4.5rem; }
 }
+/* Sehr schmale Handys (ab 320 px): Knöpfe oben rechts etwas enger, damit Design, DE/EN/ES und 🍫 in eine Zeile passen. */
+@media (max-width: 380px) {
+  .leiste { right: .4rem; gap: .25rem; }
+  .umschalter button { padding: .45rem .55rem; }
+  .design button { padding: .4rem .4rem; }
+}
 
 /* ---------- Drucken: nur das Rezept, schlicht in Schwarz auf Weiß ---------- */
 @media print {

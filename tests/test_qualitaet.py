@@ -9,7 +9,7 @@ from playwright.sync_api import expect
 
 from conftest import ORDNER
 
-SEITEN = ["index.html", "en.html", "datenschutz.html", "admin.html"]
+SEITEN = ["index.html", "en.html", "es.html", "datenschutz.html", "admin.html"]
 
 # Jeder Dienst, mit dem die Website im Browser spricht, muss hier stehen
 # UND in der Datenschutzerklärung erwähnt werden.
@@ -109,7 +109,7 @@ def test_bilder_haben_beschreibung_und_sprache_ist_gesetzt(seite):
     """Wichtig für Screenreader: jedes Bild braucht einen alt-Text, jede Seite eine Sprache."""
     p = lesen(seite)
     assert p.ohne_alt == [], f"Bilder ohne alt-Text in {seite}: {p.ohne_alt}"
-    assert p.lang in ("de", "en"), f"{seite} hat keine Sprache im <html>-Tag"
+    assert p.lang in ("de", "en", "es"), f"{seite} hat keine Sprache im <html>-Tag"
 
 
 @pytest.mark.parametrize("seite", SEITEN)
@@ -163,7 +163,7 @@ def test_datenbank_gaeste_duerfen_nur_bewerten():
 def test_kommentar_laenge_passt_zur_datenbank():
     """Das Textfeld für Kommentare darf nicht mehr Zeichen erlauben als die Datenbank speichert."""
     grenze = int(re.search(r"char_length\(kommentar\) <= (\d+)", sql("supabase-einrichtung.sql")).group(1))
-    for seite in ("index.html", "en.html"):
+    for seite in ("index.html", "en.html", "es.html"):
         html = (ORDNER / seite).read_text(encoding="utf-8")
         felder = re.findall(r'<textarea name="kommentar" maxlength="(\d+)"', html)
         assert felder and all(int(f) <= grenze for f in felder), seite

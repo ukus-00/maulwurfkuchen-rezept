@@ -1,21 +1,22 @@
-// Rezept-Chatbot "Maulwurf" (Deutsch) / "Mole" (Englisch).
+// Rezept-Chatbot "Maulwurf" (Deutsch) / "Mole" (Englisch) / "Topo" (Spanisch).
 // Ohne KI und ohne Server: Die Antworten kommen aus faq.json und rezept.json,
 // die bauen.py als window.MAULWURF in index.html schreibt. Fragen verlassen das Gerät nicht.
 (function () {
   var M = window.MAULWURF;
   if (!M) return;
 
-  // Text vereinfachen: klein, ohne Umlaute/Satzzeichen, mit Leerzeichen am Rand,
+  // Text vereinfachen: klein, ohne Umlaute/Akzente/Satzzeichen ("¿Cuánta?" -> "cuanta"), mit Leerzeichen am Rand,
   // damit Stichworte wie "el " nur als ganzes Wort passen.
   function norm(s, rand) {
     s = String(s).toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[–—-]/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/ +/g, " ");
     return rand ? " " + s.trim() + " " : s;
   }
   function zahlText(z, sp) {
     var s = String(Math.round(z * 100) / 100);
-    return sp === "de" ? s.replace(".", ",") : s;
+    return sp === "en" ? s : s.replace(".", ",");
   }
   function runden(z) {
     if (z >= 20) return Math.max(5, Math.round(z / 5) * 5);
@@ -23,7 +24,7 @@
     return Math.max(0.25, Math.round(z * 4) / 4);
   }
   function skaliere(zeile, f, sp) {
-    if (/prise|pinch/i.test(zeile)) return zeile; // eine Prise bleibt eine Prise
+    if (/prise|pinch|pizca/i.test(zeile)) return zeile; // eine Prise bleibt eine Prise
     return zeile.replace(/\d+(?:[.,]\d+)?/g, function (zahl) {
       return zahlText(runden(Number(zahl.replace(",", ".")) * f), sp);
     });
@@ -41,19 +42,19 @@
 
   // Formgröße oder Faktor aus der Frage lesen.
   function faktor(f) {
-    var m = f.match(/(\d+(?:[.,]\d+)?) ?(?:cm|zentimeter|er )/);
+    var m = f.match(/(\d+(?:[.,]\d+)?) ?(?:cm|zentimeter|centimetro|er )/);
     if (m) {
       var d = Number(m[1].replace(",", "."));
       if (d >= 10 && d <= 40) return { f: Math.pow(d / 26, 2), form: d };
     }
-    m = f.match(/(\d+(?:[.,]\d+)?) ?(?:inch|inches|zoll|in )/);
+    m = f.match(/(\d+(?:[.,]\d+)?) ?(?:inch|inches|zoll|pulgada|in )/);
     if (m) {
       var cm = Number(m[1].replace(",", ".")) * 2.54;
       if (cm >= 10 && cm <= 40) return { f: Math.pow(cm / 26, 2), form: Math.round(cm) };
     }
-    if (/ (halbe|halben|halber|haelfte|half) /.test(f)) return { f: 0.5, art: "halb" };
-    if (/ (doppelte|doppelten|doppelt|verdoppeln|zweifache|double|twice) /.test(f)) return { f: 2, art: "doppelt" };
-    if (/ (dreifache|dreifach|triple) /.test(f)) return { f: 3, art: "mal" };
+    if (/ (halbe|halben|halber|haelfte|half|mitad|media receta) /.test(f)) return { f: 0.5, art: "halb" };
+    if (/ (doppelte|doppelten|doppelt|verdoppeln|zweifache|double|twice|doble|duplicar) /.test(f)) return { f: 2, art: "doppelt" };
+    if (/ (dreifache|dreifach|triple|triplicar) /.test(f)) return { f: 3, art: "mal" };
     return null;
   }
 

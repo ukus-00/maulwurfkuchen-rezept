@@ -8,7 +8,7 @@ create table if not exists public.highscores (
   erstellt_am timestamptz not null default now(),
   name        text not null check (char_length(btrim(name)) between 1 and 20),
   punkte      smallint not null check (punkte between 0 and 200),
-  sprache     text check (sprache in ('de', 'en'))
+  sprache     text check (sprache in ('de', 'en', 'es'))
 );
 
 -- 2. Sicherheit: Row Level Security einschalten.

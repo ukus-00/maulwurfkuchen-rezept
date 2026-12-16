@@ -61,9 +61,9 @@ DEUTSCH = {"Munich": "München", "Vienna": "Wien", "Genève": "Genf", "Cologne":
            "Lucerne": "Luzern", "Neuchâtel": "Neuenburg", "Fribourg": "Freiburg im Üechtland", "Sion": "Sitten",
            "Biel/Bienne": "Biel"}
 # Andere Schreibweisen, die beim Eintippen auch gefunden werden sollen (Englisch, Französisch …)
-ANDERE = {"München": ["Munich"], "Wien": ["Vienna"], "Köln": ["Cologne"], "Nürnberg": ["Nuremberg"],
-          "Genf": ["Geneva", "Genève"], "Luzern": ["Lucerne"], "Hannover": ["Hanover"], "Braunschweig": ["Brunswick"],
-          "Biel": ["Bienne"], "Neuenburg": ["Neuchâtel"],
+ANDERE = {"München": ["Munich", "Múnich"], "Wien": ["Vienna", "Viena"], "Köln": ["Cologne", "Colonia"], "Nürnberg": ["Nuremberg", "Núremberg"],
+          "Genf": ["Geneva", "Genève", "Ginebra"], "Luzern": ["Lucerne", "Lucerna"], "Hannover": ["Hanover", "Hanóver"], "Braunschweig": ["Brunswick"],
+          "Biel": ["Bienne"], "Neuenburg": ["Neuchâtel"], "Bern": ["Berna"], "Basel": ["Basilea"], "Frankfurt am Main": ["Fráncfort"],
           "Lisbon (PT)": ["Lissabon", "Lisboa"], "Sevilla (ES)": ["Seville"], "Zaragoza (ES)": ["Saragossa"]}
 
 

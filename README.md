@@ -4,12 +4,12 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 
 - Inhalt ändern: `rezept.json` bearbeiten
 - Datenschutzerklärung: Texte und Angaben zum Verantwortlichen (Name, E-Mail) in `rechtliches.json`, daraus entsteht `datenschutz.html`. Wer einen neuen Dienst einbaut, ergänzt ihn dort.
-- Neu bauen: `python3 werkzeuge/bauen.py` (erzeugt `index.html`, `datenschutz.html`, `rezept.pdf`, `recipe-en.pdf`, `qr-code.png`), danach `python3 werkzeuge/aushang.py` (A4-Aushang)
+- Neu bauen: `python3 werkzeuge/bauen.py` (erzeugt `index.html`, `en.html`, `es.html`, `datenschutz.html`, `rezept.pdf`, `recipe-en.pdf`, `receta-es.pdf`, `qr-code.png`), danach `python3 werkzeuge/aushang.py` (A4-Aushang)
 - Website: https://maulwurfcake.de/
 - Design (Kochbuch-Stil): Farben und Schriften in `style.css`, Schriften Playfair Display und Inter liegen selbst gehostet in `schriften/` (SIL Open Font License, keine Verbindung zu Google). Drucken und Kochmodus (Bildschirm bleibt an) in `kochhilfe.js`.
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
-- Rezept-Chatbot „Maulwurf“ (EN: „Mole“), beantwortet Fragen zum Rezept ohne KI und kostenlos aus `faq.json` und `rezept.json`: Logik in `maulwurf.js`, Anleitung in `werkzeuge/maulwurf-chat.md`
+- Rezept-Chatbot „Maulwurf“ (EN: „Mole“, ES: „Topo“), beantwortet Fragen zum Rezept ohne KI und kostenlos aus `faq.json` und `rezept.json`: Logik in `maulwurf.js`, Anleitung in `werkzeuge/maulwurf-chat.md`
 - Mail an Nico bei neuer Bewertung: Edge Function in `supabase/functions/neue-bewertung/`, Einrichtung in `werkzeuge/mail-bei-bewertung.md`
 
 ## Tests
@@ -23,11 +23,18 @@ python3 -m pytest tests
 
 Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Actions“). `bauen.py` hängt an eigene CSS-, JavaScript- und Kartendateien eine Versionsnummer (`spiel.js?v=1a2b3c4d`), damit Browser nach einem Update nicht die alten Dateien aus ihrem Speicher nehmen. Schlägt `test_index_html_ist_aktuell` fehl, wurde `rezept.json` geändert, ohne `python3 werkzeuge/bauen.py` laufen zu lassen.
 
+## Sprachen (Deutsch, Englisch, Spanisch)
+
+- Umschalter DE / EN / ES oben rechts. Die Wahl merkt sich der Browser; beim ersten Besuch entscheidet die Sprache des Geräts (Deutsch und Spanisch, sonst Englisch).
+- Alle Texte stehen je Sprache in `rezept.json`, `faq.json` (Chatbot) und `rechtliches.json` (Datenschutzerklärung) unter `de`, `en` und `es`. Welche Sprachen gebaut werden, steht oben in `werkzeuge/bauen.py` (`SPRACHEN`).
+- Spanisch in der Datenbank: Wurden die Supabase-Tabellen vor der spanischen Version angelegt, einmalig `werkzeuge/supabase-spanisch.sql` im „SQL Editor“ ausführen. Sonst schlagen Bewertungen, Bestenliste und Nachbacker-Karte auf Spanisch fehl.
+- Die Datenschutzerklärung auf Englisch und Spanisch ist eine Übersetzung, verbindlich ist die deutsche Fassung.
+
 ## Portionsrechner, Einkaufsliste und Vorschau beim Teilen
 
 - Backformen, Texte und Einzahl/Mehrzahl (z. B. „Ei“/„Eier“) stehen in `rezept.json` unter `rechner`, die Logik in `rechner.js`, das Aussehen in `rechner.css`.
-- `bauen.py` erzeugt neben `index.html` auch `en.html`: gleiche Seite, startet auf Englisch und hat eine englische Vorschau beim Teilen. Englische Links also als https://maulwurfcake.de/en.html teilen.
-- Texte der Vorschau stehen in `rezept.json` unter `teilen`. Die Vorschaubilder (`fotos/teilen-de.jpg`, `fotos/teilen-en.jpg`) neu erzeugen mit `python3 werkzeuge/teilen_bilder.py`.
+- `bauen.py` erzeugt neben `index.html` auch `en.html` und `es.html`: gleiche Seite, startet auf Englisch bzw. Spanisch und hat eine passende Vorschau beim Teilen. Englische Links also als https://maulwurfcake.de/en.html teilen, spanische als https://maulwurfcake.de/es.html.
+- Texte der Vorschau stehen in `rezept.json` unter `teilen`. Die Vorschaubilder (`fotos/teilen-de.jpg`, `fotos/teilen-en.jpg`, `fotos/teilen-es.jpg`) neu erzeugen mit `python3 werkzeuge/teilen_bilder.py`.
 
 ## Krümel-Jagd (Hau den Maulwurf) mit Bestenliste
 

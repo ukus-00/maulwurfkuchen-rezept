@@ -204,5 +204,106 @@
       ]
     },
     "mehr_link": "More in the privacy policy"
+  },
+  "es": {
+    "zurueck": "← Volver a la receta",
+    "datenschutz_link": "Privacidad",
+    "stand": "Última actualización: diciembre de 2026. Esta traducción es solo orientativa; la versión vinculante es la alemana.",
+    "platzhalter": "[por completar]",
+    "datenschutz": {
+      "titel": "Política de privacidad",
+      "abschnitte": [
+        {
+          "titel": "1. Protección de datos",
+          "text": [
+            "Proteger tus datos personales es importante para mí. Esta web es una página de recetas privada y sin ánimo de lucro. No usa cookies, ni publicidad, ni cuentas de usuario para las visitas. Esta política se basa en el Reglamento General de Protección de Datos (RGPD) y en la legislación alemana de protección de datos.",
+            "Ten en cuenta que la transmisión de datos por internet, por ejemplo por correo electrónico, puede tener fallos de seguridad. No es posible una protección completa frente al acceso de terceros. La página se entrega cifrada mediante HTTPS."
+          ]
+        },
+        {
+          "titel": "2. Responsable",
+          "text": [
+            "El responsable del tratamiento de datos en esta web es:",
+            "{name}",
+            "Correo electrónico: {email}"
+          ]
+        },
+        {
+          "titel": "3. Datos personales",
+          "text": [
+            "Puedes visitar esta web sin dar ningún dato sobre ti. Los datos personales solo se tratan en la medida necesaria para entregar la página o cuando los facilitas voluntariamente, por ejemplo en una valoración, un mensaje para Nico, una entrada en la clasificación de la Caza de Migas o un lugar en el mapa de reposteros. En los apartados siguientes se describe exactamente de qué datos se trata.",
+            "Los datos solo se conservan el tiempo necesario para cada finalidad. No se venden ni se usan con fines publicitarios. Solo se comunican a autoridades cuando existe una obligación legal."
+          ]
+        },
+        {
+          "titel": "4. Alojamiento en GitHub Pages",
+          "text": [
+            "La web está alojada en GitHub Pages, un servicio de GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, EE. UU. Al abrir la página, GitHub trata los datos técnicamente necesarios, en particular tu dirección IP, la fecha y la hora, el archivo solicitado, la página de procedencia, y tu navegador y sistema operativo. Esto es necesario para entregar la página y protegerla frente a abusos.",
+            "La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Mi interés legítimo es ofrecer la web de forma segura y fiable. En este proceso pueden transferirse datos a EE. UU. GitHub está certificado conforme al Marco de Privacidad de Datos UE-EE. UU., amparado por una decisión de adecuación de la Comisión Europea (art. 45 del RGPD).",
+            "Más información: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          ]
+        },
+        {
+          "titel": "5. Estadísticas de visitas con GoatCounter",
+          "text": [
+            "Para saber con qué frecuencia se visita la página, cuántas veces se descarga el PDF y cuántas estrellas se dan, uso GoatCounter. GoatCounter lo gestiona Martin Tournoij en Irlanda; sus servidores los opera Hetzner Online GmbH en Alemania y Finlandia. Para ello, la página carga un pequeño script desde gc.zgo.at.",
+            "GoatCounter no usa cookies ni guarda nada en tu dispositivo. Tu dirección IP y la identificación de tu navegador solo se usan brevemente en memoria (como máximo 8 horas) para crear un identificador aleatorio, de modo que las visitas repetidas no se cuenten dos veces. Solo se guardan de forma permanente cifras agregadas, como las páginas vistas, el navegador, el sistema operativo, el ancho de pantalla, el idioma, el país y la página de procedencia. La dirección IP en sí no se guarda.",
+            "La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Mi interés legítimo es una medición de audiencia sencilla y respetuosa con la privacidad. Más información: https://www.goatcounter.com/privacy"
+          ]
+        },
+        {
+          "titel": "6. Valoraciones con estrellas",
+          "text": [
+            "Cuando valoras la tarta, el número de estrellas, tu comentario opcional, el idioma de la página y la hora se guardan en una base de datos de Supabase (Supabase, Inc., EE. UU.). No se te pide el nombre, así que, por favor, no incluyas tampoco datos personales en el comentario. Públicamente solo se muestran la media y el número de valoraciones. Las valoraciones individuales solo las ve Nico.",
+            "Por cada nueva valoración, Supabase envía a Nico un aviso por correo electrónico con las estrellas, el comentario, el idioma y la hora. Para el envío se usa el servicio Resend (Resend, EE. UU.).",
+            "La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Mi interés legítimo es recibir opiniones sobre la tarta. Cuando se transfieren datos a EE. UU., en el caso de Supabase se basan en las cláusulas contractuales tipo de la UE (art. 46 del RGPD) de su contrato de encargo de tratamiento; Resend está certificado conforme al Marco de Privacidad de Datos UE-EE. UU. (art. 45 del RGPD). Las valoraciones se conservan hasta que Nico las borra y, como muy tarde, hasta que la web se desconecta.",
+            "Más información: https://supabase.com/privacy y https://resend.com/legal/privacy-policy"
+          ]
+        },
+        {
+          "titel": "7. Mensaje para Nico",
+          "text": [
+            "Con el formulario «Mensaje para Nico» puedes enviarle un mensaje corto si quieres. Tu nombre (vale un apodo) y tu mensaje se reenvían a Nico por correo electrónico a través del servicio Web3Forms (Web3Creative, India) y no se publican. Web3Forms usa, entre otros, servidores de Amazon Web Services, Cloudflare y Hetzner y, según su propia información, conserva los envíos hasta tres años.",
+            "La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Mi interés legítimo es recibir tu mensaje y poder responderte. Las transferencias a países fuera de la UE se basan en las cláusulas contractuales tipo de la UE (art. 46 del RGPD), que Web3Forms ofrece en su contrato de encargo de tratamiento. Nico borra los mensajes cuando ya no los necesita.",
+            "Más información: https://web3forms.com/privacy"
+          ]
+        },
+        {
+          "titel": "8. Chatbot de la receta «Topo»",
+          "text": [
+            "El chatbot «Topo» de la página de la receta responde a preguntas frecuentes sobre la receta directamente en tu navegador. Tus preguntas no se envían a ningún sitio ni se guardan. GoatCounter solo cuenta de forma anónima cuántas preguntas se hicieron y cuántas no supo responder el chatbot, nunca el texto de las preguntas (ver el apartado «Estadísticas de visitas con GoatCounter»)."
+          ]
+        },
+        {
+          "titel": "9. Caza de Migas y clasificación",
+          "text": [
+            "En la página de la receta puedes jugar al pequeño juego «Caza de Migas». El juego en sí funciona solo en tu navegador. Si después decides apuntarte en la clasificación, el nombre que escribas, tu puntuación, el idioma de la página y la hora se guardan en la base de datos de Supabase (Supabase, Inc., EE. UU.). Los nombres y puntuaciones de las mejores entradas los ve cualquiera que visite la página, así que puedes usar un apodo en lugar de tu nombre completo.",
+            "La base jurídica es tu consentimiento (art. 6, apdo. 1, letra a) del RGPD), que das al enviar tu entrada. Puedes retirarlo en cualquier momento y Nico borrará tu entrada; basta con enviarle un mensaje. Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE del contrato de encargo de tratamiento de Supabase (art. 46 del RGPD). Las entradas se conservan hasta que Nico las borra y, como muy tarde, hasta que la web se desconecta."
+          ]
+        },
+        {
+          "titel": "10. Mapa de reposteros",
+          "text": [
+            "La página de la receta tiene un mapa en el que puedes añadir el lugar donde hiciste la tarta topo. El mapa y la lista de lugares forman parte de esta web. No se carga ningún servicio de mapas (como Google Maps u OpenStreetMap), así que tu dirección IP no llega a ningún otro proveedor.",
+            "Si decides añadir un lugar, el lugar, el idioma de la página y la hora se guardan en la base de datos de Supabase (Supabase, Inc., EE. UU.). No se guarda ningún nombre. Públicamente solo se muestra cuántas veces se ha hecho la tarta en cada lugar. Si vives en un pueblo pequeño, puedes elegir la ciudad grande más cercana.",
+            "La base jurídica es tu consentimiento (art. 6, apdo. 1, letra a) del RGPD), que das al enviar el lugar. Puedes retirarlo en cualquier momento y Nico borrará tu entrada; basta con enviarle un mensaje con el lugar y, más o menos, cuándo lo añadiste. Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE del contrato de encargo de tratamiento de Supabase (art. 46 del RGPD). Las entradas se conservan hasta que Nico las borra y, como muy tarde, hasta que la web se desconecta."
+          ]
+        },
+        {
+          "titel": "11. Almacenamiento en tu navegador",
+          "text": [
+            "La página recuerda en el almacenamiento de tu navegador (localStorage) qué idioma y diseño elegiste, si las virutas de chocolate están activadas, si ya has valorado, qué molde y cantidad pusiste en la calculadora de raciones y qué ingredientes marcaste. Si juegas a la Caza de Migas, se añaden tu récord y el último nombre que escribiste, así como el lugar que añadiste al mapa de reposteros. Todo esto se queda en tu dispositivo y no se transmite. Es necesario para que la página funcione como la configuraste (§ 25, apdo. 2, n.º 2 de la TDDDG alemana). Puedes borrarlo en cualquier momento en los ajustes de tu navegador."
+          ]
+        },
+        {
+          "titel": "12. Derecho de acceso y otros derechos",
+          "text": [
+            "Tienes derecho de acceso (art. 15 del RGPD), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18) y portabilidad de los datos (art. 20). Puedes oponerte en cualquier momento al tratamiento basado en el art. 6, apdo. 1, letra f) del RGPD (art. 21). Basta con escribir a {email}. Sin embargo, como las valoraciones se guardan sin nombre, normalmente no es posible asociar una valoración concreta a una persona.",
+            "También puedes presentar una reclamación ante una autoridad de control de protección de datos, por ejemplo la Comisionada de Berlín para la Protección de Datos y la Libertad de Información: https://www.datenschutz-berlin.de"
+          ]
+        }
+      ]
+    },
+    "mehr_link": "Más información en la política de privacidad"
   }
 }

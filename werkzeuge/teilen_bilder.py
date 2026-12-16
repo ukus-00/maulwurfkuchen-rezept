@@ -1,5 +1,5 @@
 """Erzeugt die Vorschaubilder für geteilte Links (WhatsApp, Signal, Facebook, X …):
-fotos/teilen-de.jpg und fotos/teilen-en.jpg, je 1200 × 630 Pixel.
+fotos/teilen-de.jpg, fotos/teilen-en.jpg und fotos/teilen-es.jpg, je 1200 × 630 Pixel.
 
 Nur nötig, wenn sich das Foto oder der Titel ändert.
 Aufruf im Hauptordner:  python3 werkzeuge/teilen_bilder.py
@@ -33,7 +33,7 @@ logo = Image.open(ORDNER / "kaos-logo.png").convert("RGBA").resize((110, 110), I
 maske = Image.new("L", logo.size, 0)
 ImageDraw.Draw(maske).ellipse((0, 0, *logo.size), fill=255)
 
-for sp in ("de", "en"):
+for sp in ("de", "en", "es"):
     t = r[sp]
     bild = Image.new("RGB", (B, H), GRUEN)
     bild.paste(foto, (B - H, 0))

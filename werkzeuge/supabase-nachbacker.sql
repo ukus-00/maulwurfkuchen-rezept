@@ -7,7 +7,7 @@ create table if not exists public.nachbacker (
   id          bigint generated always as identity primary key,
   erstellt_am timestamptz not null default now(),
   stadt       text not null check (char_length(btrim(stadt)) between 2 and 80),
-  sprache     text check (sprache in ('de', 'en'))
+  sprache     text check (sprache in ('de', 'en', 'es'))
 );
 
 -- 2. Sicherheit: Row Level Security einschalten.

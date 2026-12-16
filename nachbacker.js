@@ -154,7 +154,7 @@
       var stadt = finde(feld.value);
       if (!stadt) { status.textContent = t.unbekannt; return; }
       knopf.disabled = true; status.textContent = "";
-      db("nachbacker", { stadt: stadt, sprache: document.documentElement.lang === "en" ? "en" : "de" }, "return=minimal")
+      db("nachbacker", { stadt: stadt, sprache: /^(en|es)$/.test(document.documentElement.lang) ? document.documentElement.lang : "de" }, "return=minimal")
         .then(function () {
           merke("nachgebacken", stadt);
           eingetragen(stadt, true);

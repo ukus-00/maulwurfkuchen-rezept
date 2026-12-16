@@ -1,5 +1,5 @@
-"""Baut aus rezept.json die zweisprachige Website (index.html), die PDFs
-(rezept.pdf auf Deutsch, recipe-en.pdf auf Englisch) und den QR-Code,
+"""Baut aus rezept.json die dreisprachige Website (index.html, en.html, es.html), die PDFs
+(rezept.pdf auf Deutsch, recipe-en.pdf auf Englisch, receta-es.pdf auf Spanisch) und den QR-Code,
 aus rechtliches.json die Datenschutzerklärung (datenschutz.html).
 
 Aufruf im Hauptordner:  python3 werkzeuge/bauen.py
@@ -22,7 +22,13 @@ ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
 rl = json.loads((ORDNER / "rechtliches.json").read_text(encoding="utf-8"))
 e = html.escape
-PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
+# Sprachen der Website. Für jede Sprache gibt es in rezept.json, faq.json und rechtliches.json einen eigenen Block.
+SPRACHEN = ("de", "en", "es")
+# Eigene Seite je Sprache: gleicher Inhalt, startet aber in dieser Sprache und hat eine passende Vorschau beim Teilen.
+SEITE = {"de": "", "en": "en.html", "es": "es.html"}
+LOCALE = {"de": "de_DE", "en": "en_GB", "es": "es_ES"}
+PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf"),
+       "es": ("receta-es.pdf", "Receta-Tarta-Topo.pdf")}
 gc = r.get("goatcounter_code", "").strip()
 
 
@@ -91,7 +97,7 @@ def rechner_html(sp):
 
 def einkauf_knoepfe(sp):
     t = RECHNER[sp]
-    link = r["website_url"] + ("" if sp == "de" else "en.html")
+    link = r["website_url"] + SEITE[sp]
     return (f'<p class="einkauf-tipp">{e(t["abhaken"])}</p>'
             f'<div class="einkauf-knoepfe"><a class="knopf whatsapp" href="https://wa.me/" target="_blank" rel="noopener" '
             f'data-titel="{e(t["liste_titel"].replace("{titel}", r[sp]["titel"]))}" data-rezept="{e(t["liste_rezept"])}" data-link="{e(link)}" '
@@ -102,22 +108,20 @@ def einkauf_knoepfe(sp):
 # ---------- Vorschau beim Teilen (Open Graph / Twitter) ----------
 def teilen_meta(sp):
     t, url = r["teilen"], r["website_url"]
-    seite_url = url + ("" if sp == "de" else "en.html")
+    seite_url = url + SEITE[sp]
     titel, text, bild, alt = r[sp]["titel"], t[sp]["beschreibung"], url + t["bild_" + sp], t[sp]["bild_alt"]
-    andere = {"de": "en_GB", "en": "de_DE"}[sp]
     zeilen = [
         f'<meta name="description" content="{e(text)}">',
         f'<link rel="canonical" href="{seite_url}">',
-        f'<link rel="alternate" hreflang="de" href="{url}">',
-        f'<link rel="alternate" hreflang="en" href="{url}en.html">',
+        *(f'<link rel="alternate" hreflang="{x}" href="{url}{SEITE[x]}">' for x in SPRACHEN),
         f'<link rel="alternate" hreflang="x-default" href="{url}">',
         '<meta property="og:type" content="article">',
         f'<meta property="og:site_name" content="{e(url.split("//")[1].strip("/"))}">',
         f'<meta property="og:title" content="{e(titel)}">',
         f'<meta property="og:description" content="{e(text)}">',
         f'<meta property="og:url" content="{seite_url}">',
-        f'<meta property="og:locale" content="{"de_DE" if sp == "de" else "en_GB"}">',
-        f'<meta property="og:locale:alternate" content="{andere}">',
+        f'<meta property="og:locale" content="{LOCALE[sp]}">',
+        *(f'<meta property="og:locale:alternate" content="{LOCALE[x]}">' for x in SPRACHEN if x != sp),
         f'<meta property="og:image" content="{bild}">',
         '<meta property="og:image:type" content="image/jpeg">',
         '<meta property="og:image:width" content="1200">',
@@ -376,6 +380,8 @@ def rezept_schema():
     return f'<script type="application/ld+json">\n{text}\n</script>'
 
 
+sprach_knoepfe = "".join(f'<button type="button" data-wahl="{sp}">{sp.upper()}</button>' for sp in SPRACHEN)
+
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
 gb_element = '<script src="nachrichten-schluessel.js"></script>\n<script src="supabase-einstellungen.js"></script>'
@@ -384,7 +390,7 @@ gb_element = '<script src="nachrichten-schluessel.js"></script>\n<script src="su
 faq = json.loads((ORDNER / "faq.json").read_text(encoding="utf-8"))
 maulwurf_daten = json.dumps({
     "faq": faq["eintraege"], "texte": faq["texte"], "woerter": faq["woerter"],
-    "zutaten": {sp: r[sp]["zutaten"] for sp in ("de", "en")},
+    "zutaten": {sp: r[sp]["zutaten"] for sp in SPRACHEN},
 }, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 chat_element = f'<script>window.MAULWURF = {maulwurf_daten};</script>\n<script src="maulwurf.js"></script>'
 
@@ -393,7 +399,7 @@ seite = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(r["de"]["titel"])} · {e(r["en"]["titel"])}</title>
+<title>{" · ".join(e(r[sp]["titel"]) for sp in SPRACHEN)}</title>
 <meta name="theme-color" content="#FAF8F5">
 <link rel="preload" href="schriften/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schriften/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -414,23 +420,22 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   <nav class="umschalter design" aria-label="Design / Theme">
     <button type="button" data-design="system" title="System" aria-label="Design: System">🖥️</button><button type="button" data-design="light" title="Hell / Light" aria-label="Design: Hell / Light">☀️</button><button type="button" data-design="dark" title="Dunkel / Dark" aria-label="Design: Dunkel / Dark">🌙</button>
   </nav>
-  <nav class="umschalter" aria-label="Sprache / Language">
-    <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
+  <nav class="umschalter" aria-label="Sprache / Language / Idioma">
+    {sprach_knoepfe}
   </nav>
   <div class="umschalter streusel" hidden>
     <button type="button" aria-pressed="false" title="Schokostreusel an/aus · Chocolate sprinkles on/off" aria-label="Schokostreusel / Chocolate sprinkles">🍫</button>
   </div>
 </div>
-{block("de")}
-{block("en")}
-{gb_element}
+{"".join(block(sp) + chr(10) for sp in SPRACHEN)}{gb_element}
 <script src="rechner.js"></script>
 <script src="spiel.js"></script>
 <script src="nachbacker.js"></script>
 {chat_element}
 <script>
-// Sprachumschalter: zeigt Deutsch oder Englisch und merkt sich die Wahl.
+// Sprachumschalter: zeigt Deutsch, Englisch oder Spanisch und merkt sich die Wahl.
 (function () {{
+  var SPRACHEN = {json.dumps(list(SPRACHEN))};
   function zeige(sp) {{
     document.querySelectorAll(".sprache").forEach(function (el) {{ el.hidden = el.dataset.sprache !== sp; }});
     document.querySelectorAll("[data-wahl]").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
@@ -488,7 +493,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
       var x = rows && rows[0] ? rows[0] : {{ anzahl: 0, durchschnitt: null }};
       var anzahl = Number(x.anzahl) || 0;
       document.querySelectorAll(".schnitt").forEach(function (el) {{
-        var d = Number(x.durchschnitt || 0).toLocaleString(el.dataset.lang === "de" ? "de-DE" : "en-GB", {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }});
+        var d = Number(x.durchschnitt || 0).toLocaleString({{ de: "de-DE", es: "es-ES" }}[el.dataset.lang] || "en-GB", {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }});
         el.textContent = anzahl === 0 ? el.dataset.leer : (anzahl === 1 ? el.dataset.eins : el.dataset.text).replace("{{d}}", d).replace("{{n}}", anzahl);
       }});
     }}).catch(function () {{}});
@@ -553,8 +558,11 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   design(gemerktesDesign);
   var gemerkt = null;
   try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
-  var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
-  // en.html startet immer auf Englisch (für geteilte englische Links).
+  // Browsersprache: Deutsch und Spanisch, alles andere auf Englisch.
+  var browser = (navigator.language || "de").toLowerCase().slice(0, 2);
+  if (SPRACHEN.indexOf(browser) === -1) browser = "en";
+  if (SPRACHEN.indexOf(gemerkt) === -1) gemerkt = null;
+  // en.html und es.html starten immer in ihrer Sprache (für geteilte Links).
   zeige(document.documentElement.dataset.start || gemerkt || browser);
 }})();
 </script>
@@ -584,7 +592,7 @@ def ohne_umbruch(text):
 
 def rechtsseite(art):
     bloecke = ""
-    for sp in ("de", "en"):
+    for sp in SPRACHEN:
         t = rl[sp]
         abschnitte = "".join(
             f'<section class="karte"><h2>{ohne_umbruch(e(x["titel"]))}</h2>' + "".join(absatz(p, sp) for p in x["text"]) + "</section>"
@@ -609,7 +617,7 @@ def rechtsseite(art):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(rl["de"][art]["titel"])} · {e(rl["en"][art]["titel"])}</title>
+<title>{" · ".join(e(rl[sp][art]["titel"]) for sp in SPRACHEN)}</title>
 <link rel="stylesheet" href="style.css">
 <script>
 try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; }} catch (e) {{}}
@@ -617,13 +625,14 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 </head>
 <body>
 <div class="leiste">
-  <nav class="umschalter" aria-label="Sprache / Language">
-    <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
+  <nav class="umschalter" aria-label="Sprache / Language / Idioma">
+    {sprach_knoepfe}
   </nav>
 </div>
 {bloecke}<script>
 // Sprachumschalter wie auf der Rezeptseite, mit derselben gemerkten Wahl.
 (function () {{
+  var SPRACHEN = {json.dumps(list(SPRACHEN))};
   function zeige(sp) {{
     document.querySelectorAll(".sprache").forEach(function (el) {{ el.hidden = el.dataset.sprache !== sp; }});
     document.querySelectorAll("[data-wahl]").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
@@ -635,7 +644,9 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   }});
   var gemerkt = null;
   try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
-  var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  var browser = (navigator.language || "de").toLowerCase().slice(0, 2);
+  if (SPRACHEN.indexOf(browser) === -1) browser = "en";
+  if (SPRACHEN.indexOf(gemerkt) === -1) gemerkt = null;
   zeige(gemerkt || browser);
 }})();
 </script>
@@ -672,14 +683,15 @@ for sp, (datei, _) in PDF.items():
     SimpleDocTemplate(str(ORDNER / datei), pagesize=A4, title=t["titel"],
                       leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm).build(inhalt)
 
-# ---------- Englische Seite (en.html) ----------
-# Gleicher Inhalt wie index.html, aber mit englischer Vorschau beim Teilen und Start auf Englisch.
-en_seite = seite.replace('<html lang="de">', '<html lang="en" data-start="en">', 1).replace(teilen_meta("de"), teilen_meta("en"), 1)
-(ORDNER / "en.html").write_text(en_seite, encoding="utf-8")
+# ---------- Seiten für die anderen Sprachen (en.html, es.html) ----------
+# Gleicher Inhalt wie index.html, aber mit Vorschau beim Teilen in der jeweiligen Sprache und Start in dieser Sprache.
+for sp in SPRACHEN[1:]:
+    andere = seite.replace('<html lang="de">', f'<html lang="{sp}" data-start="{sp}">', 1).replace(teilen_meta("de"), teilen_meta(sp), 1)
+    (ORDNER / SEITE[sp]).write_text(andere, encoding="utf-8")
 
 # ---------- QR-Code ----------
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=4)
 qr.add_data(r["website_url"])
 qr.make(fit=True)
 qr.make_image(fill_color="black", back_color="white").save(ORDNER / "qr-code.png")
-print("Fertig: index.html, datenschutz.html, rezept.pdf, recipe-en.pdf, qr-code.png")
+print("Fertig: index.html, en.html, es.html, datenschutz.html, rezept.pdf, recipe-en.pdf, receta-es.pdf, qr-code.png")

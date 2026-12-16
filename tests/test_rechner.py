@@ -162,7 +162,7 @@ def meta(datei):
     return p
 
 
-@pytest.mark.parametrize("datei,sp,url", [("index.html", "de", ""), ("en.html", "en", "en.html")])
+@pytest.mark.parametrize("datei,sp,url", [("index.html", "de", ""), ("en.html", "en", "en.html"), ("es.html", "es", "es.html")])
 def test_vorschau_tags(datei, sp, url, rezept):
     m = meta(datei)
     w = m.werte
@@ -173,10 +173,10 @@ def test_vorschau_tags(datei, sp, url, rezept):
     assert w["og:url"] == w["canonical"] == basis + url
     assert w["og:image"] == w["twitter:image"] == basis + rezept["teilen"]["bild_" + sp]
     assert w["twitter:card"] == "summary_large_image"
-    assert w["og:locale"] == {"de": "de_DE", "en": "en_GB"}[sp]
+    assert w["og:locale"] == {"de": "de_DE", "en": "en_GB", "es": "es_ES"}[sp]
 
 
-@pytest.mark.parametrize("sp", ["de", "en"])
+@pytest.mark.parametrize("sp", ["de", "en", "es"])
 def test_vorschaubild_hat_richtiges_format(sp, rezept):
     bild = Image.open(ORDNER / rezept["teilen"]["bild_" + sp])
     assert bild.size == (1200, 630)
@@ -191,13 +191,31 @@ def test_englische_seite_startet_auf_englisch(page, server, netz):
     assert fehler == []
 
 
+def test_spanische_seite_startet_auf_spanisch(page, server, netz):
+    fehler = oeffnen(page, server, netz, "es.html")
+    expect(page.locator('.sprache[data-sprache="es"]')).to_be_visible()
+    expect(de(page)).to_be_hidden()
+    expect(en(page)).to_be_hidden()
+    assert fehler == []
+
+
+def test_spanische_einkaufsliste(page, server, netz, rezept):
+    oeffnen(page, server, netz, "es.html")
+    es = page.locator('.sprache[data-sprache="es"]')
+    text = whatsapp_text(page, es)
+    assert text.startswith("🛒 Lista de la compra: " + rezept["es"]["titel"])
+    assert "3 huevos" in text
+    assert text.endswith("Receta: " + rezept["website_url"] + "es.html")
+
+
 def test_en_html_ist_aktuell(tmp_path):
     kopie = tmp_path / "projekt"
     shutil.copytree(ORDNER, kopie, ignore=shutil.ignore_patterns(".git", "tests", "__pycache__", ".pytest_cache"))
     erg = subprocess.run([sys.executable, str(kopie / "werkzeuge" / "bauen.py")], capture_output=True, text=True, cwd=kopie)
     assert erg.returncode == 0, erg.stderr
-    neu = (kopie / "en.html").read_text(encoding="utf-8")
-    assert neu == (ORDNER / "en.html").read_text(encoding="utf-8"), "en.html ist nicht aktuell: bitte python3 werkzeuge/bauen.py ausführen"
+    for seite in ("en.html", "es.html"):
+        neu = (kopie / seite).read_text(encoding="utf-8")
+        assert neu == (ORDNER / seite).read_text(encoding="utf-8"), f"{seite} ist nicht aktuell: bitte python3 werkzeuge/bauen.py ausführen"
 
 
 def test_menge_verdoppeln_und_vervierfachen(page, server, netz):

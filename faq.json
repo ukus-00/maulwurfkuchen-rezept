@@ -1,5 +1,5 @@
 {
-  "hinweis": "Fragen und Antworten für den Maulwurf (DE) / Mole (EN). Stichworte klein schreiben; passt eines davon in der Frage, kommt die Antwort. Danach python3 werkzeuge/bauen.py ausführen.",
+  "hinweis": "Fragen und Antworten für den Maulwurf (DE) / Mole (EN) / Topo (ES). Stichworte klein schreiben; passt eines davon in der Frage, kommt die Antwort. Danach python3 werkzeuge/bauen.py ausführen.",
   "eintraege": [
     {
       "id": "sahnesteif",
@@ -25,6 +25,16 @@
           "cream stiff"
         ],
         "antwort": "Sahnesteif is a German powder (mostly modified starch and sugar) that keeps whipped cream firm for longer. In English it's called whipped cream stabiliser. The recipe uses 3 packets for 600 g of cream.\n\nTip (not from the recipe): without it, use 1 tsp of cornflour/cornstarch per 200 g of cream, or replace some of the cream with mascarpone."
+      },
+      "es": {
+        "frage": "¿Qué es Sahnesteif?",
+        "stichworte": [
+          "sahnesteif",
+          "estabilizante",
+          "estabilizador",
+          "nata firme"
+        ],
+        "antwort": "Sahnesteif es un polvo alemán (sobre todo almidón modificado y azúcar) que mantiene firme la nata montada durante más tiempo. En español se llama estabilizante para nata. La receta usa 3 sobres para 600 g de nata.\n\nConsejo (no viene en la receta): sin él, usa 1 cucharadita de maicena por cada 200 g de nata, o sustituye parte de la nata por mascarpone."
       }
     },
     {
@@ -52,6 +62,18 @@
           "raspel"
         ],
         "antwort": "Chocolate shavings (German: Schokoraspel) are fine flakes of dark chocolate. You need 2 × 50 g: 50 g for the batter and 50 g for the cream filling.\n\nTip: you can grate or finely chop a bar of dark chocolate yourself. Chocolate sprinkles work in a pinch."
+      },
+      "es": {
+        "frage": "¿Qué son las virutas de chocolate?",
+        "stichworte": [
+          "viruta",
+          "chocolate rallado",
+          "pepitas",
+          "chocolate",
+          "fideos de chocolate",
+          "raspel"
+        ],
+        "antwort": "Las virutas de chocolate (en alemán: Schokoraspel) son escamas finas de chocolate negro. Necesitas 2 × 50 g: 50 g para la masa y 50 g para el relleno de nata.\n\nConsejo: puedes rallar o picar fino una tableta de chocolate negro. Si no tienes, también valen fideos de chocolate."
       }
     },
     {
@@ -72,6 +94,13 @@
           "cacao"
         ],
         "antwort": "Use unsweetened baking cocoa (2–3 tbsp), not drinking chocolate powder, which is too sweet and gives less colour."
+      },
+      "es": {
+        "frage": "¿Qué cacao en polvo uso?",
+        "stichworte": [
+          "cacao"
+        ],
+        "antwort": "Usa cacao puro en polvo sin azúcar (2–3 cucharadas), no cacao soluble para el desayuno: es demasiado dulce y da menos color."
       }
     },
     {
@@ -96,6 +125,15 @@
           "double cream"
         ],
         "antwort": "Use whipping cream with at least 30 % fat (heavy cream in the US, whipping or double cream in the UK). You need 600 g (about 600 ml or 2½ cups) for the filling."
+      },
+      "es": {
+        "frage": "¿Qué tipo de nata?",
+        "stichworte": [
+          "nata",
+          "nata para montar",
+          "crema de leche"
+        ],
+        "antwort": "Usa nata para montar con al menos un 30 % de materia grasa (en Latinoamérica: crema de leche para batir). Para el relleno necesitas 600 g (unos 600 ml)."
       }
     },
     {
@@ -127,6 +165,18 @@
           "abbreviation"
         ],
         "antwort": "tbsp = tablespoon (about 15 ml), tsp = teaspoon (about 5 ml). Use level spoons.\n\nIn the German recipe they're called EL (Esslöffel) and TL (Teelöffel)."
+      },
+      "es": {
+        "frage": "¿Cuánto es una cucharada y una cucharadita?",
+        "stichworte": [
+          "cucharada",
+          "cucharadita",
+          "cuchara",
+          "abreviatura",
+          "cda ",
+          "cdta "
+        ],
+        "antwort": "Una cucharada son unos 15 ml y una cucharadita unos 5 ml. Usa cucharas rasas.\n\nEn la receta alemana se llaman EL (Esslöffel) y TL (Teelöffel)."
       }
     },
     {
@@ -145,6 +195,14 @@
           "vanilla"
         ],
         "antwort": "Vanilla sugar is sugar flavoured with vanilla; a German packet has 8 g. It goes into the cream.\n\nTip (not from the recipe): use 1 tsp sugar plus a few drops of vanilla extract instead."
+      },
+      "es": {
+        "frage": "¿Qué es el azúcar avainillado?",
+        "stichworte": [
+          "vainilla",
+          "avainillado"
+        ],
+        "antwort": "El azúcar avainillado es azúcar aromatizado con vainilla; un sobre alemán tiene 8 g. Va en la nata.\n\nConsejo (no viene en la receta): en su lugar, usa 1 cucharadita de azúcar y unas gotas de extracto de vainilla."
       }
     },
     {
@@ -168,6 +226,16 @@
           "pack "
         ],
         "antwort": "The packets are standard German sizes: cream stabiliser 8 g per packet (3 packets = 24 g), vanilla sugar 8 g."
+      },
+      "es": {
+        "frage": "¿Cuánto trae un sobre?",
+        "stichworte": [
+          "sobre de",
+          "sobres",
+          "paquete",
+          "cuanto trae un sobre"
+        ],
+        "antwort": "Los sobres son de tamaño estándar alemán: estabilizante para nata 8 g por sobre (3 sobres = 24 g) y azúcar avainillado 8 g."
       }
     },
     {
@@ -204,6 +272,21 @@
           "gas"
         ],
         "antwort": "Preheat the oven to 180 °C (350 °F, gas mark 4) or 160 °C with a fan, and bake the base for about 25–30 minutes.\n\nTip: test with a skewer. If it comes out clean, it's done."
+      },
+      "es": {
+        "frage": "¿A qué temperatura y cuánto tiempo se hornea?",
+        "stichworte": [
+          "temperatura",
+          "grados",
+          "horno",
+          "ventilador",
+          "fahrenheit",
+          "celsius",
+          "cuanto tiempo se hornea",
+          "tiempo de horneado",
+          "hornear"
+        ],
+        "antwort": "Precalienta el horno a 180 °C (350 °F) o a 160 °C con ventilador, y hornea la base unos 25–30 minutos.\n\nConsejo: pincha con un palillo. Si sale limpio, está lista."
       }
     },
     {
@@ -231,6 +314,18 @@
           "cold"
         ],
         "antwort": "First let the baked base cool completely before you hollow it out. Then chill the finished cake for at least 30 minutes, longer is fine, until serving."
+      },
+      "es": {
+        "frage": "¿Cuánto tiempo tiene que enfriarse la tarta?",
+        "stichworte": [
+          "enfriar",
+          "nevera",
+          "frigorifico",
+          "refrigera",
+          "frio ",
+          "fria "
+        ],
+        "antwort": "Primero deja que la base horneada se enfríe del todo antes de vaciarla. Después guarda la tarta terminada en la nevera al menos 30 minutos (más tiempo no pasa nada) hasta servirla."
       }
     },
     {
@@ -257,6 +352,18 @@
           "prep time"
         ],
         "antwort": "About 1 h 35 min in total: 35 min prep, about 30 min baking and 30 min chilling. It's an easy recipe."
+      },
+      "es": {
+        "frage": "¿Cuánto tiempo se tarda?",
+        "stichworte": [
+          "cuanto se tarda",
+          "cuanto tiempo se tarda",
+          "cuanto tarda",
+          "tiempo total",
+          "duracion",
+          "tiempo de preparacion"
+        ],
+        "antwort": "Alrededor de 1 h 35 min en total: 35 min de preparación, unos 30 min de horno y 30 min de nevera. Es una receta fácil."
       }
     },
     {
@@ -286,6 +393,18 @@
           "scoop"
         ],
         "antwort": "Use a spoon to hollow out the cooled base about 1 cm deep, leaving a rim of about 2 cm. Crumble the removed pieces in a bowl. They go on top at the end as the \"molehill\"."
+      },
+      "es": {
+        "frage": "¿Cómo se vacía la tarta?",
+        "stichworte": [
+          "vaciar",
+          "vacia",
+          "hueco",
+          "ahuecar",
+          "borde",
+          "miga"
+        ],
+        "antwort": "Con una cuchara, vacía la base ya fría hasta 1 cm de profundidad, dejando un borde de unos 2 cm. Desmenuza en un bol los trozos que saques: al final van por encima como la «topera»."
       }
     },
     {
@@ -304,6 +423,15 @@
           "banana"
         ],
         "antwort": "You need 4 bananas (approx. 450 g). Halve them lengthwise and lay them on the hollowed-out base, then spread the cream over them.\n\nTip: use ripe but still firm bananas."
+      },
+      "es": {
+        "frage": "¿Qué hago con los plátanos?",
+        "stichworte": [
+          "platano",
+          "banana",
+          "banano"
+        ],
+        "antwort": "Necesitas 4 plátanos (aprox. 450 g). Córtalos por la mitad a lo largo y colócalos sobre la base vaciada; luego extiende la nata por encima.\n\nConsejo: usa plátanos maduros pero todavía firmes."
       }
     },
     {
@@ -339,6 +467,24 @@
           "egg free"
         ],
         "antwort": "Based on the ingredients it contains gluten (wheat flour), egg and milk (butter, milk, cream). Chocolate may contain soy or traces of nuts. It is vegetarian, but not vegan.\n\nImportant: I don't know the exact products used. If you have an allergy, please ask Nico directly."
+      },
+      "es": {
+        "frage": "¿Qué alérgenos contiene?",
+        "stichworte": [
+          "alerg",
+          "gluten",
+          "lactosa",
+          "lacteo",
+          "intoleran",
+          "frutos secos",
+          "nueces",
+          "vegano",
+          "vegana",
+          "vegetariano",
+          "vegetariana",
+          "sin huevo"
+        ],
+        "antwort": "Por los ingredientes, contiene gluten (harina de trigo), huevo y leche (mantequilla, leche, nata). El chocolate puede contener soja o trazas de frutos secos. Es vegetariana, pero no vegana.\n\nImportante: no conozco los productos exactos que se usaron. Si tienes alguna alergia, pregunta directamente a Nico."
       }
     },
     {
@@ -373,6 +519,22 @@
           "lactose free"
         ],
         "antwort": "Tips (not from the recipe):\n- Butter: margarine or plant-based butter works 1:1.\n- Milk: any plant milk, e.g. oat milk.\n- Whipping cream: lactose-free cream works the same; plant-based whipping cream often gets less firm.\n- Sahnesteif (cream stabiliser): 1 tsp cornflour/cornstarch per 200 g of cream.\n- Chocolate shavings: chopped dark chocolate.\nI wouldn't replace the eggs or the flour in this recipe."
+      },
+      "es": {
+        "frage": "¿Puedo sustituir ingredientes?",
+        "stichworte": [
+          "sustitu",
+          "reemplaz",
+          "en lugar de",
+          "en vez de",
+          "alternativa",
+          "margarina",
+          "vegetal",
+          "leche de avena",
+          "leche de soja",
+          "sin lactosa"
+        ],
+        "antwort": "Consejos (no vienen en la receta):\n- Mantequilla: margarina o mantequilla vegetal, 1:1.\n- Leche: cualquier bebida vegetal, p. ej. de avena.\n- Nata para montar: la nata sin lactosa funciona igual; la nata vegetal para montar suele quedar menos firme.\n- Sahnesteif (estabilizante para nata): 1 cucharadita de maicena por cada 200 g de nata.\n- Virutas de chocolate: chocolate negro picado.\nYo no sustituiría los huevos ni la harina en esta receta."
       }
     },
     {
@@ -402,6 +564,21 @@
           "days"
         ],
         "antwort": "Tip (not from the recipe): because of the cream and bananas it keeps for about 1–2 days in the fridge. You can bake the base the day before; make the filling on the day. Freezing isn't ideal because of the bananas."
+      },
+      "es": {
+        "frage": "¿Cuánto tiempo se conserva la tarta?",
+        "stichworte": [
+          "conserva",
+          "guardar",
+          "aguanta",
+          "dia antes",
+          "con antelacion",
+          "congela",
+          "dias",
+          "durar",
+          "dura "
+        ],
+        "antwort": "Consejo (no viene en la receta): por la nata y los plátanos, aguanta unos 1–2 días en la nevera. Puedes hornear la base el día antes y preparar el relleno el mismo día. Congelarla no es buena idea por los plátanos."
       }
     },
     {
@@ -431,6 +608,18 @@
           "inch"
         ],
         "antwort": "A 26 cm (10 inch) springform tin, well greased.\n\nFor a different size just ask, e.g. \"Amounts for a 20 cm tin?\", and I'll convert the ingredients."
+      },
+      "es": {
+        "frage": "¿Qué molde necesito?",
+        "stichworte": [
+          "molde",
+          "desmontable",
+          "tamano",
+          "diametro",
+          "cm",
+          "pulgada"
+        ],
+        "antwort": "Un molde desmontable de 26 cm (10 pulgadas), bien engrasado.\n\nPara otro tamaño solo tienes que preguntar, p. ej. «¿Cantidades para un molde de 20 cm?», y convierto los ingredientes."
       }
     },
     {
@@ -456,6 +645,17 @@
           "us measure"
         ],
         "antwort": "Roughly, in US cups: 125 g butter ≈ ½ cup + 1 tbsp, 120 g sugar ≈ ⅔ cup, 150 g flour ≈ 1¼ cups, 600 g cream ≈ 2½ cups, 50 g chocolate shavings ≈ ⅓ cup. 26 cm ≈ 10 inch tin."
+      },
+      "es": {
+        "frage": "¿Puedo tener las cantidades en tazas?",
+        "stichworte": [
+          "taza",
+          "onza",
+          "oz ",
+          "cups",
+          "medidas americanas"
+        ],
+        "antwort": "Aproximadamente, en tazas americanas: 125 g de mantequilla ≈ ½ taza + 1 cucharada, 120 g de azúcar ≈ ⅔ taza, 150 g de harina ≈ 1¼ tazas, 600 g de nata ≈ 2½ tazas, 50 g de virutas de chocolate ≈ ⅓ taza. 26 cm ≈ molde de 10 pulgadas."
       }
     },
     {
@@ -480,6 +680,17 @@
           "name"
         ],
         "antwort": "Because the cake crumbs on the dome of cream look like a fresh molehill. That's also why I'm called Mole. 🙂"
+      },
+      "es": {
+        "frage": "¿Por qué se llama tarta topo?",
+        "stichworte": [
+          "tarta topo",
+          "por que topo",
+          "por que se llama",
+          "nombre",
+          "maulwurf"
+        ],
+        "antwort": "Porque las migas de bizcocho sobre la cúpula de nata parecen una topera recién hecha. Por eso también me llamo Topo. 🙂"
       }
     },
     {
@@ -506,6 +717,19 @@
           "original"
         ],
         "antwort": "Nico baked it for the KAOS Berlin Christmas party. The recipe is from einfachbacken.de."
+      },
+      "es": {
+        "frage": "¿Quién hizo la tarta?",
+        "stichworte": [
+          "quien hizo",
+          "quien la hizo",
+          "hecha por",
+          "horneada por",
+          "nico",
+          "fuente",
+          "original"
+        ],
+        "antwort": "La hizo Nico para la fiesta de Navidad de KAOS Berlin. La receta es de einfachbacken.de."
       }
     },
     {
@@ -534,6 +758,16 @@
           "thank you"
         ],
         "antwort": "Hi! Ask me anything about the recipe, for example \"How much sugar?\", \"What is Sahnesteif?\" or \"Amounts for a 20 cm tin?\"."
+      },
+      "es": {
+        "frage": "Hola",
+        "stichworte": [
+          "hola",
+          "buenas",
+          "hey",
+          "gracias"
+        ],
+        "antwort": "¡Hola! Pregúntame lo que quieras sobre la receta, por ejemplo «¿Cuánto azúcar?», «¿Qué es Sahnesteif?» o «¿Cantidades para un molde de 20 cm?»."
       }
     }
   ],
@@ -559,6 +793,17 @@
       "mal": "{f} times the amount",
       "gleich": "26 cm is exactly the tin from the recipe, so the amounts stay the same.",
       "hinweis_umrechnung": "Rounded. The baking time changes too: check a smaller cake a bit earlier with a skewer, a larger one a bit later."
+    },
+    "es": {
+      "unbekannt": "Mmm, eso no lo sé. Solo sé de esta receta. Prueba con otras palabras, p. ej. «¿Cuánto azúcar?», o toca una de las preguntas de abajo.",
+      "mengen": "Según la receta:",
+      "umgerechnet": "Convertido para {was} (factor {f}):",
+      "form": "un molde de {d} cm",
+      "halb": "la mitad de la cantidad",
+      "doppelt": "el doble de la cantidad",
+      "mal": "{f} veces la cantidad",
+      "gleich": "26 cm es justo el molde de la receta, así que las cantidades no cambian.",
+      "hinweis_umrechnung": "Redondeado. El tiempo de horneado también cambia: con un molde más pequeño, comprueba un poco antes con un palillo; con uno más grande, un poco después."
     }
   },
   "woerter": {
@@ -579,6 +824,16 @@
       "gram",
       "need",
       "quantity"
+    ],
+    "menge_es": [
+      "cuanto",
+      "cuanta",
+      "cuantos",
+      "cuantas",
+      "cantidad",
+      "gramos",
+      "necesito",
+      "hace falta"
     ],
     "ignorieren": [
       "weiche",
@@ -603,7 +858,23 @@
       "of",
       "zartbitter",
       "dark",
-      "butter fuer"
+      "butter fuer",
+      "para",
+      "blanda",
+      "negro",
+      "poco",
+      "molde",
+      "pizca",
+      "aprox",
+      "sobre",
+      "sobres",
+      "cucharada",
+      "cucharadas",
+      "cucharadita",
+      "cucharaditas",
+      "los",
+      "las",
+      "del"
     ]
   }
 }

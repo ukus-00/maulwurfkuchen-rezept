@@ -34,7 +34,7 @@ def pdf_text(pfad):
     return "\n".join(seite.extract_text() for seite in PdfReader(pfad).pages)
 
 
-@pytest.mark.parametrize("datei,sp", [("rezept.pdf", "de"), ("recipe-en.pdf", "en")])
+@pytest.mark.parametrize("datei,sp", [("rezept.pdf", "de"), ("recipe-en.pdf", "en"), ("receta-es.pdf", "es")])
 def test_pdf_enthaelt_rezept(datei, sp, rezept):
     text = " ".join(pdf_text(ORDNER / datei).split())
     t = rezept[sp]
@@ -86,7 +86,7 @@ class Verweise(HTMLParser):
                 self.pfade.append("index.html" if wert == "./" else wert)
 
 
-@pytest.mark.parametrize("seite", ["index.html", "en.html", "admin.html", "datenschutz.html"])
+@pytest.mark.parametrize("seite", ["index.html", "en.html", "es.html", "admin.html", "datenschutz.html"])
 def test_alle_lokalen_dateien_existieren(seite):
     p = Verweise()
     p.feed((ORDNER / seite).read_text(encoding="utf-8"))
@@ -96,7 +96,7 @@ def test_alle_lokalen_dateien_existieren(seite):
     assert not fehlend, f"Fehlende Dateien in {seite}: {fehlend}"
 
 
-@pytest.mark.parametrize("seite", ["index.html", "en.html", "datenschutz.html"])
+@pytest.mark.parametrize("seite", ["index.html", "en.html", "es.html", "datenschutz.html"])
 def test_versionsnummern_passen_zum_inhalt(seite):
     """Nach einem Update holt der Browser geänderte Dateien neu, statt alte aus seinem Speicher zu nehmen."""
     import hashlib

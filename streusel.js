@@ -27,6 +27,9 @@
   flaeche.className = "streusel-flaeche";
   flaeche.setAttribute("aria-hidden", "true");
   flaeche.hidden = true;
+  // Die wichtigsten Angaben direkt hier, nicht nur in style.css: Hat der Browser noch eine
+  // ältere style.css im Speicher, landen die Streusel sonst unten unter der Seite.
+  flaeche.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;z-index:5;pointer-events:none";
   document.body.appendChild(flaeche);
   var stift = flaeche.getContext("2d");
 

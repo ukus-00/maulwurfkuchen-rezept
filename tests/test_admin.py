@@ -122,3 +122,29 @@ def test_bestenliste_im_admin_bereich(page, anmelden, netz):
 def test_bestenliste_fehlt_noch(page, anmelden):
     anmelden()
     expect(page.locator("#spiel-fehler")).to_contain_text("supabase-highscore.sql")
+
+
+def test_nachbacker_karte_im_admin_bereich(page, anmelden, netz):
+    netz.antwort("supabase.co/rest/v1/nachbacker", body=[
+        {"id": 4, "erstellt_am": "2026-12-16T18:00:00Z", "stadt": "<i>Köln</i>", "sprache": "de"},
+        {"id": 3, "erstellt_am": "2026-12-16T17:00:00Z", "stadt": "Berlin", "sprache": "en"},
+    ])
+    anmelden()
+    liste = page.locator("#karte-liste")
+    expect(liste.locator(".eintrag")).to_have_count(2)
+    expect(liste).to_contain_text("<i>Köln</i>")
+    assert liste.locator("i").count() == 0
+    expect(page.locator("#karte-zahl")).to_have_text("2 Einträge an 2 Orten.")
+    netz.antwort("supabase.co/rest/v1/nachbacker?id=eq.4", status=204)
+    knopf = liste.locator('.loeschen[data-id="4"]')
+    knopf.click()
+    expect(knopf).to_have_text("Wirklich löschen?")
+    knopf.click()
+    page.wait_for_timeout(300)
+    loesch = [a for a in netz.anfragen if a["methode"] == "DELETE"]
+    assert len(loesch) == 1 and loesch[0]["url"].endswith("nachbacker?id=eq.4")
+
+
+def test_nachbacker_karte_fehlt_noch(page, anmelden):
+    anmelden()
+    expect(page.locator("#karte-fehler")).to_contain_text("supabase-nachbacker.sql")

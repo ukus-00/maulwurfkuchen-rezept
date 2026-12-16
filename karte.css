@@ -1,0 +1,33 @@
+/* ---------- Nachbacker-Karte ---------- */
+.nachbacker h2 { margin-top: 0; }
+.nachbacker h3 { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
+.nachbacker-raster { display: grid; gap: 1.2rem; }
+.landkarte { position: relative; margin: 0 auto; width: 100%; max-width: 440px; }
+.landkarte img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.punkte { position: absolute; inset: 0; }
+/* Ein Punkt pro Ort, größer je öfter dort gebacken wurde */
+.punkt { position: absolute; width: calc(14px * var(--g, 1)); height: calc(14px * var(--g, 1)); transform: translate(-50%, -50%);
+  border-radius: 50%; background: color-mix(in srgb, var(--gruen-text) 80%, transparent); border: 2px solid var(--karte);
+  box-shadow: 0 1px 3px var(--schatten-tief); }
+.punkt.ich { background: var(--terrakotta); z-index: 1; }
+.nachbacker-zahl { font-weight: 600; color: var(--gruen-text); margin: 0 0 1rem; }
+.nachbacker-form { display: grid; gap: .6rem; max-width: 360px; }
+.nachbacker-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+.nachbacker-form input { font: inherit; padding: .6rem .7rem; border: 1px solid var(--rand); border-radius: 8px; background: var(--papier); color: var(--text); width: 100%; }
+.nachbacker-form .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
+.nachbacker-form .gb-status:empty { display: none; }
+.nachbacker-top ol { list-style: none; counter-reset: platz; padding: 0; margin: 0; }
+.nachbacker-top li { counter-increment: platz; display: flex; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--rand); }
+.nachbacker-top li:last-child { border-bottom: 0; }
+.nachbacker-top li::before { content: counter(platz) "."; color: var(--leise); min-width: 1.4rem; }
+.nachbacker-top li span { flex: 1; overflow-wrap: anywhere; }
+.nachbacker-top li.ich span { font-weight: 700; }
+.nachbacker-weitere p { margin: 0; overflow-wrap: anywhere; }
+.nachbacker-alle { margin-top: 1rem; }
+.nachbacker-alle summary { cursor: pointer; color: var(--rot-text); font-weight: 600; }
+.nachbacker-alle ul { columns: 2 12rem; padding-left: 1.1rem; font-size: .92rem; }
+.nachbacker .quelle { margin-top: .2rem; }
+@media (min-width: 760px) {
+  .nachbacker-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: start; gap: 2rem; }
+}
+@media print { .nachbacker { display: none !important; } }

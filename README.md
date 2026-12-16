@@ -14,7 +14,7 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 
 ## Tests
 
-Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico, Chatbot, Portionsrechner, Kochbuch-Design) und den Admin-Bereich. Dazu kommen übergreifende Prüfungen in `tests/test_qualitaet.py` (keine fremden Server ohne Eintrag in der Datenschutzerklärung, Handy-Ansicht ab 320 Pixel Breite, alt-Texte, Fotogrößen, Datenbank-Regeln) und die Mail-Funktion in `tests/neue_bewertung_test.ts` (braucht [Deno](https://deno.com), wird lokal sonst übersprungen). Supabase, GoatCounter, Web3Forms und Resend werden dabei nur simuliert, echte Daten bleiben unberührt.
+Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico, Chatbot, Portionsrechner, Kochbuch-Design, Nachbacker-Karte) und den Admin-Bereich. Dazu kommen übergreifende Prüfungen in `tests/test_qualitaet.py` (keine fremden Server ohne Eintrag in der Datenschutzerklärung, Handy-Ansicht ab 320 Pixel Breite, alt-Texte, Fotogrößen, Datenbank-Regeln) und die Mail-Funktion in `tests/neue_bewertung_test.ts` (braucht [Deno](https://deno.com), wird lokal sonst übersprungen). Supabase, GoatCounter, Web3Forms und Resend werden dabei nur simuliert, echte Daten bleiben unberührt.
 
 ```
 pip install -r tests/requirements.txt
@@ -42,3 +42,12 @@ Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Act
 - Der Knopf 🍫 oben rechts schaltet sie mit einem Klick ab und wieder an, die Wahl merkt sich der Browser.
 - Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie erst nach einem Klick. Im Kochmodus, während der Krümel-Jagd und beim Drucken machen sie Pause.
 - Logik und Zeitraum (`VON`, `BIS`) in `streusel.js`, Aussehen am Ende von `style.css`.
+
+## Nachbacker-Karte
+
+- Wer nachbackt, trägt seinen Ort ein und erscheint als Punkt auf der Karte (Deutschland, Österreich, Schweiz). Orte weiter weg stehen unter „Außerhalb der Karte“. Gespeichert wird nur der Ort, kein Name.
+- Kein Kartendienst: Die Karte (`karte-dach.svg`) und die Ortsliste (`staedte.json`, rund 3.000 Orte ab 5.000 Einwohnern plus große Städte weltweit) liegen direkt auf der Website. Logik in `nachbacker.js`, Aussehen in `karte.css`, Texte in `rezept.json` unter `karte`.
+- Auf der Karte erscheinen nur Orte aus `staedte.json`. Was jemand an der Seite vorbei in die Datenbank schreibt, taucht also nie öffentlich auf.
+- Einmalig einrichten: In Supabase im „SQL Editor“ den Inhalt von `werkzeuge/supabase-nachbacker.sql` ausführen. Vorher zeigt die Karte keine Punkte, und Eintragen schlägt fehl.
+- Unpassende oder doppelte Einträge löschst du im Admin-Bereich unter „Nachbacker-Karte“.
+- Karte und Ortsliste neu erzeugen (nur nötig, wenn du den Ausschnitt oder die Ortsauswahl ändern willst): Anleitung oben in `werkzeuge/karte_bauen.py`. Quellen: Natural Earth (gemeinfrei) und GeoNames (CC BY 4.0, Hinweis steht unter der Karte).

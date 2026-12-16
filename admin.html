@@ -117,6 +117,15 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
       <p class="fehler" id="spiel-fehler" role="alert"></p>
       <div id="spiel-liste"></div>
     </section>
+
+    <h2 class="abschnitt">Nachbacker-Karte</h2>
+    <section class="karte">
+      <h2>Alle Einträge</h2>
+      <p class="hinweis" id="karte-zahl"></p>
+      <p class="hinweis">Auf der Karte erscheinen nur Orte aus der Ortsliste der Seite. Unpassende oder doppelte Einträge kannst du hier löschen.</p>
+      <p class="fehler" id="karte-fehler" role="alert"></p>
+      <div id="karte-liste"></div>
+    </section>
   </section>
 </main>
 
@@ -288,9 +297,35 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     });
   }
 
+  function ladeKarte() {
+    $("karte-fehler").textContent = "";
+    db("GET", "nachbacker?select=*&order=erstellt_am.desc").then(function (rows) {
+      rows = rows || [];
+      var orte = {};
+      rows.forEach(function (r) { orte[r.stadt] = true; });
+      $("karte-zahl").textContent = rows.length + (rows.length === 1 ? " Eintrag" : " Einträge") + " an " +
+        Object.keys(orte).length + (Object.keys(orte).length === 1 ? " Ort." : " Orten.");
+      if (!rows.length) {
+        $("karte-liste").innerHTML = '<p class="ohne">Noch keine Einträge. Falls doch schon jemand nachgebacken hat: Ist werkzeuge/supabase-nachbacker.sql in Supabase gelaufen?</p>';
+        return;
+      }
+      $("karte-liste").innerHTML = rows.map(function (r) {
+        return '<div class="eintrag">' +
+          "<div><strong>" + text(r.stadt) + "</strong><br>" +
+          '<span class="info">' + datum(r.erstellt_am) + (r.sprache ? " · " + r.sprache.toUpperCase() : "") + "</span></div>" +
+          '<button type="button" class="loeschen" data-id="' + r.id + '">Löschen</button>' +
+          "</div>";
+      }).join("");
+    }).catch(function () {
+      $("karte-zahl").textContent = "";
+      $("karte-fehler").textContent = "Die Nachbacker-Karte konnte nicht geladen werden. Ist werkzeuge/supabase-nachbacker.sql in Supabase gelaufen?";
+    });
+  }
+
   function laden() {
     ladeBesuche();
     ladeSpiel();
+    ladeKarte();
     $("daten-fehler").textContent = "";
     db("GET", "bewertungen?select=*&order=erstellt_am.desc").then(function (rows) {
       rows = rows || [];
@@ -341,6 +376,7 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   }
   $("liste").addEventListener("click", function (ev) { loeschKlick("bewertungen", "daten-fehler", ev); });
   $("spiel-liste").addEventListener("click", function (ev) { loeschKlick("highscores", "spiel-fehler", ev); });
+  $("karte-liste").addEventListener("click", function (ev) { loeschKlick("nachbacker", "karte-fehler", ev); });
 
   // ---------- Knöpfe ----------
   $("login-form").addEventListener("submit", function (ev) {

@@ -86,7 +86,7 @@ class Verweise(HTMLParser):
                 self.pfade.append("index.html" if wert == "./" else wert)
 
 
-@pytest.mark.parametrize("seite", ["index.html", "admin.html", "datenschutz.html"])
+@pytest.mark.parametrize("seite", ["index.html", "en.html", "admin.html", "datenschutz.html"])
 def test_alle_lokalen_dateien_existieren(seite):
     p = Verweise()
     p.feed((ORDNER / seite).read_text(encoding="utf-8"))

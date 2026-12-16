@@ -30,8 +30,11 @@
   var NAMEN = [];         // alle Namen in sinnvoller Reihenfolge (große Orte zuerst)
   var SUCHE = {};         // einfach(Name oder andere Schreibweise) -> Name
   function ladeOrte() {
-    return fetch("staedte.json").then(function (r) { return r.json(); }).then(function (j) {
+    // Adresse mit Versionsnummer (siehe werkzeuge/bauen.py), damit nach einem Update die neue Liste kommt.
+    return fetch(bereiche[0].dataset.orte || "staedte.json").then(function (r) { return r.json(); }).then(function (j) {
       ORTE = {};
+      // Ältere Ortslisten kannten nur eine Karte ("karte" statt "karten").
+      if (!j.karten) j.karten = { dach: j.karte || [] };
       Object.keys(j.karten).forEach(function (karte) {
         j.karten[karte].forEach(function (o) { ORTE[o[0]] = [karte, o[1], o[2]]; NAMEN.push(o[0]); SUCHE[einfach(o[0])] = o[0]; });
       });

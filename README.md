@@ -21,7 +21,7 @@ pip install -r tests/requirements.txt
 python3 -m pytest tests
 ```
 
-Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Actions“). Schlägt `test_index_html_ist_aktuell` fehl, wurde `rezept.json` geändert, ohne `python3 werkzeuge/bauen.py` laufen zu lassen.
+Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Actions“). `bauen.py` hängt an eigene CSS-, JavaScript- und Kartendateien eine Versionsnummer (`spiel.js?v=1a2b3c4d`), damit Browser nach einem Update nicht die alten Dateien aus ihrem Speicher nehmen. Schlägt `test_index_html_ist_aktuell` fehl, wurde `rezept.json` geändert, ohne `python3 werkzeuge/bauen.py` laufen zu lassen.
 
 ## Portionsrechner, Einkaufsliste und Vorschau beim Teilen
 

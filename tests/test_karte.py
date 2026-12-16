@@ -48,7 +48,7 @@ def test_karte_zeigt_bekannte_orte(page, server, netz):
     expect(k.locator(".nachbacker-top li")).to_have_count(3)
     expect(k.locator(".nachbacker-top li").first).to_contain_text("Berlin")
     expect(k.locator(".nachbacker-weitere")).to_contain_text("London (GB) (2×)")
-    assert k.locator('.landkarte[data-karte="dach"] img').get_attribute("src") == "karte-dach.svg"
+    assert k.locator('.landkarte[data-karte="dach"] img').get_attribute("src").startswith("karte-dach.svg?v=")
     expect(k.locator('.landkarte[data-karte="iberien"]')).to_be_hidden()  # dort hat noch niemand gebacken
     assert "onerror" not in k.inner_html()
     assert fehler == []
@@ -234,3 +234,12 @@ def test_sql_fuer_karte_ist_sicher():
     grenze = int(re.search(r"between 2 and (\d+)", ohne_kommentare).group(1))
     html = (ORDNER / "index.html").read_text(encoding="utf-8")
     assert all(int(x) <= grenze for x in re.findall(r'name="stadt" required maxlength="(\d+)"', html))
+
+
+def test_aeltere_ortsliste_aus_dem_browser_speicher(page, server, netz):
+    """Hat der Browser noch die alte staedte.json (nur eine Karte), funktioniert die Seite trotzdem."""
+    alt = {"karte": [["Berlin", 64.5, 30.1], ["München", 47.0, 77.9]], "welt": ["London (GB)"], "andere": {}}
+    page.route("**/staedte.json*", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(alt)))
+    fehler = oeffnen(page, server, netz)
+    expect(de(page).locator('.landkarte[data-karte="dach"] .punkt')).to_have_count(2)
+    assert fehler == []

@@ -35,3 +35,10 @@ Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Act
 - Die besten 5 stehen in der Bestenliste neben dem Spiel, Platz 1 zusätzlich direkt unter dem Rezepttitel. Wer am Ende vorne liegt, bekommt das nächste Stück.
 - Einmalig einrichten: In Supabase im „SQL Editor“ den Inhalt von `werkzeuge/supabase-highscore.sql` ausführen. Vorher erscheint die Bestenliste ohne Einträge und Eintragen schlägt fehl.
 - Unpassende Namen löschst du im Admin-Bereich unter „Krümel-Jagd“.
+
+## Schneefall-Modus (Schokostreusel zur Weihnachtszeit)
+
+- Vom 1. Dezember bis 6. Januar rieseln Schokostreusel über die Seite. Außerhalb dieser Zeit passiert nichts, auch der Knopf bleibt versteckt.
+- Der Knopf 🍫 oben rechts schaltet sie mit einem Klick ab und wieder an, die Wahl merkt sich der Browser.
+- Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie erst nach einem Klick. Im Kochmodus, während der Krümel-Jagd und beim Drucken machen sie Pause.
+- Logik und Zeitraum (`VON`, `BIS`) in `streusel.js`, Aussehen am Ende von `style.css`.

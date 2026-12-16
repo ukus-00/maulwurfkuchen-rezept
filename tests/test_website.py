@@ -205,3 +205,18 @@ def test_handy_ansicht_ohne_seitliches_scrollen(browser, server):
     breite = page.evaluate("document.documentElement.scrollWidth")
     assert breite <= 375, f"Seite ist {breite}px breit"
     ctx.close()
+
+
+@pytest.mark.parametrize("sp,link,titel", [
+    ("de", "Datenschutz", "Datenschutzerklärung"), ("en", "Privacy policy", "Privacy policy"),
+])
+def test_datenschutz_verlinkt(page, server, netz, sp, link, titel):
+    fehler = oeffnen(page, server, netz)
+    page.click(f'[data-wahl="{sp}"]')
+    page.locator(f'.sprache[data-sprache="{sp}"] footer').get_by_role("link", name=link).click()
+    block = page.locator(f'.sprache[data-sprache="{sp}"]')
+    expect(block.locator("h1")).to_have_text(titel)
+    expect(block.locator("section.karte").first).to_be_visible()
+    block.get_by_role("link", name="←").click()
+    expect(page.locator(f'.sprache[data-sprache="{sp}"] .sterne')).to_be_visible()
+    assert fehler == []

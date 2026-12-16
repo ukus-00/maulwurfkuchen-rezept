@@ -223,3 +223,13 @@ footer a { color: var(--gruen-text); }
   .chat { right: .6rem; bottom: .6rem; }
   .chat-fenster { width: calc(100vw - 1.2rem); height: calc(100dvh - 1.2rem); }
 }
+
+/* ---------- Datenschutzerklärung ---------- */
+header.schmal { padding: 3.6rem 1.25rem 1.5rem; }
+header.schmal a { color: #fff; }
+main.text { max-width: 760px; }
+main.text h2 { font-size: 1.15rem; }
+main.text p { overflow-wrap: anywhere; }
+main.text a { color: var(--gruen-text); }
+.rechtliches { margin-top: .8rem; }
+mark { background: #ffe08a; color: #2b2420; padding: 0 .2em; }

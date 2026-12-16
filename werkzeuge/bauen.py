@@ -1,10 +1,12 @@
 """Baut aus rezept.json die zweisprachige Website (index.html), die PDFs
-(rezept.pdf auf Deutsch, recipe-en.pdf auf Englisch) und den QR-Code.
+(rezept.pdf auf Deutsch, recipe-en.pdf auf Englisch) und den QR-Code,
+aus rechtliches.json die Datenschutzerklärung (datenschutz.html).
 
 Aufruf im Hauptordner:  python3 werkzeuge/bauen.py
 """
 import html
 import json
+import re
 from pathlib import Path
 
 import qrcode
@@ -18,6 +20,7 @@ import re
 
 ORDNER = Path(__file__).resolve().parent.parent
 r = json.loads((ORDNER / "rezept.json").read_text(encoding="utf-8"))
+rl = json.loads((ORDNER / "rechtliches.json").read_text(encoding="utf-8"))
 e = html.escape
 PDF = {"de": ("rezept.pdf", "Maulwurfkuchen-Rezept.pdf"), "en": ("recipe-en.pdf", "Mole-Cake-Recipe.pdf")}
 gc = r.get("goatcounter_code", "").strip()
@@ -239,6 +242,7 @@ def block(sp):
 <footer>
   <p>{e(t["quelle_text"])} <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. {e(t["gruss"])}</p>
   {ds}
+  <p class="rechtliches"><a href="datenschutz.html">{e(rl[sp]["datenschutz_link"])}</a></p>
 </footer>
 {chat}
 </div>"""
@@ -446,6 +450,86 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 """
 (ORDNER / "index.html").write_text(seite, encoding="utf-8")
 
+# ---------- Datenschutzerklärung ----------
+def absatz(text, sp):
+    """Ein Absatz aus rechtliches.json: Platzhalter einsetzen, Links klickbar machen."""
+    a = rl["angaben"]
+    fehlt = f'<mark>{e(rl[sp]["platzhalter"])}</mark>'
+    name = e(a["name"]) if a["name"].strip() else fehlt
+    mail = f'<a href="mailto:{e(a["email"])}">{e(a["email"])}</a>' if a["email"].strip() else fehlt
+    t = re.sub(r"(https://[^\s,;)]+[^\s,;).])", r'<a href="\1">\1</a>', e(text))
+    return "<p>" + ohne_umbruch(t).replace("{name}", name).replace("{email}", mail) + "</p>"
+
+
+def ohne_umbruch(text):
+    """Kein Zeilenumbruch direkt nach § oder zwischen "Art." und der Nummer."""
+    return re.sub(r"(§|Art\.) ", "\\1\u00a0", text)
+
+
+def rechtsseite(art):
+    bloecke = ""
+    for sp in ("de", "en"):
+        t = rl[sp]
+        abschnitte = "".join(
+            f'<section class="karte"><h2>{ohne_umbruch(e(x["titel"]))}</h2>' + "".join(absatz(p, sp) for p in x["text"]) + "</section>"
+            for x in t[art]["abschnitte"]
+        )
+        bloecke += f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
+<header class="schmal">
+  <p class="anlass"><a href="./">{e(t["zurueck"])}</a></p>
+  <h1>{e(t[art]["titel"])}</h1>
+</header>
+<main class="text">
+  {abschnitte}
+  <p class="klein">{e(t["stand"])}</p>
+</main>
+<footer>
+  <p class="rechtliches"><a href="./">{e(r[sp]["titel"])}</a> · <a href="datenschutz.html">{e(t["datenschutz_link"])}</a></p>
+</footer>
+</div>
+"""
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(rl["de"][art]["titel"])} · {e(rl["en"][art]["titel"])}</title>
+<link rel="stylesheet" href="style.css">
+<script>
+try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; }} catch (e) {{}}
+</script>
+</head>
+<body>
+<div class="leiste">
+  <nav class="umschalter" aria-label="Sprache / Language">
+    <button type="button" data-wahl="de">DE</button><button type="button" data-wahl="en">EN</button>
+  </nav>
+</div>
+{bloecke}<script>
+// Sprachumschalter wie auf der Rezeptseite, mit derselben gemerkten Wahl.
+(function () {{
+  function zeige(sp) {{
+    document.querySelectorAll(".sprache").forEach(function (el) {{ el.hidden = el.dataset.sprache !== sp; }});
+    document.querySelectorAll("[data-wahl]").forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.wahl === sp); }});
+    document.documentElement.lang = sp;
+    try {{ localStorage.setItem("sprache", sp); }} catch (e) {{}}
+  }}
+  document.querySelectorAll("[data-wahl]").forEach(function (b) {{
+    b.addEventListener("click", function () {{ zeige(b.dataset.wahl); }});
+  }});
+  var gemerkt = null;
+  try {{ gemerkt = localStorage.getItem("sprache"); }} catch (e) {{}}
+  var browser = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  zeige(gemerkt || browser);
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+(ORDNER / "datenschutz.html").write_text(rechtsseite("datenschutz"), encoding="utf-8")
+
 # ---------- PDFs ----------
 rot = colors.HexColor("#b3261e")
 st_titel = ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=rot)
@@ -482,4 +566,4 @@ qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=2
 qr.add_data(r["website_url"])
 qr.make(fit=True)
 qr.make_image(fill_color="black", back_color="white").save(ORDNER / "qr-code.png")
-print("Fertig: index.html, rezept.pdf, recipe-en.pdf, qr-code.png")
+print("Fertig: index.html, datenschutz.html, rezept.pdf, recipe-en.pdf, qr-code.png")

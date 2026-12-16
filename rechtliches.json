@@ -1,0 +1,176 @@
+{
+  "angaben": {
+    "name": "Nico Krüger",
+    "email": "maulwurfcake@mail.de"
+  },
+  "de": {
+    "zurueck": "← Zurück zum Rezept",
+    "datenschutz_link": "Datenschutz",
+    "stand": "Stand: Dezember 2026",
+    "platzhalter": "[bitte eintragen]",
+    "datenschutz": {
+      "titel": "Datenschutzerklärung",
+      "abschnitte": [
+        {
+          "titel": "1. Datenschutz",
+          "text": [
+            "Der Schutz deiner persönlichen Daten ist mir wichtig. Diese Website ist ein privates, nicht kommerzielles Rezeptangebot. Sie verwendet keine Cookies, keine Werbung und keine Benutzerkonten für Besucher. Grundlage dieser Erklärung sind die Datenschutz-Grundverordnung (DSGVO) und das deutsche Datenschutzrecht.",
+            "Bitte beachte, dass die Datenübertragung im Internet, zum Beispiel per E-Mail, Sicherheitslücken aufweisen kann. Ein lückenloser Schutz vor dem Zugriff durch Dritte ist nicht möglich. Die Seite wird verschlüsselt über HTTPS ausgeliefert."
+          ]
+        },
+        {
+          "titel": "2. Verantwortlicher",
+          "text": [
+            "Verantwortlich für die Datenverarbeitung auf dieser Website ist:",
+            "{name}",
+            "E-Mail: {email}"
+          ]
+        },
+        {
+          "titel": "3. Personenbezogene Daten",
+          "text": [
+            "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung oder einer Nachricht an Nico. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
+            "Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck nötig ist. Sie werden weder verkauft noch für Werbung genutzt. An Behörden werden sie nur weitergegeben, wenn eine gesetzliche Pflicht dazu besteht."
+          ]
+        },
+        {
+          "titel": "4. Hosting bei GitHub Pages",
+          "text": [
+            "Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei, die verweisende Seite sowie Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern und vor Missbrauch zu schützen.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).",
+            "Mehr dazu: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+          ]
+        },
+        {
+          "titel": "5. Besucherstatistik mit GoatCounter",
+          "text": [
+            "Um zu sehen, wie oft die Seite aufgerufen und das PDF heruntergeladen wird und wie viele Sterne vergeben werden, nutze ich GoatCounter. GoatCounter wird von Martin Tournoij in Irland betrieben, die Server stehen bei der Hetzner Online GmbH in Deutschland und Finnland. Dafür lädt die Seite ein kleines Skript von gc.zgo.at.",
+            "GoatCounter setzt keine Cookies und speichert nichts auf deinem Gerät. Aus IP-Adresse und Browserkennung wird nur kurzzeitig im Arbeitsspeicher (höchstens 8 Stunden) eine zufällige Kennung gebildet, damit wiederholte Aufrufe nicht mehrfach gezählt werden. Dauerhaft gespeichert werden nur zusammengefasste Zahlen, etwa Seitenaufrufe, Browser, Betriebssystem, Bildschirmbreite, Sprache, Land und verweisende Seite. Die IP-Adresse selbst wird nicht gespeichert.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer einfachen, datensparsamen Reichweitenmessung. Mehr dazu: https://www.goatcounter.com/privacy"
+          ]
+        },
+        {
+          "titel": "6. Sterne-Bewertungen",
+          "text": [
+            "Wenn du den Kuchen bewertest, werden die Anzahl der Sterne, dein freiwilliger Kommentar, die eingestellte Sprache der Seite und der Zeitpunkt in einer Datenbank bei Supabase gespeichert (Supabase, Inc., USA). Nach deinem Namen wird nicht gefragt. Bitte schreib deshalb auch keine persönlichen Angaben in den Kommentar. Öffentlich angezeigt werden nur der Durchschnitt und die Anzahl der Bewertungen. Die einzelnen Bewertungen sieht nur Nico.",
+            "Bei jeder neuen Bewertung schickt Supabase Nico eine Benachrichtigung mit Sternen, Kommentar, Sprache und Zeitpunkt per E-Mail. Für den Versand wird der Dienst Resend genutzt (Resend, USA).",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Rückmeldungen zum Kuchen zu bekommen. Soweit Daten dabei in die USA übermittelt werden, geschieht das bei Supabase auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO) aus dem Auftragsverarbeitungsvertrag; Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Die Bewertungen bleiben gespeichert, bis Nico sie löscht, spätestens bis die Website abgeschaltet wird.",
+            "Mehr dazu: https://supabase.com/privacy und https://resend.com/legal/privacy-policy"
+          ]
+        },
+        {
+          "titel": "7. Nachricht an Nico",
+          "text": [
+            "Über das Formular „Nachricht an Nico“ kannst du ihm freiwillig eine kurze Nachricht schicken. Dein Name (ein Spitzname reicht) und deine Nachricht werden über den Dienst Web3Forms (Web3Creative, Indien) per E-Mail an Nico weitergeleitet und nicht veröffentlicht. Web3Forms nutzt dafür unter anderem Server von Amazon Web Services, Cloudflare und Hetzner und bewahrt Einsendungen nach eigenen Angaben bis zu drei Jahre auf.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, deine Nachricht zu empfangen und beantworten zu können. Die Übermittlung in Länder außerhalb der EU erfolgt auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO), die Web3Forms in seinem Auftragsverarbeitungsvertrag anbietet. Nico löscht Nachrichten, sobald sie nicht mehr gebraucht werden.",
+            "Mehr dazu: https://web3forms.com/privacy"
+          ]
+        },
+        {
+          "titel": "8. Rezept-Chatbot „Maulwurf“",
+          "text": [
+            "Der Chatbot „Maulwurf“ auf der Rezeptseite beantwortet häufige Fragen zum Rezept direkt in deinem Browser. Deine Fragen werden nicht verschickt und nicht gespeichert. GoatCounter zählt nur anonym, wie viele Fragen gestellt wurden und wie viele der Chatbot nicht beantworten konnte, nie den Text der Fragen (siehe Abschnitt „Besucherstatistik mit GoatCounter“)."
+          ]
+        },
+        {
+          "titel": "9. Speicherung in deinem Browser",
+          "text": [
+            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast und ob du schon bewertet hast. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
+          ]
+        },
+        {
+          "titel": "10. Auskunftsrecht und weitere Rechte",
+          "text": [
+            "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du jederzeit Widerspruch einlegen (Art. 21). Schreib dazu einfach an {email}. Da Bewertungen ohne Namen gespeichert werden, kann eine einzelne Bewertung allerdings meist keiner Person zugeordnet werden.",
+            "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit: https://www.datenschutz-berlin.de"
+          ]
+        }
+      ]
+    }
+  },
+  "en": {
+    "zurueck": "← Back to the recipe",
+    "datenschutz_link": "Privacy policy",
+    "stand": "Last updated: December 2026. This is a translation for convenience; the German version is the binding one.",
+    "platzhalter": "[please fill in]",
+    "datenschutz": {
+      "titel": "Privacy policy",
+      "abschnitte": [
+        {
+          "titel": "1. Data protection",
+          "text": [
+            "Protecting your personal data matters to me. This website is a private, non-commercial recipe page. It uses no cookies, no advertising and no user accounts for visitors. This policy is based on the General Data Protection Regulation (GDPR) and German data protection law.",
+            "Please note that data transmission over the internet, for example by email, can have security gaps. Complete protection against access by third parties is not possible. The page is delivered encrypted via HTTPS."
+          ]
+        },
+        {
+          "titel": "2. Controller",
+          "text": [
+            "The controller responsible for data processing on this website is:",
+            "{name}",
+            "Email: {email}"
+          ]
+        },
+        {
+          "titel": "3. Personal data",
+          "text": [
+            "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating or a message to Nico. The sections below describe exactly what data that is.",
+            "Data is only kept as long as necessary for the respective purpose. It is neither sold nor used for advertising. It is only passed on to authorities where there is a legal obligation to do so."
+          ]
+        },
+        {
+          "titel": "4. Hosting on GitHub Pages",
+          "text": [
+            "The website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When you open the page, GitHub processes technically necessary data, in particular your IP address, date and time, the requested file, the referring page, and your browser and operating system. This is needed to deliver the page and protect it against abuse.",
+            "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is providing the website securely and reliably. Data may be transferred to the USA in the process. GitHub is certified under the EU-US Data Privacy Framework, which is covered by an adequacy decision of the European Commission (Art. 45 GDPR).",
+            "More information: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          ]
+        },
+        {
+          "titel": "5. Visitor statistics with GoatCounter",
+          "text": [
+            "To see how often the page is visited, how often the PDF is downloaded and how many stars are given, I use GoatCounter. GoatCounter is run by Martin Tournoij in Ireland; its servers are operated by Hetzner Online GmbH in Germany and Finland. For this, the page loads a small script from gc.zgo.at.",
+            "GoatCounter sets no cookies and stores nothing on your device. Your IP address and browser identifier are only used briefly in memory (for at most 8 hours) to create a random ID so that repeated visits are not counted twice. Only aggregated numbers are stored permanently, such as page views, browser, operating system, screen width, language, country and referring page. The IP address itself is not stored.",
+            "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is simple, privacy-friendly audience measurement. More information: https://www.goatcounter.com/privacy"
+          ]
+        },
+        {
+          "titel": "6. Star ratings",
+          "text": [
+            "When you rate the cake, the number of stars, your optional comment, the language of the page and the time are stored in a database at Supabase (Supabase, Inc., USA). You are not asked for your name, so please don't put any personal details in the comment either. Only the average and the number of ratings are shown publicly. Only Nico can see the individual ratings.",
+            "For each new rating, Supabase sends Nico a notification by email with the stars, comment, language and time. The Resend service is used to send it (Resend, USA).",
+            "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is receiving feedback on the cake. Where data is transferred to the USA, for Supabase this is based on the EU Standard Contractual Clauses (Art. 46 GDPR) in its data processing agreement; Resend is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). Ratings are kept until Nico deletes them, at the latest until the website is taken offline.",
+            "More information: https://supabase.com/privacy and https://resend.com/legal/privacy-policy"
+          ]
+        },
+        {
+          "titel": "7. Message to Nico",
+          "text": [
+            "Using the “Message to Nico” form you can send him a short message if you like. Your name (a nickname is fine) and your message are forwarded to Nico by email via the Web3Forms service (Web3Creative, India) and are not published. Web3Forms uses servers from Amazon Web Services, Cloudflare and Hetzner, among others, and according to its own information keeps submissions for up to three years.",
+            "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is receiving and being able to reply to your message. Transfers to countries outside the EU are based on the EU Standard Contractual Clauses (Art. 46 GDPR), which Web3Forms offers in its data processing agreement. Nico deletes messages once they are no longer needed.",
+            "More information: https://web3forms.com/privacy"
+          ]
+        },
+        {
+          "titel": "8. Recipe chatbot “Mole”",
+          "text": [
+            "The chatbot “Mole” on the recipe page answers common questions about the recipe directly in your browser. Your questions are not sent anywhere and not stored. GoatCounter only counts anonymously how many questions were asked and how many the chatbot could not answer, never the text of the questions (see the section “Visitor statistics with GoatCounter”)."
+          ]
+        },
+        {
+          "titel": "9. Storage in your browser",
+          "text": [
+            "The page remembers in your browser's storage (localStorage) which language and design you chose and whether you have already rated. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
+          ]
+        },
+        {
+          "titel": "10. Right of access and other rights",
+          "text": [
+            "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You can object at any time to processing based on Art. 6(1)(f) GDPR (Art. 21). Just write to {email}. Since ratings are stored without names, however, a single rating usually cannot be linked to a person.",
+            "You can also lodge a complaint with a data protection supervisory authority, for example the Berlin Commissioner for Data Protection and Freedom of Information: https://www.datenschutz-berlin.de"
+          ]
+        }
+      ]
+    }
+  }
+}

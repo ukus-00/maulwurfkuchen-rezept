@@ -14,5 +14,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r tests/requirements.txt
+      # Deno für die Tests der Mail-Funktion (supabase/functions/neue-bewertung).
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
       # Die Tests nutzen das auf dem Runner vorinstallierte Google Chrome.
       - run: python -m pytest tests -v

@@ -56,27 +56,41 @@ def block(sp):
     </form>
     <p class="danke gb-danke" hidden>{e(t["gb_danke"])}</p>
   </section>"""
-    galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
+    galerie = f'<section class="karte galerie-karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
   <img class="logo" src="kaos-logo.png" alt="KAOS Berlin Logo" width="110" height="110">
   <p class="anlass">{e(t["anlass"])}</p>
   <h1>{e(t["titel"])}</h1>
   <p class="unter">{e(t["untertitel"])} 🎄</p>
-  <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
+  <div class="kopf-knoepfe">
+    <a class="sprungmarke" href="#rezept-{sp}">{e(t["knopf_rezept"])} <span aria-hidden="true">↓</span></a>
+    <a class="knopf" href="{datei}" download="{name}" data-goatcounter-click="pdf-download-{sp}" data-goatcounter-title="PDF ({sp.upper()})" data-goatcounter-no-session="1">{e(t["knopf_pdf"])}</a>
+  </div>
 </header>
 <main>
-  <div class="oben">
-    <div class="links">
-      {held}
+  <div class="einstieg">
+    {held}
+    <div class="einstieg-text">
       <section class="baecker"><img src="nico.jpg" alt="{e(t["foto_alt"])}" width="96" height="96"><p>{e(t["gebacken_von"])} 👨‍🍳</p></section>
-    </div>
-    <div class="rechts">
       <section class="eckdaten">{eck}</section>
-      <section class="karte"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
     </div>
   </div>
-  <section class="karte"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
+  <section class="rezept" id="rezept-{sp}" aria-labelledby="rezept-titel-{sp}">
+    <div class="rezept-kopf">
+      <p class="kategorie">{e(t["rezept_kategorie"])}</p>
+      <h2 class="rezept-titel" id="rezept-titel-{sp}">{e(t["titel"])}</h2>
+      <div class="helfer">
+        <button type="button" class="helfer-knopf drucken"><span aria-hidden="true">🖨️</span> {e(t["drucken"])}</button>
+        <button type="button" class="helfer-knopf kochmodus" aria-pressed="false"><span aria-hidden="true">🔆</span> {e(t["kochmodus"])}</button>
+      </div>
+      <p class="kochmodus-info" role="status" data-an="{e(t["kochmodus_an"])}" data-fehlt="{e(t["kochmodus_fehlt"])}"></p>
+    </div>
+    <div class="rezept-raster">
+      <section class="karte zutaten"><h2>{e(t["zutaten_titel"])}</h2>{zut}</section>
+      <section class="zubereitung"><h2>{e(t["schritte_titel"])}</h2><ol class="schritte">{sch}</ol></section>
+    </div>
+  </section>
   {galerie}
   <section class="karte bewertung">
     <h2>{e(t["bewertung_titel"])}</h2>
@@ -99,6 +113,27 @@ def block(sp):
 </div>"""
 
 
+# ---------- Rezeptdaten für Suchmaschinen (Schema.org Recipe) ----------
+def rezept_schema():
+    t, sc, url = r["de"], r.get("schema", {}), r["website_url"]
+    daten = {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": t["titel"],
+        "description": t["untertitel"],
+        "inLanguage": "de",
+        "url": url,
+        "author": {"@type": "Person", "name": "Nico"},
+        "image": [url + r["foto_fertig"]] if r.get("foto_fertig") else [],
+        **{k: sc[k] for k in ("prepTime", "cookTime", "totalTime", "recipeYield", "recipeCategory", "recipeCuisine", "keywords") if k in sc},
+        "recipeIngredient": [z for g in t["zutaten"] for z in g["liste"]],
+        "recipeInstructions": [{"@type": "HowToStep", "position": i, "text": s} for i, s in enumerate(t["schritte"], 1)],
+    }
+    # "</" darf im Skript-Block nicht vorkommen, sonst endet er zu früh.
+    text = json.dumps(daten, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{text}\n</script>'
+
+
 zaehler = f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
 
 gb_element = '<script src="nachrichten-schluessel.js"></script>\n<script src="supabase-einstellungen.js"></script>'
@@ -109,7 +144,11 @@ seite = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(r["de"]["titel"])} · {e(r["en"]["titel"])}</title>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="preload" href="schriften/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+{rezept_schema()}
 <script>
 // Design (System / Hell / Dunkel) sofort setzen, damit die Seite nicht kurz hell aufblitzt.
 try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark") document.documentElement.dataset.theme = d; }} catch (e) {{}}
@@ -257,6 +296,7 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
   zeige(gemerkt || browser);
 }})();
 </script>
+<script src="kochhilfe.js"></script>
 </body>
 </html>
 """

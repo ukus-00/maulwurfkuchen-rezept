@@ -5,6 +5,7 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 - Inhalt ändern: `rezept.json` bearbeiten
 - Neu bauen: `python3 werkzeuge/bauen.py` (erzeugt `index.html`, `rezept.pdf`, `recipe-en.pdf`, `qr-code.png`), danach `python3 werkzeuge/aushang.py` (A4-Aushang)
 - Website: https://maulwurfcake.de/
+- Design (Kochbuch-Stil): Farben und Schriften in `style.css`, Schriften Playfair Display und Inter liegen selbst gehostet in `schriften/` (SIL Open Font License, keine Verbindung zu Google). Drucken und Kochmodus (Bildschirm bleibt an) in `kochhilfe.js`.
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
 - Mail an Nico bei neuer Bewertung: Edge Function in `supabase/functions/neue-bewertung/`, Einrichtung in `werkzeuge/mail-bei-bewertung.md`

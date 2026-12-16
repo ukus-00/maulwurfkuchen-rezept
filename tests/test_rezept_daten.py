@@ -35,10 +35,11 @@ def test_platzhalter_fuer_sterne_texte(rezept):
         assert "{d}" in t["schnitt"] and "{n}" in t["schnitt"]
 
 
-def test_datenschutz_text_laesst_sich_aufteilen(rezept):
-    """bauen.py teilt den Datenschutztext vor 'Nachrichten an Nico' / 'Messages to Nico'."""
-    assert " Nachrichten an Nico" in rezept["de"]["datenschutz"]
-    assert " Messages to Nico" in rezept["en"]["datenschutz"]
+def test_datenschutz_hinweis_hat_alle_teile(rezept):
+    """Der kurze Hinweis im Seitenfuß besteht aus drei Teilen: allgemein, Supabase, Web3Forms."""
+    for sp in SPRACHEN:
+        for feld in ("datenschutz", "datenschutz_db", "datenschutz_formular"):
+            assert rezept[sp][feld].strip(), f"{sp}.{feld} fehlt"
 
 
 def test_website_adresse_ist_https(rezept):

@@ -90,7 +90,7 @@
         {
           "titel": "11. Speicherung in deinem Browser",
           "text": [
-            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast, ob du schon bewertet hast und, falls du die Krümel-Jagd spielst, deinen Rekord und deinen zuletzt eingetragenen Namen sowie den Ort, den du auf der Nachbacker-Karte eingetragen hast. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
+            "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast, ob die Schokostreusel an sind, ob du schon bewertet hast, welche Backform und Menge du im Portionsrechner eingestellt und welche Zutaten du abgehakt hast. Falls du die Krümel-Jagd spielst, kommen dein Rekord und dein zuletzt eingetragener Name dazu, außerdem der Ort, den du auf der Nachbacker-Karte eingetragen hast. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
           ]
         },
         {
@@ -101,7 +101,8 @@
           ]
         }
       ]
-    }
+    },
+    "mehr_link": "Mehr in der Datenschutzerklärung"
   },
   "en": {
     "zurueck": "← Back to the recipe",
@@ -190,7 +191,7 @@
         {
           "titel": "11. Storage in your browser",
           "text": [
-            "The page remembers in your browser's storage (localStorage) which language and design you chose, whether you have already rated and, if you play Crumb Hunt, your record and the name you last entered, and the place you added to the bake-along map. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
+            "The page remembers in your browser's storage (localStorage) which language and design you chose, whether the chocolate sprinkles are on, whether you have already rated, which pan and amount you set in the portion calculator and which ingredients you ticked off. If you play Crumb Hunt, your record and the name you last entered are added, as well as the place you added to the bake-along map. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
           ]
         },
         {
@@ -201,6 +202,7 @@
           ]
         }
       ]
-    }
+    },
+    "mehr_link": "More in the privacy policy"
   }
 }

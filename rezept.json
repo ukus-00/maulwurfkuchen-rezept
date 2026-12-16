@@ -149,7 +149,7 @@
     "kochmodus_fehlt": "Dein Browser kann den Bildschirm leider nicht wach halten. Die Schrift ist trotzdem größer.",
     "quelle_text": "Rezept nach",
     "gruss": "Frohe Weihnachten!",
-    "datenschutz": "Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.",
+    "datenschutz": "Datenschutz: Diese Seite zählt Besuche, Downloads und die Nutzung einzelner Funktionen anonym mit GoatCounter, ohne Cookies. Der Rezept-Chatbot antwortet direkt im Browser und verschickt keine Fragen. Einstellungen wie Sprache, Design oder Einkaufsliste merkt sich nur dein Browser.",
     "eckdaten": [
       {
         "name": "Gesamtzeit",
@@ -233,7 +233,8 @@
     "schnitt": "Ø {d} von 5 Sternen · {n} Bewertungen",
     "schnitt_eins": "Ø {d} von 5 Sternen · 1 Bewertung",
     "schnitt_leer": "Noch keine Bewertungen – mach den Anfang!",
-    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt.",
+    "datenschutz_db": "Bewertungen (Sterne und optionaler Kommentar, ohne Namen), Einträge in die Bestenliste der Krümel-Jagd (Name und Punkte, öffentlich sichtbar) und Orte auf der Nachbacker-Karte (ohne Namen) werden bei Supabase gespeichert.",
+    "datenschutz_formular": "Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.",
     "chat_name": "Maulwurf",
     "chat_knopf": "Frag den Maulwurf",
     "chat_rolle": "Dein Rezept-Helfer",
@@ -308,7 +309,7 @@
     "kochmodus_fehlt": "Your browser can't keep the screen awake, but the text is larger now.",
     "quelle_text": "Recipe based on",
     "gruss": "Merry Christmas!",
-    "datenschutz": "Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.",
+    "datenschutz": "Privacy: this page counts visits, downloads and the use of individual features anonymously with GoatCounter, without cookies. The recipe chatbot answers directly in your browser and does not send your questions anywhere. Settings such as language, design or shopping list are only remembered by your browser.",
     "eckdaten": [
       {
         "name": "Total time",
@@ -392,7 +393,8 @@
     "schnitt": "Ø {d} out of 5 stars · {n} ratings",
     "schnitt_eins": "Ø {d} out of 5 stars · 1 rating",
     "schnitt_leer": "No ratings yet – be the first!",
-    "datenschutz_db": "Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly.",
+    "datenschutz_db": "Ratings (stars and optional comment, no names), Crumb Hunt leaderboard entries (name and score, shown publicly) and places on the bake-along map (no names) are stored at Supabase.",
+    "datenschutz_formular": "Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.",
     "chat_name": "Mole",
     "chat_knopf": "Ask Mole",
     "chat_rolle": "Your recipe helper",

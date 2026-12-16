@@ -8,11 +8,12 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 - Design (Kochbuch-Stil): Farben und Schriften in `style.css`, Schriften Playfair Display und Inter liegen selbst gehostet in `schriften/` (SIL Open Font License, keine Verbindung zu Google). Drucken und Kochmodus (Bildschirm bleibt an) in `kochhilfe.js`.
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
+- Rezept-Chatbot „Maulwurf“ (EN: „Mole“), beantwortet Fragen zum Rezept ohne KI und kostenlos aus `faq.json` und `rezept.json`: Logik in `maulwurf.js`, Anleitung in `werkzeuge/maulwurf-chat.md`
 - Mail an Nico bei neuer Bewertung: Edge Function in `supabase/functions/neue-bewertung/`, Einrichtung in `werkzeuge/mail-bei-bewertung.md`
 
 ## Tests
 
-Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico) und den Admin-Bereich. Supabase, GoatCounter und Web3Forms werden dabei nur simuliert, echte Daten bleiben unberührt.
+Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico, Chatbot) und den Admin-Bereich. Supabase, GoatCounter und Web3Forms werden dabei nur simuliert, echte Daten bleiben unberührt.
 
 ```
 pip install -r tests/requirements.txt
@@ -20,3 +21,9 @@ python3 -m pytest tests
 ```
 
 Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Actions“). Schlägt `test_index_html_ist_aktuell` fehl, wurde `rezept.json` geändert, ohne `python3 werkzeuge/bauen.py` laufen zu lassen.
+
+## Portionsrechner, Einkaufsliste und Vorschau beim Teilen
+
+- Backformen, Texte und Einzahl/Mehrzahl (z. B. „Ei“/„Eier“) stehen in `rezept.json` unter `rechner`, die Logik in `rechner.js`, das Aussehen in `rechner.css`.
+- `bauen.py` erzeugt neben `index.html` auch `en.html`: gleiche Seite, startet auf Englisch und hat eine englische Vorschau beim Teilen. Englische Links also als https://maulwurfcake.de/en.html teilen.
+- Texte der Vorschau stehen in `rezept.json` unter `teilen`. Die Vorschaubilder (`fotos/teilen-de.jpg`, `fotos/teilen-en.jpg`) neu erzeugen mit `python3 werkzeuge/teilen_bilder.py`.

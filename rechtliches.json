@@ -15,21 +15,50 @@
       "abschnitte": [
         {
           "titel": "Angaben gemäß § 5 DDG",
-          "text": ["{anbieter}"]
+          "text": [
+            "{anbieter}"
+          ]
         },
         {
           "titel": "Kontakt",
-          "text": ["E-Mail: {email}"]
+          "text": [
+            "E-Mail: {email}"
+          ]
         },
         {
           "titel": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
-          "text": ["{name}, Anschrift wie oben."]
+          "text": [
+            "{name}, Anschrift wie oben."
+          ]
         },
         {
-          "titel": "Hinweis",
+          "titel": "Bildrechte",
           "text": [
-            "Dies ist eine private, nicht kommerzielle Website mit einem Kuchenrezept für die Weihnachtsfeier im KAOS Berlin. Das Rezept ist nachgebacken nach einer Vorlage von einfachbacken.de.",
-            "Für die Inhalte verlinkter fremder Websites sind ausschließlich deren Betreiber verantwortlich."
+            "Die Fotos auf dieser Website stammen von Nico. Das Logo gehört dem KAOS Berlin (Kreative Arbeitsgemeinschaft Oberschöneweide). Das Rezept ist nachgebacken nach einer Vorlage von einfachbacken.de."
+          ]
+        },
+        {
+          "titel": "Verbraucherstreitbeilegung",
+          "text": [
+            "Dies ist eine private, nicht kommerzielle Website. Ich bin weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+          ]
+        },
+        {
+          "titel": "Haftung für Inhalte",
+          "text": [
+            "Die Inhalte dieser Seite wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität kann ich trotzdem keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Ich bin aber nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Hinweisen auf rechtswidrige Inhalte zu suchen. Sobald ich von einer konkreten Rechtsverletzung erfahre, entferne ich den betreffenden Inhalt umgehend."
+          ]
+        },
+        {
+          "titel": "Haftung für Links",
+          "text": [
+            "Diese Seite enthält Links zu fremden Websites, auf deren Inhalte ich keinen Einfluss habe. Für diese Inhalte ist immer der jeweilige Anbieter oder Betreiber verantwortlich. Beim Setzen der Links waren keine Rechtsverstöße erkennbar. Werden mir Rechtsverletzungen bekannt, entferne ich den betreffenden Link umgehend."
+          ]
+        },
+        {
+          "titel": "Urheberrecht",
+          "text": [
+            "Texte und Fotos auf dieser Seite unterliegen dem deutschen Urheberrecht. Für private, nicht kommerzielle Zwecke darfst du das Rezept gern ausdrucken, herunterladen und weitergeben. Jede darüber hinausgehende Verwendung, insbesondere der Fotos, braucht meine vorherige Zustimmung. Inhalte Dritter sind als solche gekennzeichnet. Solltest du trotzdem auf eine Urheberrechtsverletzung stoßen, gib mir bitte Bescheid. Ich entferne den Inhalt dann umgehend."
           ]
         }
       ]
@@ -38,7 +67,15 @@
       "titel": "Datenschutzerklärung",
       "abschnitte": [
         {
-          "titel": "1. Verantwortlicher",
+          "titel": "1. Datenschutz",
+          "text": [
+            "Der Schutz deiner persönlichen Daten ist mir wichtig. Diese Website ist ein privates, nicht kommerzielles Rezeptangebot. Sie verwendet keine Cookies, keine Werbung und keine Benutzerkonten für Besucher. Grundlage dieser Erklärung sind die Datenschutz-Grundverordnung (DSGVO) und das deutsche Datenschutzrecht.",
+            "Bitte beachte, dass die Datenübertragung im Internet, zum Beispiel per E-Mail, Sicherheitslücken aufweisen kann. Ein lückenloser Schutz vor dem Zugriff durch Dritte ist nicht möglich. Die Seite wird verschlüsselt über HTTPS ausgeliefert.",
+            "Der Nutzung der im Impressum veröffentlichten Kontaktdaten zur Zusendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterial widerspreche ich hiermit."
+          ]
+        },
+        {
+          "titel": "2. Verantwortlicher",
           "text": [
             "Verantwortlich für die Datenverarbeitung auf dieser Website ist:",
             "{anbieter}",
@@ -46,13 +83,14 @@
           ]
         },
         {
-          "titel": "2. Überblick",
+          "titel": "3. Personenbezogene Daten",
           "text": [
-            "Diese Website ist ein privates, nicht kommerzielles Rezeptangebot. Sie verwendet keine Cookies, keine Werbung und keine Benutzerkonten für Besucher. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite und für die freiwilligen Funktionen (Sterne-Bewertung und Nachricht an Nico) nötig ist."
+            "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung oder einer Nachricht an Nico. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
+            "Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck nötig ist. Sie werden weder verkauft noch für Werbung genutzt. An Behörden werden sie nur weitergegeben, wenn eine gesetzliche Pflicht dazu besteht."
           ]
         },
         {
-          "titel": "3. Hosting bei GitHub Pages",
+          "titel": "4. Hosting bei GitHub Pages",
           "text": [
             "Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei, die verweisende Seite sowie Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern und vor Missbrauch zu schützen.",
             "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).",
@@ -60,7 +98,7 @@
           ]
         },
         {
-          "titel": "4. Besucherstatistik mit GoatCounter",
+          "titel": "5. Besucherstatistik mit GoatCounter",
           "text": [
             "Um zu sehen, wie oft die Seite aufgerufen und das PDF heruntergeladen wird und wie viele Sterne vergeben werden, nutze ich GoatCounter. GoatCounter wird von Martin Tournoij in Irland betrieben, die Server stehen bei der Hetzner Online GmbH in Deutschland und Finnland. Dafür lädt die Seite ein kleines Skript von gc.zgo.at.",
             "GoatCounter setzt keine Cookies und speichert nichts auf deinem Gerät. Aus IP-Adresse und Browserkennung wird nur kurzzeitig im Arbeitsspeicher (höchstens 8 Stunden) eine zufällige Kennung gebildet, damit wiederholte Aufrufe nicht mehrfach gezählt werden. Dauerhaft gespeichert werden nur zusammengefasste Zahlen, etwa Seitenaufrufe, Browser, Betriebssystem, Bildschirmbreite, Sprache, Land und verweisende Seite. Die IP-Adresse selbst wird nicht gespeichert.",
@@ -68,7 +106,7 @@
           ]
         },
         {
-          "titel": "5. Sterne-Bewertungen",
+          "titel": "6. Sterne-Bewertungen",
           "text": [
             "Wenn du den Kuchen bewertest, werden die Anzahl der Sterne, dein freiwilliger Kommentar, die eingestellte Sprache der Seite und der Zeitpunkt in einer Datenbank bei Supabase gespeichert (Supabase, Inc., USA). Nach deinem Namen wird nicht gefragt. Bitte schreib deshalb auch keine persönlichen Angaben in den Kommentar. Öffentlich angezeigt werden nur der Durchschnitt und die Anzahl der Bewertungen. Die einzelnen Bewertungen sieht nur Nico.",
             "Bei jeder neuen Bewertung schickt Supabase Nico eine Benachrichtigung mit Sternen, Kommentar, Sprache und Zeitpunkt per E-Mail. Für den Versand wird der Dienst Resend genutzt (Resend, USA).",
@@ -77,7 +115,7 @@
           ]
         },
         {
-          "titel": "6. Nachricht an Nico",
+          "titel": "7. Nachricht an Nico",
           "text": [
             "Über das Formular „Nachricht an Nico“ kannst du ihm freiwillig eine kurze Nachricht schicken. Dein Name (ein Spitzname reicht) und deine Nachricht werden über den Dienst Web3Forms (Web3Creative, Indien) per E-Mail an Nico weitergeleitet und nicht veröffentlicht. Web3Forms nutzt dafür unter anderem Server von Amazon Web Services, Cloudflare und Hetzner und bewahrt Einsendungen nach eigenen Angaben bis zu drei Jahre auf.",
             "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, deine Nachricht zu empfangen und beantworten zu können. Die Übermittlung in Länder außerhalb der EU erfolgt auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO), die Web3Forms in seinem Auftragsverarbeitungsvertrag anbietet. Nico löscht Nachrichten, sobald sie nicht mehr gebraucht werden.",
@@ -85,13 +123,13 @@
           ]
         },
         {
-          "titel": "7. Speicherung in deinem Browser",
+          "titel": "8. Speicherung in deinem Browser",
           "text": [
             "Die Seite merkt sich im Speicher deines Browsers (localStorage), welche Sprache und welches Design du gewählt hast und ob du schon bewertet hast. Diese Angaben bleiben auf deinem Gerät und werden nicht übertragen. Sie sind nötig, damit die Seite so funktioniert, wie du es eingestellt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit über die Einstellungen deines Browsers löschen."
           ]
         },
         {
-          "titel": "8. Deine Rechte",
+          "titel": "9. Auskunftsrecht und weitere Rechte",
           "text": [
             "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du jederzeit Widerspruch einlegen (Art. 21). Schreib dazu einfach an {email}. Da Bewertungen ohne Namen gespeichert werden, kann eine einzelne Bewertung allerdings meist keiner Person zugeordnet werden.",
             "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit: https://www.datenschutz-berlin.de"
@@ -111,21 +149,50 @@
       "abschnitte": [
         {
           "titel": "Information pursuant to § 5 DDG (German Digital Services Act)",
-          "text": ["{anbieter}"]
+          "text": [
+            "{anbieter}"
+          ]
         },
         {
           "titel": "Contact",
-          "text": ["Email: {email}"]
+          "text": [
+            "Email: {email}"
+          ]
         },
         {
           "titel": "Responsible for the content pursuant to § 18 (2) MStV",
-          "text": ["{name}, address as above."]
+          "text": [
+            "{name}, address as above."
+          ]
         },
         {
-          "titel": "Note",
+          "titel": "Image credits",
           "text": [
-            "This is a private, non-commercial website with a cake recipe for the KAOS Berlin Christmas party. The recipe is based on one from einfachbacken.de.",
-            "The operators of linked external websites are solely responsible for their content."
+            "The photos on this website are by Nico. The logo belongs to KAOS Berlin (Kreative Arbeitsgemeinschaft Oberschöneweide). The recipe is based on one from einfachbacken.de."
+          ]
+        },
+        {
+          "titel": "Consumer dispute resolution",
+          "text": [
+            "This is a private, non-commercial website. I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+          ]
+        },
+        {
+          "titel": "Liability for content",
+          "text": [
+            "The content of this page was created with care. Nevertheless, I cannot guarantee that it is correct, complete or up to date. As a service provider I am responsible for my own content under general law. However, I am not obliged to monitor third-party information transmitted or stored here, or to search for signs of illegal content. As soon as I learn of a specific legal violation, I will remove the content concerned immediately."
+          ]
+        },
+        {
+          "titel": "Liability for links",
+          "text": [
+            "This page contains links to external websites whose content I have no control over. The respective provider or operator is always responsible for that content. No legal violations were apparent when the links were set. If I become aware of any, I will remove the link concerned immediately."
+          ]
+        },
+        {
+          "titel": "Copyright",
+          "text": [
+            "Texts and photos on this page are subject to German copyright law. You are welcome to print, download and share the recipe for private, non-commercial purposes. Any other use, in particular of the photos, requires my prior consent. Third-party content is marked as such. Should you nevertheless come across a copyright infringement, please let me know and I will remove the content immediately."
           ]
         }
       ]
@@ -134,7 +201,15 @@
       "titel": "Privacy policy",
       "abschnitte": [
         {
-          "titel": "1. Controller",
+          "titel": "1. Data protection",
+          "text": [
+            "Protecting your personal data matters to me. This website is a private, non-commercial recipe page. It uses no cookies, no advertising and no user accounts for visitors. This policy is based on the General Data Protection Regulation (GDPR) and German data protection law.",
+            "Please note that data transmission over the internet, for example by email, can have security gaps. Complete protection against access by third parties is not possible. The page is delivered encrypted via HTTPS.",
+            "I hereby object to the use of the contact details published in the legal notice for sending unsolicited advertising and information material."
+          ]
+        },
+        {
+          "titel": "2. Controller",
           "text": [
             "The controller responsible for data processing on this website is:",
             "{anbieter}",
@@ -142,13 +217,14 @@
           ]
         },
         {
-          "titel": "2. Overview",
+          "titel": "3. Personal data",
           "text": [
-            "This website is a private, non-commercial recipe page. It uses no cookies, no advertising and no user accounts for visitors. Personal data is only processed as far as necessary to deliver the page and for the optional features (star rating and message to Nico)."
+            "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating or a message to Nico. The sections below describe exactly what data that is.",
+            "Data is only kept as long as necessary for the respective purpose. It is neither sold nor used for advertising. It is only passed on to authorities where there is a legal obligation to do so."
           ]
         },
         {
-          "titel": "3. Hosting on GitHub Pages",
+          "titel": "4. Hosting on GitHub Pages",
           "text": [
             "The website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When you open the page, GitHub processes technically necessary data, in particular your IP address, date and time, the requested file, the referring page, and your browser and operating system. This is needed to deliver the page and protect it against abuse.",
             "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is providing the website securely and reliably. Data may be transferred to the USA in the process. GitHub is certified under the EU-US Data Privacy Framework, which is covered by an adequacy decision of the European Commission (Art. 45 GDPR).",
@@ -156,7 +232,7 @@
           ]
         },
         {
-          "titel": "4. Visitor statistics with GoatCounter",
+          "titel": "5. Visitor statistics with GoatCounter",
           "text": [
             "To see how often the page is visited, how often the PDF is downloaded and how many stars are given, I use GoatCounter. GoatCounter is run by Martin Tournoij in Ireland; its servers are operated by Hetzner Online GmbH in Germany and Finland. For this, the page loads a small script from gc.zgo.at.",
             "GoatCounter sets no cookies and stores nothing on your device. Your IP address and browser identifier are only used briefly in memory (for at most 8 hours) to create a random ID so that repeated visits are not counted twice. Only aggregated numbers are stored permanently, such as page views, browser, operating system, screen width, language, country and referring page. The IP address itself is not stored.",
@@ -164,7 +240,7 @@
           ]
         },
         {
-          "titel": "5. Star ratings",
+          "titel": "6. Star ratings",
           "text": [
             "When you rate the cake, the number of stars, your optional comment, the language of the page and the time are stored in a database at Supabase (Supabase, Inc., USA). You are not asked for your name, so please don't put any personal details in the comment either. Only the average and the number of ratings are shown publicly. Only Nico can see the individual ratings.",
             "For each new rating, Supabase sends Nico a notification by email with the stars, comment, language and time. The Resend service is used to send it (Resend, USA).",
@@ -173,7 +249,7 @@
           ]
         },
         {
-          "titel": "6. Message to Nico",
+          "titel": "7. Message to Nico",
           "text": [
             "Using the “Message to Nico” form you can send him a short message if you like. Your name (a nickname is fine) and your message are forwarded to Nico by email via the Web3Forms service (Web3Creative, India) and are not published. Web3Forms uses servers from Amazon Web Services, Cloudflare and Hetzner, among others, and according to its own information keeps submissions for up to three years.",
             "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is receiving and being able to reply to your message. Transfers to countries outside the EU are based on the EU Standard Contractual Clauses (Art. 46 GDPR), which Web3Forms offers in its data processing agreement. Nico deletes messages once they are no longer needed.",
@@ -181,13 +257,13 @@
           ]
         },
         {
-          "titel": "7. Storage in your browser",
+          "titel": "8. Storage in your browser",
           "text": [
             "The page remembers in your browser's storage (localStorage) which language and design you chose and whether you have already rated. This stays on your device and is not transmitted. It is needed so that the page works the way you set it up (§ 25(2) no. 2 TDDDG). You can delete it at any time in your browser settings."
           ]
         },
         {
-          "titel": "8. Your rights",
+          "titel": "9. Right of access and other rights",
           "text": [
             "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). You can object at any time to processing based on Art. 6(1)(f) GDPR (Art. 21). Just write to {email}. Since ratings are stored without names, however, a single rating usually cannot be linked to a person.",
             "You can also lodge a complaint with a data protection supervisory authority, for example the Berlin Commissioner for Data Protection and Freedom of Information: https://www.datenschutz-berlin.de"

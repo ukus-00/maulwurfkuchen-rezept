@@ -1,7 +1,6 @@
 """Baut aus rezept.json die zweisprachige Website (index.html), die PDFs
 (rezept.pdf auf Deutsch, recipe-en.pdf auf Englisch) und den QR-Code,
-aus rechtliches.json das Impressum (impressum.html) und die Datenschutzerklärung
-(datenschutz.html).
+aus rechtliches.json die Datenschutzerklärung (datenschutz.html).
 
 Aufruf im Hauptordner:  python3 werkzeuge/bauen.py
 """
@@ -99,7 +98,7 @@ def block(sp):
 <footer>
   <p>{e(t["quelle_text"])} <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. {e(t["gruss"])}</p>
   {ds}
-  <p class="rechtliches"><a href="impressum.html">{e(rl[sp]["impressum_link"])}</a> · <a href="datenschutz.html">{e(rl[sp]["datenschutz_link"])}</a></p>
+  <p class="rechtliches"><a href="datenschutz.html">{e(rl[sp]["datenschutz_link"])}</a></p>
 </footer>
 </div>"""
 
@@ -267,16 +266,13 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 """
 (ORDNER / "index.html").write_text(seite, encoding="utf-8")
 
-# ---------- Impressum und Datenschutz ----------
+# ---------- Datenschutzerklärung ----------
 def absatz(text, sp):
     """Ein Absatz aus rechtliches.json: Platzhalter einsetzen, Links klickbar machen."""
     a = rl["angaben"]
     fehlt = f'<mark>{e(rl[sp]["platzhalter"])}</mark>'
     name = e(a["name"]) if a["name"].strip() else fehlt
     mail = f'<a href="mailto:{e(a["email"])}">{e(a["email"])}</a>' if a["email"].strip() else fehlt
-    if text == "{anbieter}":
-        zeilen = [name] + ([e(z) for z in a["anschrift"]] if a["anschrift"] else [fehlt])
-        return f'<p class="anschrift">{"<br>".join(zeilen)}</p>'
     t = re.sub(r"(https://[^\s,;)]+[^\s,;).])", r'<a href="\1">\1</a>', e(text))
     return "<p>" + ohne_umbruch(t).replace("{name}", name).replace("{email}", mail) + "</p>"
 
@@ -304,7 +300,7 @@ def rechtsseite(art):
   <p class="klein">{e(t["stand"])}</p>
 </main>
 <footer>
-  <p class="rechtliches"><a href="./">{e(r[sp]["titel"])}</a> · <a href="impressum.html">{e(t["impressum_link"])}</a> · <a href="datenschutz.html">{e(t["datenschutz_link"])}</a></p>
+  <p class="rechtliches"><a href="./">{e(r[sp]["titel"])}</a> · <a href="datenschutz.html">{e(t["datenschutz_link"])}</a></p>
 </footer>
 </div>
 """
@@ -348,7 +344,6 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
 """
 
 
-(ORDNER / "impressum.html").write_text(rechtsseite("impressum"), encoding="utf-8")
 (ORDNER / "datenschutz.html").write_text(rechtsseite("datenschutz"), encoding="utf-8")
 
 # ---------- PDFs ----------
@@ -382,4 +377,4 @@ qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=2
 qr.add_data(r["website_url"])
 qr.make(fit=True)
 qr.make_image(fill_color="black", back_color="white").save(ORDNER / "qr-code.png")
-print("Fertig: index.html, impressum.html, datenschutz.html, rezept.pdf, recipe-en.pdf, qr-code.png")
+print("Fertig: index.html, datenschutz.html, rezept.pdf, recipe-en.pdf, qr-code.png")

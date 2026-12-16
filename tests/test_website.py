@@ -208,10 +208,9 @@ def test_handy_ansicht_ohne_seitliches_scrollen(browser, server):
 
 
 @pytest.mark.parametrize("sp,link,titel", [
-    ("de", "Impressum", "Impressum"), ("de", "Datenschutz", "Datenschutzerklärung"),
-    ("en", "Legal notice", "Legal notice (Impressum)"), ("en", "Privacy policy", "Privacy policy"),
+    ("de", "Datenschutz", "Datenschutzerklärung"), ("en", "Privacy policy", "Privacy policy"),
 ])
-def test_impressum_und_datenschutz_verlinkt(page, server, netz, sp, link, titel):
+def test_datenschutz_verlinkt(page, server, netz, sp, link, titel):
     fehler = oeffnen(page, server, netz)
     page.click(f'[data-wahl="{sp}"]')
     page.locator(f'.sprache[data-sprache="{sp}"] footer').get_by_role("link", name=link).click()

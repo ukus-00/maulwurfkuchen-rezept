@@ -213,7 +213,7 @@ def test_handy_ansicht_ohne_seitliches_scrollen(browser, server):
 def test_datenschutz_verlinkt(page, server, netz, sp, link, titel):
     fehler = oeffnen(page, server, netz)
     page.click(f'[data-wahl="{sp}"]')
-    page.locator(f'.sprache[data-sprache="{sp}"] footer').get_by_role("link", name=link).click()
+    page.locator(f'.sprache[data-sprache="{sp}"] footer').get_by_role("link", name=link, exact=True).click()
     block = page.locator(f'.sprache[data-sprache="{sp}"]')
     expect(block.locator("h1")).to_have_text(titel)
     expect(block.locator("section.karte").first).to_be_visible()

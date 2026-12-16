@@ -218,9 +218,11 @@ def block(sp):
     ) + einkauf_knoepfe(sp)
     sch = "".join(f"<li>{e(s)}</li>" for s in t["schritte"])
     datei, name = PDF[sp]
-    teile = t["datenschutz"].replace(" Messages to Nico", "|Messages to Nico").replace(" Nachrichten an Nico", "|Nachrichten an Nico").split("|")
-    ds = (f'<p class="klein">{e(teile[0])} <span class="nur-mit-db" hidden>{e(t["datenschutz_db"])}</span> '
-          f'<span class="nur-mit-formular" hidden>{e(teile[1])}</span></p>') if gc else ""
+    # Kurzer Datenschutz-Hinweis im Seitenfuß. Teile zu Supabase und Web3Forms erscheinen nur,
+    # wenn der jeweilige Dienst eingerichtet ist (gleiche Logik wie die Funktionen selbst).
+    ds = (f'<p class="klein datenschutz-kurz">{e(t["datenschutz"])} <span class="nur-mit-db" hidden>{e(t["datenschutz_db"])}</span> '
+          f'<span class="nur-mit-formular" hidden>{e(t["datenschutz_formular"])}</span> '
+          f'<a href="datenschutz.html">{e(rl[sp]["mehr_link"])}</a></p>') if gc else ""
     held = (f'<figure class="held"><img src="{r["foto_fertig"]}" alt="{e(t["foto_fertig_alt"])}" loading="lazy">'
             f'<figcaption>{e(t["foto_fertig_text"])}</figcaption></figure>') if r.get("foto_fertig") else ""
     bilder = "".join(

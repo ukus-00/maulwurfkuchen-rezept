@@ -14,7 +14,7 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 
 ## Tests
 
-Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico, Chatbot) und den Admin-Bereich. Supabase, GoatCounter und Web3Forms werden dabei nur simuliert, echte Daten bleiben unberührt.
+Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico, Chatbot, Portionsrechner, Kochbuch-Design) und den Admin-Bereich. Dazu kommen übergreifende Prüfungen in `tests/test_qualitaet.py` (keine fremden Server ohne Eintrag in der Datenschutzerklärung, Handy-Ansicht ab 320 Pixel Breite, alt-Texte, Fotogrößen, Datenbank-Regeln) und die Mail-Funktion in `tests/neue_bewertung_test.ts` (braucht [Deno](https://deno.com), wird lokal sonst übersprungen). Supabase, GoatCounter, Web3Forms und Resend werden dabei nur simuliert, echte Daten bleiben unberührt.
 
 ```
 pip install -r tests/requirements.txt

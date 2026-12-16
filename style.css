@@ -227,6 +227,8 @@ footer a { color: var(--gruen-text); }
 /* ---------- Datenschutzerklärung ---------- */
 header.schmal { padding: 3.6rem 1.25rem 1.5rem; }
 header.schmal a { color: #fff; }
+/* Lange Wörter wie „Datenschutzerklärung“ passen sonst nicht aufs Handy. */
+header.schmal h1 { font-size: clamp(1.8rem, 7.5vw, 3.2rem); hyphens: auto; overflow-wrap: break-word; }
 main.text { max-width: 760px; }
 main.text h2 { font-size: 1.15rem; }
 main.text p { overflow-wrap: anywhere; }

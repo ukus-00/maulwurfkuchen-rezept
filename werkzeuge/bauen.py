@@ -22,6 +22,15 @@ gc = r.get("goatcounter_code", "").strip()
 
 
 # ---------- Website ----------
+# Kleiner Maulwurf als Bild für den Chat (selbst gezeichnet, kein externes Bild nötig).
+MAULWURF = ('<svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true">'
+            '<ellipse cx="32" cy="38" rx="24" ry="20" fill="#4a3b33"/>'
+            '<ellipse cx="32" cy="44" rx="13" ry="9" fill="#6b574b"/>'
+            '<circle cx="23" cy="33" r="3" fill="#fff"/><circle cx="41" cy="33" r="3" fill="#fff"/>'
+            '<circle cx="23.6" cy="33.6" r="1.6" fill="#111"/><circle cx="41.6" cy="33.6" r="1.6" fill="#111"/>'
+            '<ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/>'
+            '<path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            '<path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg>')
 def block(sp):
     t = r[sp]
     eck = "".join(f'<div class="eck"><span>{e(x["name"])}</span><strong>{e(x["wert"])}</strong></div>' for x in t["eckdaten"])
@@ -56,6 +65,21 @@ def block(sp):
     </form>
     <p class="danke gb-danke" hidden>{e(t["gb_danke"])}</p>
   </section>"""
+    vorschlaege = "".join(f'<button type="button">{e(v)}</button>' for v in t["chat_beispiele"])
+    chat = f"""<div class="chat nur-mit-chat" hidden data-sprache="{sp}" data-denkt="{e(t["chat_denkt"])}" data-fehler="{e(t["chat_fehler"])}" data-zu-viele="{e(t["chat_zu_viele"])}">
+  <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-{sp}">{MAULWURF}<span>{e(t["chat_knopf"])}</span></button>
+  <section class="chat-fenster" id="chat-{sp}" hidden aria-label="{e(t["chat_name"])}">
+    <div class="chat-kopf">{MAULWURF}<div><strong>{e(t["chat_name"])}</strong><span>{e(t["chat_rolle"])}</span></div>
+      <button type="button" class="chat-zu" aria-label="{e(t["chat_schliessen"])}">×</button></div>
+    <div class="chat-verlauf" aria-live="polite"><p class="chat-msg bot">{e(t["chat_hallo"])}</p></div>
+    <div class="chat-vorschlaege">{vorschlaege}</div>
+    <form class="chat-form">
+      <input name="frage" required maxlength="500" autocomplete="off" placeholder="{e(t["chat_platzhalter"])}" aria-label="{e(t["chat_platzhalter"])}">
+      <button type="submit" class="knopf">{e(t["chat_senden"])}</button>
+    </form>
+    <p class="chat-hinweis">{e(t["chat_hinweis"])}</p>
+  </section>
+</div>"""
     galerie = f'<section class="karte"><h2>{e(t["galerie_titel"])}</h2><div class="galerie">{bilder}</div></section>' if bilder else ""
     return f"""<div class="sprache" lang="{sp}" data-sprache="{sp}">
 <header>
@@ -96,6 +120,7 @@ def block(sp):
   <p>{e(t["quelle_text"])} <a href="{e(r["quelle_url"])}">{e(r["quelle_name"])}</a>. {e(t["gruss"])}</p>
   {ds}
 </footer>
+{chat}
 </div>"""
 
 
@@ -235,6 +260,67 @@ try {{ var d = localStorage.getItem("design"); if (d === "light" || d === "dark"
         .catch(function () {{ status.textContent = f.dataset.fehler; knopf.disabled = false; }});
     }});
   }});
+  // ---------- Rezept-Chatbot (Maulwurf / Mole) ----------
+  // Nur aktiv, wenn in supabase-einstellungen.js MAULWURF_CHAT = true steht
+  // und die Edge Function "maulwurf-chat" bei Supabase eingerichtet ist (werkzeuge/maulwurf-chat.md).
+  if (DB && window.MAULWURF_CHAT === true) {{
+    var chatUrl = window.SUPABASE_URL.replace(/\\/$/, "") + "/functions/v1/maulwurf-chat";
+    document.querySelectorAll(".chat").forEach(function (c) {{
+      c.hidden = false;
+      var knopf = c.querySelector(".chat-knopf"), fenster = c.querySelector(".chat-fenster");
+      var verlauf = c.querySelector(".chat-verlauf"), form = c.querySelector(".chat-form");
+      var feld = form.querySelector("input"), senden = form.querySelector("button");
+      var gespraech = [];
+      function auf(offen) {{
+        fenster.hidden = !offen; knopf.hidden = offen;
+        knopf.setAttribute("aria-expanded", offen);
+        if (offen) feld.focus(); else knopf.focus();
+      }}
+      knopf.addEventListener("click", function () {{ auf(true); }});
+      c.querySelector(".chat-zu").addEventListener("click", function () {{ auf(false); }});
+      fenster.addEventListener("keydown", function (ev) {{ if (ev.key === "Escape") auf(false); }});
+      function blase(text, art) {{
+        var p = document.createElement("p");
+        p.className = "chat-msg " + art; p.textContent = text;
+        verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight;
+        return p;
+      }}
+      function frage(text) {{
+        text = text.trim();
+        if (!text || senden.disabled) return;
+        c.querySelector(".chat-vorschlaege").hidden = true;
+        blase(text, "gast");
+        gespraech.push({{ rolle: "user", text: text }});
+        feld.value = ""; senden.disabled = true; feld.disabled = true;
+        var warte = blase(c.dataset.denkt, "bot denkt");
+        if (window.goatcounter && window.goatcounter.count) {{
+          window.goatcounter.count({{ path: "chat-frage-" + c.dataset.sprache, title: "Chat-Frage (" + c.dataset.sprache.toUpperCase() + ")", event: true, no_session: true }});
+        }}
+        fetch(chatUrl, {{
+          method: "POST",
+          headers: {{ apikey: window.SUPABASE_KEY, "Content-Type": "application/json" }},
+          body: JSON.stringify({{ sprache: c.dataset.sprache, nachrichten: gespraech.slice(-12) }})
+        }}).then(function (r) {{
+          if (r.status === 429) throw new Error("zu_viele");
+          return r.json().then(function (j) {{ if (!r.ok || !j.antwort) throw new Error(j.fehler || r.status); return j.antwort; }});
+        }}).then(function (antwort) {{
+          warte.remove();
+          blase(antwort, "bot");
+          gespraech.push({{ rolle: "assistant", text: antwort }});
+        }}).catch(function (fehler) {{
+          warte.remove();
+          gespraech.pop();
+          blase(fehler.message === "zu_viele" ? c.dataset.zuViele : c.dataset.fehler, "bot fehler");
+        }}).then(function () {{
+          senden.disabled = false; feld.disabled = false; feld.focus();
+        }});
+      }}
+      form.addEventListener("submit", function (ev) {{ ev.preventDefault(); frage(feld.value); }});
+      c.querySelectorAll(".chat-vorschlaege button").forEach(function (b) {{
+        b.addEventListener("click", function () {{ frage(b.textContent); }});
+      }});
+    }});
+  }}
   document.querySelectorAll("[data-wahl]").forEach(function (b) {{
     b.addEventListener("click", function () {{ zeige(b.dataset.wahl); }});
   }});

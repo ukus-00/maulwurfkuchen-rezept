@@ -71,6 +71,20 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   <p>Rezept nach <a href="https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane">einfachbacken.de</a>. Frohe Weihnachten!</p>
   <p class="klein">Datenschutz: Diese Seite zählt Besuche, PDF-Downloads und Sterne-Bewertungen anonym mit GoatCounter, ohne Cookies und ohne persönliche Daten. <span class="nur-mit-db" hidden>Bewertungen (Sterne und optionaler Kommentar, ohne Namen) werden in einer Supabase-Datenbank gespeichert; öffentlich angezeigt wird nur der Durchschnitt.</span> <span class="nur-mit-formular" hidden>Nachrichten an Nico werden über den Dienst Web3Forms per E-Mail an ihn weitergeleitet (Name und Nachricht) und nicht veröffentlicht.</span></p>
 </footer>
+<div class="chat nur-mit-chat" hidden data-sprache="de" data-denkt="Der Maulwurf gräbt nach einer Antwort …" data-fehler="Hoppla, der Maulwurf ist gerade im Tunnel verschwunden. Versuch es gleich noch einmal." data-zu-viele="Puh, so viele Fragen! Gönn dem Maulwurf eine kurze Pause und frag in ein paar Minuten weiter.">
+  <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-de"><svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="20" fill="#4a3b33"/><ellipse cx="32" cy="44" rx="13" ry="9" fill="#6b574b"/><circle cx="23" cy="33" r="3" fill="#fff"/><circle cx="41" cy="33" r="3" fill="#fff"/><circle cx="23.6" cy="33.6" r="1.6" fill="#111"/><circle cx="41.6" cy="33.6" r="1.6" fill="#111"/><ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/><path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg><span>Frag den Maulwurf</span></button>
+  <section class="chat-fenster" id="chat-de" hidden aria-label="Maulwurf">
+    <div class="chat-kopf"><svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="20" fill="#4a3b33"/><ellipse cx="32" cy="44" rx="13" ry="9" fill="#6b574b"/><circle cx="23" cy="33" r="3" fill="#fff"/><circle cx="41" cy="33" r="3" fill="#fff"/><circle cx="23.6" cy="33.6" r="1.6" fill="#111"/><circle cx="41.6" cy="33.6" r="1.6" fill="#111"/><ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/><path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg><div><strong>Maulwurf</strong><span>Dein Rezept-Helfer</span></div>
+      <button type="button" class="chat-zu" aria-label="Chat schließen">×</button></div>
+    <div class="chat-verlauf" aria-live="polite"><p class="chat-msg bot">Hallo, ich bin der Maulwurf! Frag mich alles zum Rezept: Mengenangaben, andere Wörter für eine Zutat, Ersatz oder die Schritte der Zubereitung.</p></div>
+    <div class="chat-vorschlaege"><button type="button">Was ist Sahnesteif?</button><button type="button">Mengen für eine 20-cm-Form?</button><button type="button">Wie lange muss der Kuchen kühlen?</button></div>
+    <form class="chat-form">
+      <input name="frage" required maxlength="500" autocomplete="off" placeholder="Deine Frage zum Rezept …" aria-label="Deine Frage zum Rezept …">
+      <button type="submit" class="knopf">Senden</button>
+    </form>
+    <p class="chat-hinweis">Der Maulwurf ist eine KI (Claude von Anthropic) und kann sich irren. Deine Fragen werden zur Beantwortung an Anthropic übermittelt. Bitte keine persönlichen Daten eingeben.</p>
+  </section>
+</div>
 </div>
 <div class="sprache" lang="en" data-sprache="en">
 <header>
@@ -123,6 +137,20 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   <p>Recipe based on <a href="https://www.einfachbacken.de/rezepte/maulwurfkuchen-mit-banane">einfachbacken.de</a>. Merry Christmas!</p>
   <p class="klein">Privacy: this page counts visits, PDF downloads and star ratings anonymously with GoatCounter, without cookies or personal data. <span class="nur-mit-db" hidden>Ratings (stars and optional comment, no names) are stored in a Supabase database; only the average is shown publicly.</span> <span class="nur-mit-formular" hidden>Messages to Nico are forwarded to him by email via the Web3Forms service (name and message) and are not published.</span></p>
 </footer>
+<div class="chat nur-mit-chat" hidden data-sprache="en" data-denkt="Mole is digging for an answer …" data-fehler="Oops, Mole just vanished into a tunnel. Please try again in a moment." data-zu-viele="Phew, so many questions! Give Mole a short break and ask again in a few minutes.">
+  <button type="button" class="chat-knopf" aria-expanded="false" aria-controls="chat-en"><svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="20" fill="#4a3b33"/><ellipse cx="32" cy="44" rx="13" ry="9" fill="#6b574b"/><circle cx="23" cy="33" r="3" fill="#fff"/><circle cx="41" cy="33" r="3" fill="#fff"/><circle cx="23.6" cy="33.6" r="1.6" fill="#111"/><circle cx="41.6" cy="33.6" r="1.6" fill="#111"/><ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/><path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg><span>Ask Mole</span></button>
+  <section class="chat-fenster" id="chat-en" hidden aria-label="Mole">
+    <div class="chat-kopf"><svg class="maulwurf" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="20" fill="#4a3b33"/><ellipse cx="32" cy="44" rx="13" ry="9" fill="#6b574b"/><circle cx="23" cy="33" r="3" fill="#fff"/><circle cx="41" cy="33" r="3" fill="#fff"/><circle cx="23.6" cy="33.6" r="1.6" fill="#111"/><circle cx="41.6" cy="33.6" r="1.6" fill="#111"/><ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#f29bb0"/><path d="M14 54c-4 3-7 3-9 1M50 54c4 3 7 3 9 1" stroke="#f29bb0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 20l-3-9 9 5zM46 20l3-9-9 5z" fill="#b3261e"/></svg><div><strong>Mole</strong><span>Your recipe helper</span></div>
+      <button type="button" class="chat-zu" aria-label="Close chat">×</button></div>
+    <div class="chat-verlauf" aria-live="polite"><p class="chat-msg bot">Hi, I&#x27;m Mole! Ask me anything about the recipe: amounts, other words for an ingredient, substitutes or the preparation steps.</p></div>
+    <div class="chat-vorschlaege"><button type="button">What is Sahnesteif?</button><button type="button">Amounts for a 20 cm tin?</button><button type="button">How long does the cake need to chill?</button></div>
+    <form class="chat-form">
+      <input name="frage" required maxlength="500" autocomplete="off" placeholder="Your question about the recipe …" aria-label="Your question about the recipe …">
+      <button type="submit" class="knopf">Send</button>
+    </form>
+    <p class="chat-hinweis">Mole is an AI (Claude by Anthropic) and can make mistakes. Your questions are sent to Anthropic to be answered. Please don&#x27;t enter personal data.</p>
+  </section>
+</div>
 </div>
 <script src="nachrichten-schluessel.js"></script>
 <script src="supabase-einstellungen.js"></script>
@@ -233,6 +261,67 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
         .catch(function () { status.textContent = f.dataset.fehler; knopf.disabled = false; });
     });
   });
+  // ---------- Rezept-Chatbot (Maulwurf / Mole) ----------
+  // Nur aktiv, wenn in supabase-einstellungen.js MAULWURF_CHAT = true steht
+  // und die Edge Function "maulwurf-chat" bei Supabase eingerichtet ist (werkzeuge/maulwurf-chat.md).
+  if (DB && window.MAULWURF_CHAT === true) {
+    var chatUrl = window.SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/maulwurf-chat";
+    document.querySelectorAll(".chat").forEach(function (c) {
+      c.hidden = false;
+      var knopf = c.querySelector(".chat-knopf"), fenster = c.querySelector(".chat-fenster");
+      var verlauf = c.querySelector(".chat-verlauf"), form = c.querySelector(".chat-form");
+      var feld = form.querySelector("input"), senden = form.querySelector("button");
+      var gespraech = [];
+      function auf(offen) {
+        fenster.hidden = !offen; knopf.hidden = offen;
+        knopf.setAttribute("aria-expanded", offen);
+        if (offen) feld.focus(); else knopf.focus();
+      }
+      knopf.addEventListener("click", function () { auf(true); });
+      c.querySelector(".chat-zu").addEventListener("click", function () { auf(false); });
+      fenster.addEventListener("keydown", function (ev) { if (ev.key === "Escape") auf(false); });
+      function blase(text, art) {
+        var p = document.createElement("p");
+        p.className = "chat-msg " + art; p.textContent = text;
+        verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight;
+        return p;
+      }
+      function frage(text) {
+        text = text.trim();
+        if (!text || senden.disabled) return;
+        c.querySelector(".chat-vorschlaege").hidden = true;
+        blase(text, "gast");
+        gespraech.push({ rolle: "user", text: text });
+        feld.value = ""; senden.disabled = true; feld.disabled = true;
+        var warte = blase(c.dataset.denkt, "bot denkt");
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: "chat-frage-" + c.dataset.sprache, title: "Chat-Frage (" + c.dataset.sprache.toUpperCase() + ")", event: true, no_session: true });
+        }
+        fetch(chatUrl, {
+          method: "POST",
+          headers: { apikey: window.SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ sprache: c.dataset.sprache, nachrichten: gespraech.slice(-12) })
+        }).then(function (r) {
+          if (r.status === 429) throw new Error("zu_viele");
+          return r.json().then(function (j) { if (!r.ok || !j.antwort) throw new Error(j.fehler || r.status); return j.antwort; });
+        }).then(function (antwort) {
+          warte.remove();
+          blase(antwort, "bot");
+          gespraech.push({ rolle: "assistant", text: antwort });
+        }).catch(function (fehler) {
+          warte.remove();
+          gespraech.pop();
+          blase(fehler.message === "zu_viele" ? c.dataset.zuViele : c.dataset.fehler, "bot fehler");
+        }).then(function () {
+          senden.disabled = false; feld.disabled = false; feld.focus();
+        });
+      }
+      form.addEventListener("submit", function (ev) { ev.preventDefault(); frage(feld.value); });
+      c.querySelectorAll(".chat-vorschlaege button").forEach(function (b) {
+        b.addEventListener("click", function () { frage(b.textContent); });
+      });
+    });
+  }
   document.querySelectorAll("[data-wahl]").forEach(function (b) {
     b.addEventListener("click", function () { zeige(b.dataset.wahl); });
   });

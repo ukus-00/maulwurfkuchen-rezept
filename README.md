@@ -7,11 +7,12 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 - Website: https://maulwurfcake.de/
 - Offline nehmen: Settings → Pages → Unpublish site, oder das Repository löschen
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
+- Rezept-Chatbot „Maulwurf“ (EN: „Mole“), beantwortet Fragen zum Rezept mit Claude: Edge Function in `supabase/functions/maulwurf-chat/`, Einrichtung in `werkzeuge/maulwurf-chat.md`, einschalten über `MAULWURF_CHAT` in `supabase-einstellungen.js`
 - Mail an Nico bei neuer Bewertung: Edge Function in `supabase/functions/neue-bewertung/`, Einrichtung in `werkzeuge/mail-bei-bewertung.md`
 
 ## Tests
 
-Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico) und den Admin-Bereich. Supabase, GoatCounter und Web3Forms werden dabei nur simuliert, echte Daten bleiben unberührt.
+Die Tests prüfen Rezeptdaten, PDFs, QR-Code, die Website im Browser (Sprache, Design, PDF-Download, Bewertung, Nachricht an Nico, Chatbot) und den Admin-Bereich. Supabase, GoatCounter, Web3Forms und der Chatbot werden dabei nur simuliert, echte Daten bleiben unberührt.
 
 ```
 pip install -r tests/requirements.txt

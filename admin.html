@@ -38,6 +38,12 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   .eintrag .ohne { color: var(--leise); font-style: italic; }
   .loeschen { background: none; border: 1px solid var(--rand); color: var(--rot-text); border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; align-self: start; }
   .loeschen.sicher { background: var(--rot); color: #fff; border-color: var(--rot); }
+  .knoepfe { display: flex; gap: .4rem; align-self: start; flex-wrap: wrap; justify-content: flex-end; }
+  .freigabe { background: none; border: 1px solid var(--rand); color: var(--text); border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; }
+  .freigabe.an { background: var(--gruen); border-color: var(--gruen); color: #fff; font-weight: 600; }
+  .marke { display: inline-block; font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .1rem .55rem; margin-left: .3rem; vertical-align: middle; }
+  .marke.wartet { background: #f2b01e; color: #3a2a00; }
+  .marke.verdacht { background: var(--rot); color: #fff; }
   .abschnitt { margin: 1.4rem 0 .6rem; font-size: 1.1rem; color: var(--leise2); }
   .kachel small { display: block; font-size: .75rem; color: var(--leise); }
   .hinweis { font-size: .85rem; color: var(--leise); margin: .2rem 0 1rem; }
@@ -113,7 +119,8 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     <h2 class="abschnitt">Krümel-Jagd (Bestenliste)</h2>
     <section class="karte">
       <h2>Alle Einträge</h2>
-      <p class="hinweis">Platz 1 bekommt das nächste Stück. Unpassende Namen kannst du hier löschen.</p>
+      <p class="hinweis">Platz 1 bekommt das nächste Stück. Neue Einträge sind erst öffentlich, wenn du sie freigibst. Unpassende Namen oder unmögliche Punkte (mehr als 100) kannst du hier löschen.</p>
+      <p class="hinweis" id="spiel-zahl"></p>
       <p class="fehler" id="spiel-fehler" role="alert"></p>
       <div id="spiel-liste"></div>
     </section>
@@ -169,13 +176,16 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     });
   }
   // Datenbank-Anfrage mit Anmelde-Token. Ist das Token abgelaufen, einmal erneuern.
-  function db(methode, pfad, nochmal) {
+  function db(methode, pfad, nochmal, daten) {
     var s = sitzung();
+    var kopf = { apikey: KEY, Authorization: "Bearer " + (s && s.token), Prefer: "return=minimal" };
+    if (daten) kopf["Content-Type"] = "application/json";
     return fetch(URL_BASIS + "/rest/v1/" + pfad, {
       method: methode,
-      headers: { apikey: KEY, Authorization: "Bearer " + (s && s.token), Prefer: "return=minimal" }
+      headers: kopf,
+      body: daten ? JSON.stringify(daten) : undefined
     }).then(function (r) {
-      if (r.status === 401 && !nochmal) return erneuern().then(function () { return db(methode, pfad, true); });
+      if (r.status === 401 && !nochmal) return erneuern().then(function () { return db(methode, pfad, true, daten); });
       if (!r.ok) throw new Error("Fehler " + r.status);
       return r.status === 204 ? null : r.json();
     });
@@ -277,20 +287,35 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
     });
   }
 
+  var MAX_PUNKTE = 100; // wie in werkzeuge/supabase-highscore.sql und spiel.js
   function ladeSpiel() {
     $("spiel-fehler").textContent = "";
+    $("spiel-zahl").textContent = "";
     db("GET", "highscores?select=*&order=punkte.desc,erstellt_am.asc").then(function (rows) {
       rows = rows || [];
       if (!rows.length) {
         $("spiel-liste").innerHTML = '<p class="ohne">Noch keine Einträge. Falls doch schon jemand gespielt hat: Ist werkzeuge/supabase-highscore.sql in Supabase gelaufen?</p>';
         return;
       }
-      $("spiel-liste").innerHTML = rows.map(function (r, i) {
+      if (!rows.some(function (r) { return "freigegeben" in r; })) {
+        $("spiel-fehler").textContent = "Die Freigabe fehlt noch: Bitte werkzeuge/supabase-highscore.sql in Supabase noch einmal ausführen.";
+      }
+      var wartend = rows.filter(function (r) { return r.freigegeben === false; }).length;
+      $("spiel-zahl").textContent = wartend ? wartend + (wartend === 1 ? " Eintrag wartet" : " Einträge warten") + " auf deine Freigabe." : "";
+      var platz = 0;
+      $("spiel-liste").innerHTML = rows.map(function (r) {
+        var frei = r.freigegeben !== false, zuViel = !(r.punkte >= 1 && r.punkte <= MAX_PUNKTE);
+        var nummer = frei && !zuViel ? ++platz + ". " : "";
         return '<div class="eintrag">' +
-          "<div><strong>" + (i + 1) + ". " + text(r.name) + "</strong> · " + r.punkte + " Krümel<br>" +
+          "<div><strong>" + nummer + text(r.name) + "</strong> · " + r.punkte + " Krümel" +
+          (frei ? "" : ' <span class="marke wartet">wartet auf Freigabe</span>') +
+          (zuViel ? ' <span class="marke verdacht">unmöglich viele Punkte</span>' : "") + "<br>" +
           '<span class="info">' + datum(r.erstellt_am) + (r.sprache ? " · " + r.sprache.toUpperCase() : "") + "</span></div>" +
+          '<div class="knoepfe">' +
+          ("freigegeben" in r ? '<button type="button" class="freigabe' + (frei ? "" : " an") + '" data-id="' + r.id + '" data-frei="' + (frei ? "nein" : "ja") + '">' +
+            (frei ? "Verbergen" : "Freigeben") + "</button>" : "") +
           '<button type="button" class="loeschen" data-id="' + r.id + '">Löschen</button>' +
-          "</div>";
+          "</div></div>";
       }).join("");
     }).catch(function () {
       $("spiel-fehler").textContent = "Die Bestenliste konnte nicht geladen werden. Ist werkzeuge/supabase-highscore.sql in Supabase gelaufen?";
@@ -376,6 +401,15 @@ try { var d = localStorage.getItem("design"); if (d === "light" || d === "dark")
   }
   $("liste").addEventListener("click", function (ev) { loeschKlick("bewertungen", "daten-fehler", ev); });
   $("spiel-liste").addEventListener("click", function (ev) { loeschKlick("highscores", "spiel-fehler", ev); });
+  // Freigeben macht einen Eintrag öffentlich, Verbergen nimmt ihn wieder aus der Bestenliste.
+  $("spiel-liste").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".freigabe");
+    if (!b) return;
+    b.disabled = true;
+    db("PATCH", "highscores?id=eq." + encodeURIComponent(b.dataset.id), false, { freigegeben: b.dataset.frei === "ja" })
+      .then(ladeSpiel)
+      .catch(function () { $("spiel-fehler").textContent = "Das hat nicht geklappt. Ist werkzeuge/supabase-highscore.sql in Supabase gelaufen?"; b.disabled = false; });
+  });
   $("karte-liste").addEventListener("click", function (ev) { loeschKlick("nachbacker", "karte-fehler", ev); });
 
   // ---------- Knöpfe ----------

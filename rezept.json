@@ -303,8 +303,8 @@
       "bestwert": "Dein Rekord: {n} Krümel",
       "name_label": "Dein Name für die Bestenliste",
       "eintragen": "Eintragen",
-      "eingetragen": "Du stehst in der Bestenliste.",
-      "vorne": "Du bist auf Platz 1! Wenn dich bis zum Schluss niemand überholt, gehört das nächste Stück dir. 🍰",
+      "eingetragen": "Danke! Dein Name erscheint in der Bestenliste, sobald er freigegeben ist.",
+      "vorne": "Damit liegst du vorne! Sobald dein Name freigegeben ist, steht er auf Platz 1. Wenn dich bis zum Schluss niemand überholt, gehört das nächste Stück dir. 🍰",
       "fehler": "Eintragen hat nicht geklappt. Bitte versuch es gleich nochmal.",
       "bestenliste": "Bestenliste",
       "preis": "Wer am Ende vorne liegt, bekommt das nächste Stück Kuchen. 🍰",
@@ -312,7 +312,7 @@
       "krone": "🏆 {name} führt die Krümel-Jagd mit {n} Krümeln an und bekommt das nächste Stück.",
       "krone_link": "Mitspielen",
       "zeile": "{n} Krümel",
-      "datenschutz": "Für die Bestenliste werden dein Name und deine Punkte bei Supabase gespeichert und hier öffentlich angezeigt. Nimm ruhig einen Spitznamen."
+      "datenschutz": "Für die Bestenliste werden dein Name und deine Punkte bei Supabase gespeichert und nach einer kurzen Prüfung hier öffentlich angezeigt. Nimm ruhig einen Spitznamen."
     },
     "karte": {
       "titel": "Nachbacker-Karte",
@@ -465,8 +465,8 @@
       "bestwert": "Your record: {n} crumbs",
       "name_label": "Your name for the leaderboard",
       "eintragen": "Submit",
-      "eingetragen": "You are on the leaderboard.",
-      "vorne": "You are in first place! If nobody beats you before the end, the next slice is yours. 🍰",
+      "eingetragen": "Thanks! Your name will appear on the leaderboard once it has been approved.",
+      "vorne": "That puts you in first place! Once your name is approved, it will be at the top. If nobody beats you before the end, the next slice is yours. 🍰",
       "fehler": "That didn't work. Please try again in a moment.",
       "bestenliste": "Leaderboard",
       "preis": "Whoever is in first place at the end gets the next slice of cake. 🍰",
@@ -474,7 +474,7 @@
       "krone": "🏆 {name} leads the Crumb Hunt with {n} crumbs and gets the next slice.",
       "krone_link": "Play",
       "zeile": "{n} crumbs",
-      "datenschutz": "For the leaderboard, your name and score are stored at Supabase and shown publicly here. A nickname is fine."
+      "datenschutz": "For the leaderboard, your name and score are stored at Supabase and shown publicly here after a quick check. A nickname is fine."
     },
     "karte": {
       "titel": "Bake-along map",
@@ -627,8 +627,8 @@
       "bestwert": "Tu récord: {n} migas",
       "name_label": "Tu nombre para la clasificación",
       "eintragen": "Enviar",
-      "eingetragen": "Ya estás en la clasificación.",
-      "vorne": "¡Vas en primer lugar! Si nadie te supera antes del final, el próximo trozo es tuyo. 🍰",
+      "eingetragen": "¡Gracias! Tu nombre aparecerá en la clasificación en cuanto se apruebe.",
+      "vorne": "¡Con esto vas en primer lugar! En cuanto se apruebe tu nombre, aparecerá arriba del todo. Si nadie te supera antes del final, el próximo trozo es tuyo. 🍰",
       "fehler": "No ha funcionado. Vuelve a intentarlo en un momento.",
       "bestenliste": "Clasificación",
       "preis": "Quien vaya en primer lugar al final se lleva el próximo trozo de tarta. 🍰",
@@ -636,7 +636,7 @@
       "krone": "🏆 {name} lidera la Caza de Migas con {n} migas y se lleva el próximo trozo.",
       "krone_link": "Jugar",
       "zeile": "{n} migas",
-      "datenschutz": "Para la clasificación, tu nombre y tu puntuación se guardan en Supabase y se muestran aquí públicamente. Puedes usar un apodo."
+      "datenschutz": "Para la clasificación, tu nombre y tu puntuación se guardan en Supabase y, tras una breve revisión, se muestran aquí públicamente. Puedes usar un apodo."
     },
     "karte": {
       "titel": "Mapa de reposteros",

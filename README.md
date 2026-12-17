@@ -41,6 +41,8 @@ Auf GitHub laufen sie automatisch bei jedem Push und Pull Request (Reiter „Act
 - Kleines Spiel unter dem Rezept: 30 Sekunden, jeder Maulwurf bringt 1 Krümel, die goldene Banane 3. Logik in `spiel.js`, Aussehen in `spiel.css`, Texte in `rezept.json` unter `spiel`, Spieldauer in `werkzeuge/bauen.py` (`SPIEL_DAUER`).
 - Die besten 5 stehen in der Bestenliste neben dem Spiel, Platz 1 zusätzlich direkt unter dem Rezepttitel. Wer am Ende vorne liegt, bekommt das nächste Stück.
 - Einmalig einrichten: In Supabase im „SQL Editor“ den Inhalt von `werkzeuge/supabase-highscore.sql` ausführen. Vorher erscheint die Bestenliste ohne Einträge und Eintragen schlägt fehl.
+- Schutz gegen gefälschte Einträge: Neue Einträge sind erst öffentlich, wenn du sie im Admin-Bereich unter „Krümel-Jagd“ mit „Freigeben“ bestätigst („Verbergen“ nimmt sie wieder raus). Die Datenbank nimmt höchstens 100 Punkte an (in 30 Sekunden sind selbst mit perfektem Spiel kaum mehr als 90 möglich). Gäste können nur Name, Punkte und Sprache schicken, sich also nicht selbst freigeben. Ändert sich die Spieldauer, die Grenze in `werkzeuge/supabase-highscore.sql`, `spiel.js` und `admin.html` (`MAX_PUNKTE`) anpassen.
+- Wurde die Bestenliste vor diesem Schutz eingerichtet: `werkzeuge/supabase-highscore.sql` einfach noch einmal im „SQL Editor“ ausführen. Alte Einträge werden dabei einmalig freigegeben, Einträge mit mehr als 100 Punkten aber nicht mehr öffentlich angezeigt.
 - Unpassende Namen löschst du im Admin-Bereich unter „Krümel-Jagd“.
 
 ## Schneefall-Modus (Schokostreusel zur Weihnachtszeit)

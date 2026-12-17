@@ -2,10 +2,13 @@
 // Das Spiel läuft nur im Browser. Nur wer sich danach freiwillig einträgt,
 // schickt Name und Punkte an Supabase (Tabelle "highscores", siehe werkzeuge/supabase-highscore.sql).
 // Öffentlich gelesen wird nur die Funktion highscore_liste() (Name und Punkte der besten 5).
+// Neue Einträge erscheinen dort erst, wenn Nico sie im Admin-Bereich freigegeben hat,
+// und die Datenbank nimmt höchstens 100 Punkte an. So bringt ein gefälschter Eintrag nichts.
 (function () {
   var URL_BASIS = (window.SUPABASE_URL || "").replace(/\/$/, "");
   var KEY = window.SUPABASE_KEY || "";
   var DB = URL_BASIS && KEY && URL_BASIS.indexOf("HIER") === -1 && KEY.indexOf("HIER") === -1;
+  var MAX_PUNKTE = 100; // muss zu werkzeuge/supabase-highscore.sql passen
 
   function db(pfad, daten, prefer) {
     var kopf = { apikey: KEY, "Content-Type": "application/json" };
@@ -149,14 +152,16 @@
       ev.preventDefault();
       var name = feld.value.trim().slice(0, 20), status = form.querySelector(".gb-status"), knopf = form.querySelector("button");
       var meine = Number(form.dataset.punkte);
-      if (!name) return;
+      if (!name || !(meine >= 1 && meine <= MAX_PUNKTE)) return;
       knopf.disabled = true; status.textContent = "";
       db("highscores", { name: name, punkte: meine, sprache: /^(en|es)$/.test(document.documentElement.lang) ? document.documentElement.lang : "de" }, "return=minimal")
         .then(function () {
           meinName = name; merke("spiel-name", name);
           form.hidden = true;
+          // Der Eintrag ist noch nicht freigegeben und steht deshalb noch nicht in der Liste.
+          // Wir sagen trotzdem, ob die Punkte für Platz 1 reichen würden.
           return ladeListe().then(function () {
-            var vorne = liste.length && liste[0].name === name && Number(liste[0].punkte) === meine;
+            var vorne = !liste.length || meine > Number(liste[0].punkte);
             ergebnis.textContent += " " + (vorne ? t.vorne : t.eingetragen);
           });
         })

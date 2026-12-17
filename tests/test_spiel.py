@@ -126,17 +126,46 @@ def test_eintragen_in_bestenliste(page, server, netz, rezept):
 
 
 def test_platz_eins_bekommt_das_naechste_stueck(page, server, netz, rezept):
+    # Wer mehr Punkte hat als der bisherige Platz 1, erfährt das sofort.
+    # In der Liste steht der Name aber erst nach der Freigabe im Admin-Bereich.
+    oeffnen(page, server, netz, liste=[])
+    de(page).locator(".spiel-start").click()
+    treffe_einen(page)
+    form = de(page).locator(".spiel-form")
+    expect(form).to_be_visible(timeout=4000)
+    form.locator("input").fill("Kim")
+    form.locator("button").click()
+    expect(de(page).locator(".spiel-ergebnis")).to_contain_text(rezept["de"]["spiel"]["vorne"])
+    expect(de(page).locator(".spiel-krone")).to_be_hidden()
+    expect(de(page).locator(".bestenliste li")).to_have_text([rezept["de"]["spiel"]["leer"]])
+
+
+def test_nicht_freigegebener_eintrag_steht_nicht_in_der_liste(page, server, netz, rezept):
     oeffnen(page, server, netz)
     de(page).locator(".spiel-start").click()
     treffe_einen(page)
     form = de(page).locator(".spiel-form")
     expect(form).to_be_visible(timeout=4000)
-    punkte = int(de(page).locator(".spiel-punkte").inner_text())
-    netz.antwort(SUPA + "rpc/highscore_liste", body=[{"name": "Kim", "punkte": punkte}] + LISTE)
     form.locator("input").fill("Kim")
     form.locator("button").click()
-    expect(de(page).locator(".spiel-ergebnis")).to_contain_text(rezept["de"]["spiel"]["vorne"])
-    expect(de(page).locator(".spiel-krone")).to_contain_text(f"Kim führt die Krümel-Jagd mit {punkte} Krümeln an")
+    # Die Datenbank liefert weiter nur die freigegebenen Einträge.
+    expect(de(page).locator(".spiel-ergebnis")).to_contain_text(rezept["de"]["spiel"]["eingetragen"])
+    expect(de(page).locator(".bestenliste li")).to_have_count(2)
+    expect(de(page).locator(".bestenliste")).not_to_contain_text("Kim")
+    assert "freigegeben" in rezept["de"]["spiel"]["eingetragen"]
+
+
+def test_unmoegliche_punkte_werden_nicht_gesendet(page, server, netz):
+    oeffnen(page, server, netz)
+    de(page).locator(".spiel-start").click()
+    treffe_einen(page)
+    form = de(page).locator(".spiel-form")
+    expect(form).to_be_visible(timeout=4000)
+    page.evaluate("document.querySelector('.sprache[data-sprache=\"de\"] .spiel-form').dataset.punkte = 150")
+    form.locator("input").fill("Kim")
+    form.locator("button").click()
+    page.wait_for_timeout(300)
+    assert [a for a in netz.an(SUPA + "highscores") if a["methode"] == "POST"] == []
 
 
 def test_eintragen_fehlgeschlagen(page, server, netz, rezept):
@@ -196,7 +225,23 @@ def test_datenschutz_erwaehnt_bestenliste(rezept):
 def test_sql_fuer_bestenliste_ist_sicher():
     sql = (ORDNER / "werkzeuge" / "supabase-highscore.sql").read_text(encoding="utf-8")
     assert "enable row level security" in sql
-    assert "grant insert on public.highscores to anon" in sql
+    # Gäste dürfen nur Name, Punkte und Sprache schicken, also sich nicht selbst freigeben.
+    assert "revoke all on public.highscores from anon" in sql
+    assert "grant insert (name, punkte, sprache) on public.highscores to anon" in sql
+    assert "freigegeben = false" in sql
     # Gäste dürfen die Tabelle selbst nicht lesen, nur die Top-5-Funktion
     assert "grant select" not in sql.replace("grant select, delete on public.highscores to authenticated", "")
     assert "limit 5" in sql
+    # Öffentlich sind nur freigegebene Einträge.
+    assert "where h.freigegeben" in sql
+    # Admins dürfen nur die Freigabe ändern, nicht Name oder Punkte.
+    assert "grant update (freigegeben) on public.highscores to authenticated" in sql
+
+
+def test_punkte_grenze_passt_ueberall_zusammen():
+    import re
+    sql = (ORDNER / "werkzeuge" / "supabase-highscore.sql").read_text(encoding="utf-8")
+    grenzen = set(re.findall(r"punkte between 1 and (\d+)", sql))
+    assert grenzen == {"100"}
+    for datei in ("spiel.js", "admin.html"):
+        assert "var MAX_PUNKTE = 100;" in (ORDNER / datei).read_text(encoding="utf-8")

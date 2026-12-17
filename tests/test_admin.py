@@ -119,6 +119,38 @@ def test_bestenliste_im_admin_bereich(page, anmelden, netz):
     assert len(loesch) == 1 and loesch[0]["url"].endswith("highscores?id=eq.7")
 
 
+def test_bestenliste_freigeben(page, anmelden, netz):
+    netz.antwort("supabase.co/rest/v1/highscores", body=[
+        {"id": 9, "erstellt_am": "2026-12-17T10:00:00Z", "name": "Fake", "punkte": 180, "sprache": "de", "freigegeben": True},
+        {"id": 8, "erstellt_am": "2026-12-17T09:00:00Z", "name": "Kim", "punkte": 55, "sprache": "de", "freigegeben": False},
+        {"id": 7, "erstellt_am": "2026-12-16T18:00:00Z", "name": "Anna", "punkte": 42, "sprache": "de", "freigegeben": True},
+    ])
+    anmelden()
+    liste = page.locator("#spiel-liste")
+    eintraege = liste.locator(".eintrag")
+    expect(eintraege.nth(0)).to_contain_text("unmöglich viele Punkte")
+    expect(eintraege.nth(1)).to_contain_text("Kim · 55 Krümel wartet auf Freigabe")
+    # Platz 1 ist Anna: Kim wartet noch und Fake hat unmögliche Punkte.
+    expect(eintraege.nth(2)).to_contain_text("1. Anna · 42 Krümel")
+    expect(page.locator("#spiel-zahl")).to_have_text("1 Eintrag wartet auf deine Freigabe.")
+    expect(liste.locator('.freigabe[data-id="7"]')).to_have_text("Verbergen")
+    netz.antwort("supabase.co/rest/v1/highscores?id=eq.8", status=204)
+    liste.locator('.freigabe[data-id="8"]').click()
+    page.wait_for_timeout(300)
+    patch = [a for a in netz.anfragen if a["methode"] == "PATCH"]
+    assert len(patch) == 1 and patch[0]["url"].endswith("highscores?id=eq.8")
+    assert json.loads(patch[0]["daten"]) == {"freigegeben": True}
+
+
+def test_bestenliste_freigabe_fehlt_noch_in_supabase(page, anmelden, netz):
+    netz.antwort("supabase.co/rest/v1/highscores", body=[
+        {"id": 7, "erstellt_am": "2026-12-16T18:00:00Z", "name": "Anna", "punkte": 42, "sprache": "de"},
+    ])
+    anmelden()
+    expect(page.locator("#spiel-fehler")).to_contain_text("noch einmal ausführen")
+    assert page.locator("#spiel-liste .freigabe").count() == 0
+
+
 def test_bestenliste_fehlt_noch(page, anmelden):
     anmelden()
     expect(page.locator("#spiel-fehler")).to_contain_text("supabase-highscore.sql")

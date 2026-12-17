@@ -75,7 +75,7 @@
         {
           "titel": "9. Krümel-Jagd und Bestenliste",
           "text": [
-            "Auf der Rezeptseite kannst du das kleine Spiel „Krümel-Jagd“ spielen. Das Spiel selbst läuft nur in deinem Browser. Wenn du dich danach freiwillig in die Bestenliste einträgst, werden der Name, den du eingibst, deine Punktzahl, die eingestellte Sprache der Seite und der Zeitpunkt in der Datenbank bei Supabase gespeichert (Supabase, Inc., USA). Name und Punktzahl der besten Einträge sind für alle Besucher der Seite sichtbar. Nimm deshalb gern einen Spitznamen statt deines vollen Namens.",
+            "Auf der Rezeptseite kannst du das kleine Spiel „Krümel-Jagd“ spielen. Das Spiel selbst läuft nur in deinem Browser. Wenn du dich danach freiwillig in die Bestenliste einträgst, werden der Name, den du eingibst, deine Punktzahl, die eingestellte Sprache der Seite und der Zeitpunkt in der Datenbank bei Supabase gespeichert (Supabase, Inc., USA). Sobald Nico deinen Eintrag geprüft und freigegeben hat, sind Name und Punktzahl der besten Einträge für alle Besucher der Seite sichtbar. Nimm deshalb gern einen Spitznamen statt deines vollen Namens.",
             "Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Eintragen gibst. Du kannst sie jederzeit widerrufen, dann löscht Nico deinen Eintrag; schreib ihm dazu einfach eine Nachricht. Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag von Supabase (Art. 46 DSGVO). Die Einträge bleiben gespeichert, bis Nico sie löscht, spätestens bis die Website abgeschaltet wird."
           ]
         },
@@ -176,7 +176,7 @@
         {
           "titel": "9. Crumb Hunt and leaderboard",
           "text": [
-            "On the recipe page you can play the small game “Crumb Hunt”. The game itself runs only in your browser. If you then choose to add yourself to the leaderboard, the name you enter, your score, the language of the page and the time are stored in the database at Supabase (Supabase, Inc., USA). The names and scores of the top entries are visible to everyone visiting the page, so feel free to use a nickname instead of your full name.",
+            "On the recipe page you can play the small game “Crumb Hunt”. The game itself runs only in your browser. If you then choose to add yourself to the leaderboard, the name you enter, your score, the language of the page and the time are stored in the database at Supabase (Supabase, Inc., USA). Once Nico has checked and approved your entry, the names and scores of the top entries are visible to everyone visiting the page, so feel free to use a nickname instead of your full name.",
             "The legal basis is your consent (Art. 6(1)(a) GDPR), which you give by submitting your entry. You can withdraw it at any time and Nico will delete your entry; just send him a message. Transfers to the USA are based on the EU Standard Contractual Clauses in Supabase's data processing agreement (Art. 46 GDPR). Entries are kept until Nico deletes them, at the latest until the website is taken offline."
           ]
         },
@@ -277,7 +277,7 @@
         {
           "titel": "9. Caza de Migas y clasificación",
           "text": [
-            "En la página de la receta puedes jugar al pequeño juego «Caza de Migas». El juego en sí funciona solo en tu navegador. Si después decides apuntarte en la clasificación, el nombre que escribas, tu puntuación, el idioma de la página y la hora se guardan en la base de datos de Supabase (Supabase, Inc., EE. UU.). Los nombres y puntuaciones de las mejores entradas los ve cualquiera que visite la página, así que puedes usar un apodo en lugar de tu nombre completo.",
+            "En la página de la receta puedes jugar al pequeño juego «Caza de Migas». El juego en sí funciona solo en tu navegador. Si después decides apuntarte en la clasificación, el nombre que escribas, tu puntuación, el idioma de la página y la hora se guardan en la base de datos de Supabase (Supabase, Inc., EE. UU.). En cuanto Nico revise y apruebe tu entrada, los nombres y puntuaciones de las mejores entradas los verá cualquiera que visite la página, así que puedes usar un apodo en lugar de tu nombre completo.",
             "La base jurídica es tu consentimiento (art. 6, apdo. 1, letra a) del RGPD), que das al enviar tu entrada. Puedes retirarlo en cualquier momento y Nico borrará tu entrada; basta con enviarle un mensaje. Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE del contrato de encargo de tratamiento de Supabase (art. 46 del RGPD). Las entradas se conservan hasta que Nico las borra y, como muy tarde, hasta que la web se desconecta."
           ]
         },

@@ -11,6 +11,7 @@ Kleine Website für die Weihnachtsfeier im KAOS Berlin. Gäste scannen den QR-Co
 - Admin-Bereich (nur für Nico, Login über Supabase): `admin.html`, Datenbank-Regeln in `werkzeuge/supabase-admin.sql`
 - Rezept-Chatbot „Maulwurf“ (EN: „Mole“, ES: „Topo“), beantwortet Fragen zum Rezept ohne KI und kostenlos aus `faq.json` und `rezept.json`: Logik in `maulwurf.js`, Anleitung in `werkzeuge/maulwurf-chat.md`
 - Mail an Nico bei neuer Bewertung: Edge Function in `supabase/functions/neue-bewertung/`, Einrichtung in `werkzeuge/mail-bei-bewertung.md`
+- Schutz vor Massen-Einträgen (Tempolimit für Bewertungen, Bestenliste und Karte, höchstens 10 Mails pro Stunde und 30 pro Tag): `werkzeuge/supabase-tempolimit.sql`, Einrichtung in `werkzeuge/schutz-vor-massen-eintraegen.md`
 
 ## Tests
 

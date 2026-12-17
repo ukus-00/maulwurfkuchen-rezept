@@ -167,3 +167,25 @@ def test_kommentar_laenge_passt_zur_datenbank():
         html = (ORDNER / seite).read_text(encoding="utf-8")
         felder = re.findall(r'<textarea name="kommentar" maxlength="(\d+)"', html)
         assert felder and all(int(f) <= grenze for f in felder), seite
+
+
+def test_tempolimit_schuetzt_alle_gaeste_tabellen():
+    """Jede Tabelle, in die Gäste schreiben dürfen, braucht das Tempolimit gegen Massen-Einträge."""
+    tempo = sql("supabase-tempolimit.sql")
+    alle = "".join(sql(f) for f in ("supabase-einrichtung.sql", "supabase-highscore.sql", "supabase-nachbacker.sql"))
+    gaeste_tabellen = set(re.findall(r"grant insert[^;]* on (public\.\w+) to anon", alle))
+    assert gaeste_tabellen == {"public.bewertungen", "public.highscores", "public.nachbacker"}
+    for t in gaeste_tabellen:
+        assert re.search(rf"before insert on {t}\s+for each row execute function public\.tempolimit_pruefen\('\d+', '\d+'\)", tempo), \
+            f"{t} ohne Tempolimit"
+
+
+def test_tempolimit_tabellen_sind_von_aussen_gesperrt():
+    """Zähl-Tabellen und Mail-Kontingent darf kein Besucher lesen oder aufrufen."""
+    tempo = sql("supabase-tempolimit.sql")
+    for t in re.findall(r"create table if not exists (public\.\w+)", tempo):
+        assert f"alter table {t} enable row level security" in tempo, f"{t} ohne Row Level Security"
+        assert f"revoke all on {t} from anon, authenticated" in tempo, f"{t} nicht gesperrt"
+    assert "grant all" not in tempo
+    assert not re.search(r"grant [^;]* to [^;]*\banon\b", tempo), "Gäste bekommen Rechte"
+    assert "grant execute on function public.mail_kontingent() to service_role" in tempo

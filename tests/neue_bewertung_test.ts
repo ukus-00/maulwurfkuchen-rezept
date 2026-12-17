@@ -19,7 +19,15 @@ Object.defineProperty(Deno, "serve", {
 type Gesendet = { url: string; headers: Headers; body: Record<string, unknown> };
 let gesendet: Gesendet[] = [];
 let resendStatus = 200;
+// Attrappe für das Mail-Kontingent in der Datenbank (rpc/mail_kontingent).
+let kontingentAufrufe: Gesendet[] = [];
+let kontingentAntwort: unknown = [{ letzte_stunde: 1, letzter_tag: 1 }];
+let kontingentStatus = 200;
 globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
+  if (String(url).includes("/rest/v1/rpc/mail_kontingent")) {
+    kontingentAufrufe.push({ url: String(url), headers: new Headers(init?.headers), body: JSON.parse(String(init?.body)) });
+    return new Response(JSON.stringify(kontingentAntwort), { status: kontingentStatus });
+  }
   gesendet.push({
     url: String(url),
     headers: new Headers(init?.headers),
@@ -31,8 +39,10 @@ globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
 Deno.env.set("WEBHOOK_GEHEIMNIS", "test-geheimnis");
 Deno.env.set("RESEND_API_KEY", "re_test");
 Deno.env.set("MAIL_AN", "nico@example.org");
+Deno.env.set("SUPABASE_URL", "https://projekt.supabase.co/");
+Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-test");
 
-await import("../supabase/functions/neue-bewertung/index.ts");
+const { MAILS_PRO_STUNDE, MAILS_PRO_TAG } = await import("../supabase/functions/neue-bewertung/index.ts");
 
 function anfrage(daten: unknown, geheimnis: string | null = "test-geheimnis"): Request {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -59,6 +69,19 @@ function gleich(ist: unknown, soll: unknown, text = "") {
 function vorher() {
   gesendet = [];
   resendStatus = 200;
+  kontingentAufrufe = [];
+  kontingentAntwort = [{ letzte_stunde: 1, letzter_tag: 1 }];
+  kontingentStatus = 200;
+}
+
+function stumm<T>(f: () => Promise<T>): Promise<T> {
+  const fehler = console.error, warnung = console.warn;
+  console.error = () => {};
+  console.warn = () => {};
+  return f().finally(() => {
+    console.error = fehler;
+    console.warn = warnung;
+  });
 }
 
 Deno.test("ohne Geheimnis wird abgelehnt und keine Mail verschickt", async () => {
@@ -132,4 +155,78 @@ Deno.test("Fehler bei Resend wird gemeldet (502)", async () => {
   } finally {
     console.error = fehler;
   }
+});
+
+Deno.test("Mail-Kontingent wird mit dem Service-Schlüssel abgefragt", async () => {
+  vorher();
+  await handler!(anfrage(bewertung(5)));
+  gleich(kontingentAufrufe.length, 1);
+  gleich(kontingentAufrufe[0].url, "https://projekt.supabase.co/rest/v1/rpc/mail_kontingent");
+  gleich(kontingentAufrufe[0].headers.get("apikey"), "service-test");
+  gleich(kontingentAufrufe[0].headers.get("Authorization"), "Bearer service-test");
+  gleich(gesendet.length, 1);
+});
+
+Deno.test("neuer Secret-Key (sb_secret_...) geht nur als apikey mit", async () => {
+  vorher();
+  Deno.env.set("SUPABASE_SECRET_KEYS", JSON.stringify({ default: "sb_secret_test" }));
+  try {
+    await handler!(anfrage(bewertung(5)));
+  } finally {
+    Deno.env.delete("SUPABASE_SECRET_KEYS");
+  }
+  gleich(kontingentAufrufe[0].headers.get("apikey"), "sb_secret_test");
+  gleich(kontingentAufrufe[0].headers.get("Authorization"), null);
+});
+
+Deno.test("ohne Geheimnis wird auch das Kontingent nicht angefasst", async () => {
+  vorher();
+  await handler!(anfrage(bewertung(5), null));
+  gleich(kontingentAufrufe.length, 0);
+});
+
+Deno.test("über dem Stunden-Limit wird keine Mail mehr verschickt", async () => {
+  vorher();
+  kontingentAntwort = [{ letzte_stunde: MAILS_PRO_STUNDE + 1, letzter_tag: MAILS_PRO_STUNDE + 1 }];
+  const antwort = await stumm(() => handler!(anfrage(bewertung(5))));
+  gleich(antwort.status, 200);
+  gleich(gesendet.length, 0);
+});
+
+Deno.test("über dem Tages-Limit wird keine Mail mehr verschickt", async () => {
+  vorher();
+  kontingentAntwort = [{ letzte_stunde: 1, letzter_tag: MAILS_PRO_TAG + 1 }];
+  await stumm(() => handler!(anfrage(bewertung(5))));
+  gleich(gesendet.length, 0);
+});
+
+Deno.test("die letzte erlaubte Mail sagt, dass das Limit erreicht ist", async () => {
+  vorher();
+  kontingentAntwort = [{ letzte_stunde: MAILS_PRO_STUNDE, letzter_tag: MAILS_PRO_STUNDE }];
+  await handler!(anfrage(bewertung(5)));
+  gleich(gesendet.length, 1);
+  const html = String(gesendet[0].body.html);
+  if (!html.includes("Mail-Limit erreicht")) throw new Error("Hinweis auf Mail-Limit fehlt");
+  if (!html.includes("diese Stunde")) throw new Error("Zeitraum fehlt");
+});
+
+Deno.test("unter dem Limit steht kein Hinweis in der Mail", async () => {
+  vorher();
+  await handler!(anfrage(bewertung(5)));
+  if (String(gesendet[0].body.html).includes("Mail-Limit")) throw new Error("Hinweis zu früh");
+});
+
+Deno.test("ist die Datenbank nicht erreichbar, bremst der Ersatz-Zähler trotzdem", async () => {
+  vorher();
+  kontingentStatus = 500;
+  let verschickt = 0;
+  await stumm(async () => {
+    for (let i = 0; i < MAILS_PRO_STUNDE + 20; i++) {
+      gesendet = [];
+      await handler!(anfrage(bewertung(5)));
+      verschickt += gesendet.length;
+    }
+  });
+  if (verschickt > MAILS_PRO_STUNDE) throw new Error(`${verschickt} Mails trotz Limit ${MAILS_PRO_STUNDE}`);
+  if (verschickt === 0) throw new Error("gar keine Mail verschickt");
 });

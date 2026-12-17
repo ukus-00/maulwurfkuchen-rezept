@@ -30,7 +30,8 @@
           "titel": "3. Personenbezogene Daten",
           "text": [
             "Du kannst diese Website besuchen, ohne Angaben zu deiner Person zu machen. Personenbezogene Daten werden nur verarbeitet, soweit das für die Auslieferung der Seite nötig ist oder du sie freiwillig angibst, etwa bei einer Bewertung, einer Nachricht an Nico, einem Eintrag in die Bestenliste der Krümel-Jagd oder einem Ort auf der Nachbacker-Karte. Die Abschnitte unten beschreiben genau, welche Daten das sind.",
-            "Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck nötig ist. Sie werden weder verkauft noch für Werbung genutzt. An Behörden werden sie nur weitergegeben, wenn eine gesetzliche Pflicht dazu besteht."
+            "Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck nötig ist. Sie werden weder verkauft noch für Werbung genutzt. An Behörden werden sie nur weitergegeben, wenn eine gesetzliche Pflicht dazu besteht.",
+            "Schutz vor Missbrauch: Damit niemand die Bewertungen, die Bestenliste oder die Nachbacker-Karte mit massenhaft Einträgen fluten kann, zählt die Datenbank bei Supabase, wie oft von derselben IP-Adresse in der letzten Stunde etwas eingetragen wurde. Dafür wird nicht die IP-Adresse selbst gespeichert, sondern nur ein daraus berechneter, nicht umkehrbarer Fingerabdruck zusammen mit dem Zeitpunkt. Er wird nach spätestens 24 Stunden automatisch gelöscht und nicht mit deinem Eintrag verknüpft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, die Seite und ihre Einträge vor Missbrauch zu schützen."
           ]
         },
         {
@@ -131,7 +132,8 @@
           "titel": "3. Personal data",
           "text": [
             "You can visit this website without providing any information about yourself. Personal data is only processed as far as necessary to deliver the page, or when you provide it voluntarily, for example in a rating, a message to Nico, a Crumb Hunt leaderboard entry or a place on the bake-along map. The sections below describe exactly what data that is.",
-            "Data is only kept as long as necessary for the respective purpose. It is neither sold nor used for advertising. It is only passed on to authorities where there is a legal obligation to do so."
+            "Data is only kept as long as necessary for the respective purpose. It is neither sold nor used for advertising. It is only passed on to authorities where there is a legal obligation to do so.",
+            "Protection against abuse: To stop anyone from flooding the ratings, the leaderboard or the bake-along map with masses of entries, the database at Supabase counts how often something was submitted from the same IP address in the last hour. The IP address itself is not stored, only a non-reversible fingerprint calculated from it, together with the time. It is deleted automatically after 24 hours at the latest and is not linked to your entry. The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is protecting the page and its entries against abuse."
           ]
         },
         {
@@ -232,7 +234,8 @@
           "titel": "3. Datos personales",
           "text": [
             "Puedes visitar esta web sin dar ningún dato sobre ti. Los datos personales solo se tratan en la medida necesaria para entregar la página o cuando los facilitas voluntariamente, por ejemplo en una valoración, un mensaje para Nico, una entrada en la clasificación de la Caza de Migas o un lugar en el mapa de reposteros. En los apartados siguientes se describe exactamente de qué datos se trata.",
-            "Los datos solo se conservan el tiempo necesario para cada finalidad. No se venden ni se usan con fines publicitarios. Solo se comunican a autoridades cuando existe una obligación legal."
+            "Los datos solo se conservan el tiempo necesario para cada finalidad. No se venden ni se usan con fines publicitarios. Solo se comunican a autoridades cuando existe una obligación legal.",
+            "Protección frente a abusos: Para que nadie pueda inundar las valoraciones, la clasificación o el mapa de reposteros con entradas masivas, la base de datos de Supabase cuenta cuántas veces se ha enviado algo desde la misma dirección IP en la última hora. No se guarda la dirección IP en sí, sino solo una huella no reversible calculada a partir de ella, junto con la hora. Se borra automáticamente como muy tarde a las 24 horas y no se vincula con tu entrada. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Mi interés legítimo es proteger la página y sus entradas frente a abusos."
           ]
         },
         {

@@ -59,4 +59,8 @@ Auf der Website eine Bewertung abgeben. Nach ein paar Sekunden sollte die Mail d
   - `Resend-Fehler 401` → `RESEND_API_KEY` falsch kopiert.
 - Kein Log-Eintrag → Webhook prüfen (Tabelle, Event „Insert“, JWT-Schalter aus).
 
+Mail-Limit: Die Funktion schickt höchstens 10 Mails pro Stunde und 30 pro Tag, damit eine Flut
+von Bewertungen nicht hunderte Mails auslöst. Dafür einmalig `werkzeuge/supabase-tempolimit.sql`
+ausführen, siehe `werkzeuge/schutz-vor-massen-eintraegen.md`.
+
 Ändert sich der Code später, in Schritt 3 einfach den neuen Inhalt einfügen und erneut **Deploy** klicken.
